@@ -15,13 +15,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { launch, sleep } from "./cdp.mjs";
 import { androidFile } from "../../site.js";
 import { SITE } from "../../site-config.js";
 
-const [base, out] = process.argv.slice(2);
+let [base, out] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 let failed = 0, passed = 0;
@@ -33,7 +33,36 @@ const realFile = path.join(root, "products.json");
 const realHash = crypto.createHash("sha256").update(fs.readFileSync(realFile)).digest("hex");
 
 // the catalogue the server gives, and the demo's sample reviews worked out the way admin-app/demo.js makes them
-const catalogue = (await (await fetch(`${base}/products.json`)).json()).products;
+let catalogue = (await (await fetch(`${base}/products.json`)).json()).products;
+// the review flow needs products kept off the site; when the catalogue has fewer than two (every product live), this
+// test serves its own copy with two products with colours and doors marked hidden (the real products.json is untouched)
+let stagedText = null, stagedServer = null;
+// the admin's demo also makes the last three products on show "waiting for review", and the first of them needs three
+// colours and doors (the colour, QR and AR-link checks below); the copy moves one such product into that place
+const firstWaiting = () => catalogue.filter((p) => !p.hidden).slice(-3)[0];
+if (catalogue.filter((p) => p.hidden).length < 2 || !(firstWaiting().finishes.length >= 3 && firstWaiting().parts?.length)) {
+  const full = JSON.parse(fs.readFileSync(realFile, "utf8"));
+  const many = (p) => p.finishes.length >= 3 && p.parts?.length;
+  let pick = full.products.filter((p) => p.hidden).map((p) => p.id);
+  if (pick.length < 2) pick = full.products.filter((p) => !p.hidden && p.finishes.length > 1 && p.parts?.length && !many(p)).slice(0, 2).map((p) => p.id);
+  for (const p of full.products) if (pick.includes(p.id)) p.hidden = true;
+  const on = full.products.filter((p) => !p.hidden);
+  if (!many(on.at(-3))) {
+    const m = on.find((p) => many(p) && !on.slice(-3).includes(p));
+    full.products.splice(full.products.indexOf(m), 1);
+    full.products.splice(full.products.indexOf(on.at(-2)), 0, m); // just before the last two on show: first of the three
+  }
+  stagedText = JSON.stringify(full, null, 2) + "\n";
+  const file = path.join(out, "catalog.json");
+  fs.writeFileSync(file, stagedText);
+  const port = +new URL(base).port + 37;
+  stagedServer = spawn("node", [path.join(root, "pipeline/scripts/serve.mjs"), root, String(port), path.join(root, "pipeline/testpages")], { env: { ...process.env, PRODUCTS: file }, stdio: "ignore" });
+  process.on("exit", () => stagedServer.kill());
+  base = `http://127.0.0.1:${port}`;
+  for (let t = 0; t < 50; t++) { try { if ((await fetch(`${base}/products.json`)).ok) break; } catch {} await sleep(200); }
+  catalogue = (await (await fetch(`${base}/products.json`)).json()).products;
+  console.log(`(serving a copy of the catalogue with ${pick.join(" and ")} kept off the site and ${firstWaiting().id} first waiting for review, at ${base})`);
+}
 const shown = catalogue.filter((p) => !p.hidden), kept = catalogue.filter((p) => p.hidden);
 const WAITING = shown.slice(-3).map((p) => p.id);
 const demoShown = shown.filter((p) => !WAITING.includes(p.id));
@@ -52,7 +81,7 @@ console.log("\n[promote.py --review and sync_reviews.mjs, on scratch copies]");
   fs.mkdirSync(path.join(tree, "pipeline/entries"), { recursive: true });
   fs.copyFileSync(path.join(root, "pipeline/scripts/promote.py"), path.join(tree, "pipeline/scripts/promote.py"));
   const file = path.join(tree, "products.json");
-  const text = fs.readFileSync(realFile, "utf8");
+  const text = stagedText ?? fs.readFileSync(realFile, "utf8");
   fs.writeFileSync(file, text);
   const read = () => JSON.parse(fs.readFileSync(file, "utf8")).products;
   const NEW = "test-review-new";

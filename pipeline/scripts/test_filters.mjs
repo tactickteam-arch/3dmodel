@@ -93,6 +93,16 @@ await b.waitFor("location.pathname === '/' && document.querySelectorAll('#grid .
 const frontAll = w.filter((p) => /front[- ]?load/i.test((p.specs.find(([k]) => k === "Type") || [])[1] || p.name)).length;
 check(await b.evalJS("location.search") === "?cat=washing-machine&type=front-load" && (await cards()).length === frontAll
   && (await opts()).some((o) => o.key === "type" && o.value === "front-load" && o.on), `back from a product: the same ${frontAll} front loaders, Front load still pressed`);
+// the product page's "All products" link goes back to that same filtered list, not the whole catalogue
+await b.evalJS("document.querySelector('#grid .card').click()");
+await b.waitFor("location.pathname.startsWith('/p/') && !!document.querySelector('header .back')", 15000); await sleep(800);
+const backHref = await b.evalJS("document.querySelector('header .back').getAttribute('href')");
+await b.evalJS("document.querySelector('header .back').click()");
+await b.waitFor("location.pathname === '/' && document.querySelectorAll('#grid .card').length > 0", 20000); await sleep(600);
+check(backHref === "/?cat=washing-machine&type=front-load" && await b.evalJS("location.search") === "?cat=washing-machine&type=front-load" && (await cards()).length === frontAll,
+  `"All products" on the product page goes back to the filtered list (${backHref}): ${frontAll} front loaders`);
+await b.go(`${base}/p/${shown[0].id}`); await b.waitFor("!!document.querySelector('header .back')", 15000);
+check(await b.evalJS("document.querySelector('header .back').getAttribute('href')") === "/", `opened from outside the catalogue, "All products" goes to the whole catalogue`);
 await b.go(`${base}/?cat=nope&type=xyz&brand=nobody`); await ready(); await sleep(300);
 check((await cards()).length === shown.length && !(await opts()).some((o) => o.on), "a bad address shows every product, nothing pressed");
 
