@@ -17,7 +17,7 @@ const ROLES = { admin: "Admin", manager: "Manager", viewer: "Viewer" };
 const PAGES = [
   { id: "review", group: "Testing", label: "Review queue", ic: "checkCircle", run: reviewPage },   // #/review and #/review/<product id>
   { id: "dashboard", group: "Overview", label: "Dashboard", ic: "gauge", run: pages.dashboard },
-  { id: "orders", group: "Overview", label: "Orders", ic: "box", run: ordersPage },
+  { id: "orders", group: "Overview", label: "Milestones", ic: "box", run: ordersPage },
   { id: "analytics", group: "Overview", label: "Analytics", ic: "chart", run: pages.analytics },
   { id: "stores", group: "Business operations", label: "Stores", ic: "store", run: pages.storesPage },
   { id: "devices", group: "Business operations", label: "Devices", ic: "devices", run: pages.devicesPage },
@@ -242,7 +242,7 @@ async function route() {
 const wantsOrders = () => /^#\/orders(\/|$)/.test(location.hash);
 async function showPublicOrders() {
   destroyCharts();
-  document.title = "Orders · 3D Catalogue Admin";
+  document.title = "Milestones · 3D Catalogue Admin";
   root.innerHTML = `<div class="main" style="min-height:100vh">
     <header class="top"><div class="brand" style="display:flex;align-items:center;gap:10px;font-weight:600"><span class="logo">${icon("cube")}</span>3D Catalogue Admin</div>
       <span class="spacer"></span>${api ? `<a class="btn sm" href="#/dashboard">${icon("login")}Sign in</a>` : ""}</header>

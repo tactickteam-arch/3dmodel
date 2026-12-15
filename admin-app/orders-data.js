@@ -1,7 +1,8 @@
-// The orders the 3D models were made in, for the admin's read-only Orders page (orders.js). An item is its product
-// id on the site (products.json) or, before the product exists, the item code and name it was ordered under; the
-// page works out where each one stands from /products.json, so a product shows "Live" as soon as it goes on show.
-// A new order: add it at the end, with its own items.
+// The milestones the 3D models were made in, for the admin's read-only Milestones page (orders.js, #/orders). An item
+// is its product id on the site (products.json) or, before the product exists, the item code and name it was ordered
+// under; the page works out where each one stands from /products.json, so a product shows "Live" as soon as it goes
+// on show. A new milestone: add it at the end, with its own items. A milestone with no items yet says what it is
+// waiting for in `waitingFor`.
 export const ORDERS = [
   {
     id: "m1", name: "Milestone 1", date: "2026-11-23",
@@ -88,7 +89,7 @@ export const ORDERS = [
     ].map((id) => ({ id })),
   },
   {
-    id: "o2", name: "Order 2", date: "2026-11-23",
+    id: "o2", name: "Milestone 2", date: "2026-11-23",
     note: "The washing machine list of 23 Nov 2026: 23 washing machines and a dishwasher.",
     items: [
       {"brand": "Bosch", "code": "WOE80AG0IN", "name": "8 kg top load washing machine", "id": "bosch-woe80ag0in"},
@@ -116,5 +117,11 @@ export const ORDERS = [
       {"brand": "Whirlpool", "code": "33048", "name": "9 kg Steam front load washing machine with in-built heater, Midnight Grey", "id": "whirlpool-33048"},
       {"brand": "Whirlpool", "code": "33015", "name": "8 kg front load washing machine", "id": "whirlpool-33015"}
     ],
+  },
+  {
+    id: "m3", name: "Milestone 3", date: "2026-12-07",
+    note: "The next set of products.",
+    waitingFor: "Waiting for the products from Sangeetha",
+    items: [],
   },
 ];

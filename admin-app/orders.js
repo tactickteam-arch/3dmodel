@@ -1,7 +1,8 @@
-// #/orders: the orders the 3D models were made in (orders-data.js) and where each item stands, read from
-// /products.json. Read-only, and open without signing in (app.js shows it on its own page), because it needs nothing
-// from the database: a product counts as live when it is in products.json and not hidden.
-import { esc, icon, badge, statCard } from "./ui.js";
+// #/orders, shown as "Milestones": the milestones the 3D models were made in (orders-data.js) and where each item
+// stands, read from /products.json. Read-only, and open without signing in (app.js shows it on its own page), because
+// it needs nothing from the database: a product counts as live when it is in products.json and not hidden. One look
+// says, per milestone, how many are live, being built or waiting, and what an empty milestone is waiting for.
+import { esc, icon, badge, statCard, emptyState } from "./ui.js";
 import { finishPath } from "/site.js";
 import { siteOrigin } from "./config.js";
 import { ORDERS } from "./orders-data.js";
@@ -49,17 +50,21 @@ export async function ordersPage(ctx) {
   const { orders, loose } = orderRows((await r.json()).products);
   if (ctx.alive && !ctx.alive()) return;
   const all = orders.reduce((a, o) => a + o.items.length, 0), live = orders.reduce((a, o) => a + o.live, 0);
-  el.innerHTML = `<div class="page-head"><div><h1>Orders</h1><p>Every product in each order and where it stands. Read-only; it updates by itself as products go live.</p></div></div>
+  // what one milestone is at, in a line: its stages with their counts, or what it is waiting for when it has no items
+  const stages = (o) => o.items.length
+    ? [[o.live, "Live", "green"], [o.building, "Being built", "amber"], [o.waiting, "Waiting", "red"]].filter(([n]) => n).map(([n, l, t]) => badge(`${l} ${n}`, t)).join(" ")
+    : badge(o.waitingFor ? "Waiting" : "No products yet", "red");
+  el.innerHTML = `<div class="page-head"><div><h1>Milestones</h1><p>Every product in each milestone and where it stands. Read-only; it updates by itself as products go live.</p></div></div>
     <div class="stats">
-      ${statCard({ title: "Orders", value: String(orders.length), ic: "box" })}
+      ${statCard({ title: "Milestones", value: String(orders.length), ic: "box" })}
       ${statCard({ title: "Products live", value: `${live} of ${all}`, ic: "checkCircle", tone: "green" })}
       ${statCard({ title: "Being built", value: String(orders.reduce((a, o) => a + o.building, 0)), ic: "clock", tone: "amber" })}
-      ${statCard({ title: "Waiting", value: String(orders.reduce((a, o) => a + o.waiting, 0)), ic: "alert", tone: "red", sub: "Waiting on photos or facts" })}
+      ${statCard({ title: "Waiting", value: String(orders.reduce((a, o) => a + o.waiting, 0)), ic: "alert", tone: "red", sub: "Waiting on photos, facts or products" })}
     </div>
     ${orders.map((o) => `<section class="section" aria-labelledby="h-${o.id}" id="order-${o.id}">
-      <div class="section-head"><div><h2 id="h-${o.id}">${esc(o.name)} <span class="muted" style="font-size:14px;font-weight:400">· ${esc(df.format(new Date(o.date)))}</span></h2><p>${esc(o.note)}</p></div>
-        <div style="min-width:220px;display:grid;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${o.live} of ${o.items.length} live</span><b>${Math.round((100 * o.live) / (o.items.length || 1))}%</b></div>
+      <div class="section-head"><div><h2 id="h-${o.id}">${esc(o.name)} <span class="muted" style="font-size:14px;font-weight:400">· ${esc(df.format(new Date(o.date)))}</span></h2><p>${esc(o.note)}</p><div class="stages" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px">${stages(o)}${!o.items.length && o.waitingFor ? ` <span class="muted" style="font-size:13px">${esc(o.waitingFor)}</span>` : ""}</div></div>
+        <div style="min-width:min(220px,100%);display:grid;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${o.live} of ${o.items.length} live</span><b>${Math.round((100 * o.live) / (o.items.length || 1))}%</b></div>
         <div class="track green"><i style="width:${(100 * o.live) / (o.items.length || 1)}%"></i></div></div></div>
-      ${table(o.items)}</section>`).join("")}
-    ${loose.length ? `<section class="section" aria-labelledby="h-loose"><div class="section-head"><div><h2 id="h-loose">Not in an order yet</h2><p>Live on the site but not listed in any order.</p></div></div>${table(loose)}</section>` : ""}`;
+      ${o.items.length ? table(o.items) : emptyState("No products in this milestone yet", o.waitingFor ? ` ${o.waitingFor}.` : "")}</section>`).join("")}
+    ${loose.length ? `<section class="section" aria-labelledby="h-loose"><div class="section-head"><div><h2 id="h-loose">Not in a milestone yet</h2><p>Live on the site but not listed in any milestone.</p></div></div>${table(loose)}</section>` : ""}`;
 }

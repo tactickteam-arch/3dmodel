@@ -7,6 +7,8 @@
 //   a bad address shows everything;
 // - the keyboard stays on a pressed option; on a phone (390 px) the groups fold into one Filters sheet that Escape
 //   closes, what is chosen shows under the bar, and nothing is wider than the screen.
+// - the search finds every colour's Sangeetha item code (also another colour's, and the long form), and a card found
+//   by a later colour's code opens that colour.
 // Emulation only: headless Chrome, not a real phone.
 // usage: node test_filters.mjs <base url> <out dir>   (PORT: the browser's debugging port)
 import fs from "node:fs";
@@ -138,6 +140,65 @@ check(!(await b.evalJS("document.documentElement.scrollWidth > innerWidth")), "s
 await b.shot(`${out}/filters-390.png`);
 await b.evalJS("document.querySelector('#applied [data-key]').click()"); await sleep(200);
 check((await cards()).length === shown.filter((p) => p.category === "Refrigerator").length && !(await b.evalJS("document.getElementById('applied').innerHTML")), "a tap on it takes it off");
+// the search box's hint is read whole on the narrowest phone (the longer one of 14 Dec was cut off at 390 px)
+for (const w of [360, 390]) {
+  await b.viewport(w, 780, true, IPHONE); await sleep(300);
+  const fit = JSON.parse(await b.evalJS(`JSON.stringify((() => { const q = document.getElementById('q'), s = getComputedStyle(q), g = document.createElement('canvas').getContext('2d');
+    g.font = s.font; const room = q.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+    return { text: q.placeholder, need: Math.ceil(g.measureText(q.placeholder).width), room: Math.floor(room) }; })())`));
+  check(fit.need <= fit.room, `at ${w} px the search hint fits its box ("${fit.text}": ${fit.need} of ${fit.room} px)`);
+}
+
+// ── search by Sangeetha's item code (14 Dec 2026: 147 codes found nothing) ──
+// Staff type the code from Sangeetha's system: often another colour's (HES-690SS), or the long form with its suffix
+// (GLT3426SNPZ.APZZEBN). Every colour's every code must find its product, and a code of a colour other than the
+// first must open that colour.
+console.log("\n[search by Sangeetha item code]");
+await b.viewport(1440, 900);
+await b.go(`${base}/`);
+await ready();
+const codeRun = JSON.parse(await b.evalJS(`(async () => {
+  const { finishPath } = await import('/site.js');
+  const P = (await (await fetch('/products.json')).json()).products.filter((p) => !p.hidden);
+  const q = document.getElementById('q'), miss = [], wrongLink = [];
+  let n = 0;
+  for (const p of P) (p.finishes || []).forEach((f, i) => {
+    for (const code of [f.itemCode, f.code, ...(f.altCodes || [])].filter(Boolean).map(String)) {
+      n++;
+      q.value = code; q.dispatchEvent(new Event('input'));
+      const hrefs = [...document.querySelectorAll('#grid .card')].map((a) => a.getAttribute('href'));
+      const own = new Set(['/p/' + p.id, ...(p.finishes || []).map((_, k) => finishPath(p, k)).filter(Boolean)]);
+      if (!hrefs.some((h) => own.has(h))) miss.push(p.id + ' <- ' + code);
+    }
+  });
+  q.value = ''; q.dispatchEvent(new Event('input'));
+  return JSON.stringify({ n, miss });
+})()`));
+check(codeRun.n > 0 && codeRun.miss.length === 0, `each of the ${codeRun.n} item codes finds its product${codeRun.miss.length ? `; not found: ${codeRun.miss.slice(0, 6).join(", ")}${codeRun.miss.length > 6 ? ` and ${codeRun.miss.length - 6} more` : ""}` : ""}`);
+const hes = shown.find((p) => (p.finishes || []).some((f, i) => i > 0 && String(f.itemCode || "").trim()));
+if (hes) {
+  const k = hes.finishes.findIndex((f, i) => i > 0 && String(f.itemCode || "").trim()), f = hes.finishes[k];
+  await b.evalJS(`(() => { const q = document.getElementById('q'); q.focus(); q.value = ${JSON.stringify(f.itemCode)}; q.dispatchEvent(new Event('input')); })()`);
+  await sleep(200);
+  const c = JSON.parse(await b.evalJS(`JSON.stringify([...document.querySelectorAll('#grid .card')].map((a) => ({ href: a.getAttribute('href'), text: a.innerText })))`));
+  const want = await b.evalJS(`import('/site.js').then((m) => m.finishPath(${JSON.stringify(hes)}, ${k}))`);
+  const card = c.find((x) => x.href === want);
+  check(!!card, `${f.itemCode} (${hes.id}'s colour ${k + 1}) gives a card that opens that colour: ${want}`);
+  check(!!card && card.text.includes(`Item code ${f.itemCode}`) && card.text.includes(f.name), `that card says "Item code ${f.itemCode} · ${f.name}"`);
+  if (card) {
+    for (const type of ["keyDown", "keyUp"]) await b.send("Input.dispatchKeyEvent", { type, key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
+    await b.waitFor("!!window.__demo?.product", 30000);
+    await sleep(800);
+    const got = await b.evalJS(`({ path: decodeURIComponent(location.pathname), id: window.__demo.product.id, pressed: [...document.querySelectorAll('.swatch')].filter((x) => x.getAttribute('aria-pressed') === 'true').map((x) => x.getAttribute('aria-label') || x.title || x.textContent).join() })`);
+    check(got.id === hes.id && got.path === decodeURIComponent(want) && got.pressed.includes(f.name), `Enter opens ${got.path} with "${got.pressed}" chosen`);
+  }
+} else console.log("    (no product has a second colour with its own item code; the open-that-colour check was skipped)");
+await b.go(`${base}/`);
+await ready();
+await b.evalJS("(() => { const q = document.getElementById('q'); q.value = 'GLT3426SNPZ.APZZEBN'; q.dispatchEvent(new Event('input')); })()");
+await sleep(200);
+const longForm = await cards();
+check(longForm.length >= 1 && longForm.every((h) => h.toLowerCase().includes("glt3426")), `the long form GLT3426SNPZ.APZZEBN finds ${longForm.join(", ") || "nothing"}`);
 
 const errs = b.logs.filter((l) => /EXCEPTION|\[error\]|Uncaught/.test(l));
 check(errs.length === 0, errs.length ? `console errors: ${errs.slice(0, 3).join(" | ")}` : "no console errors");

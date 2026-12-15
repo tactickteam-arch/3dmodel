@@ -23,10 +23,16 @@ export async function launch({ port = 9444, profile, flags = [] } = {}) {
   // they piled up for days and slowed every later run
   process.on("exit", () => proc.kill());
   for (const sig of ["SIGTERM", "SIGINT", "SIGHUP", "SIGALRM"]) process.once(sig, () => process.exit(1));
+  // a Mac short of memory can take well over 10 s to start the browser: wait up to a minute, and say so plainly if it
+  // never came up, instead of failing with "reading 'webSocketDebuggerUrl'" of undefined
   let page;
-  for (let i = 0; i < 40 && !page; i++) {
+  for (let i = 0; i < 240 && !page && proc.exitCode === null; i++) {
     await sleep(250);
     try { page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page"); } catch {}
+  }
+  if (!page) {
+    proc.kill();
+    throw new Error(`the browser on port ${port} ${proc.exitCode !== null ? `exited (code ${proc.exitCode}) before it` : "never"} opened a page in 60 s (out of memory?)`);
   }
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   let id = 0;

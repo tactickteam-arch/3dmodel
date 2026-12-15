@@ -12,6 +12,8 @@
 // usage: node test_tools.mjs <base url> <out dir>      (PORT: the browser's debugging port; 9622 if unset)
 import fs from "node:fs";
 import { launch, sleep } from "./cdp.mjs";
+import { finishPath } from "../../site.js";
+import { SITE } from "../../site-config.js";
 
 const [base, out] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
@@ -103,6 +105,10 @@ check(openOnly && nOpen >= 3 && (await b.evalJS("document.querySelectorAll('#sta
 await b.evalJS("document.querySelector('[data-st=all]').click()");
 const nAll = await b.evalJS("document.querySelectorAll('#rows tr[data-id]').length");
 check(nAll > nOpen && (await b.evalJS("[...document.querySelectorAll('#rows tr')].some(tr => /Not possible/.test(tr.textContent)) && [...document.querySelectorAll('#rows tr')].some(tr => /Live/.test(tr.textContent))")), `All shows ${nAll}, live and not possible among them`);
+// the sample's open requests once came only from hidden products: with every product on show the list fell to 3, none open
+const statuses = JSON.parse(await b.evalJS("JSON.stringify([...new Set([...document.querySelectorAll('#rows tr[data-id]')].map(tr => tr.children[4].textContent.trim()))])"));
+const allStatuses = ["Requested", "Accepted", "Building", "In review", "Live", "Not possible"];
+check(nAll === 8 && allStatuses.every((s) => statuses.some((t) => t.startsWith(s))), `the sample has 8 requests in every status with ${products.filter((p) => p.hidden).length} products hidden (${statuses.join(", ")})`);
 // the sample requests use the catalogue's real Product IDs
 const sampleIds = JSON.parse(await b.evalJS("JSON.stringify([...document.querySelectorAll('#rows tr[data-id]')].map(tr => tr.querySelector('.cell-main span').textContent.match(/ID (\\d+)/)?.[1]))"));
 check(sampleIds.length && sampleIds.every((x) => inCatalogue.has(x)), `the sample requests carry real Product IDs from products.json (${sampleIds.slice(0, 3).join(", ")}…)`);
@@ -336,7 +342,7 @@ const frameInfo = JSON.parse(await b.evalJS(`JSON.stringify((() => { const f = d
 check(k.count === 3 && k.frames === 1, `plays the 3 products on show, skipping the hidden one and the unknown id (${k.count} of ${H ? 5 : 4})`);
 check(k.src === `/p/${A.id}?embed&kiosk=1&spin=0&finish=${fin}` && frameInfo.embed && frameInfo.hint === "none" && frameInfo.open === "none", `the product page in a frame, viewer only, in its colour (${k.src})`);
 check(frameInfo.turning, "Turn slowly: the product turns");
-check(k.qr === `https://3dmodel-chi-nine.vercel.app/p/${A.id}?finish=${fin}` || k.qr === `${base}/p/${A.id}?finish=${fin}`, `the corner QR code opens it on a phone (${k.qr})`);
+check(k.qr === `${SITE.publicOrigin}/p/${A.id}?finish=${fin}` || k.qr === `${base}/p/${A.id}?finish=${fin}`, `the corner QR code opens it on a phone (${k.qr})`);
 check(/See it in your room/.test(await b.evalJS("document.getElementById('qr').innerText")) && (await b.evalJS(`document.getElementById('name').innerText.includes(${js(A.finishes[1].name)})`)), "the name, model and colour beside it");
 check(await noSideScroll(), "kiosk: no sideways scroll at 1280 px");
 await b.shot(`${out}/kiosk-desktop.png`);
@@ -441,8 +447,13 @@ check(pp[0]?.body?.p_device === DEV && pp[0]?.body?.p_showing === "catalogue" &&
 // a product, in a colour
 const C1 = "aaaaaaaa-0000-4000-8000-000000000001";
 await setReply({ s3d_device_poll: { ok: true, cmd: C1, kind: "product", product: A.id, finish: fin, playlist: null } });
-await b.waitFor(`location.pathname === ${js(`/p/${A.id}`)}`, 10000);
-check((await b.evalJS("location.search")) === `?finish=${fin}`, `a product sent to it opens, in its colour (/p/${A.id}?finish=${fin})`);
+// the device opens /p/<id>?finish=<colour>; the product page then puts that colour's own address in the bar
+// (/p/<item code>, or /p/<item code>/<colour>), so either address is the product in its colour
+const sentTo = [`/p/${A.id}?finish=${fin}`, encodeURI(finishPath(A, 1) || "")];
+const here = () => b.evalJS("location.pathname + location.search");
+await b.waitFor(`window.__demo?.product?.id === ${js(A.id)}`, 10000);
+const opened = await here();
+check(sentTo.includes(opened), `a product sent to it opens, in its colour (${opened})`);
 await b.waitFor("!!document.getElementById('s3dTapGo')", 30000);
 check((await b.evalJS("document.getElementById('s3dTapGo').textContent")) === "Tap to view in your room" && (await b.evalJS("document.activeElement?.id === 's3dTapGo'")), "a big “Tap to view in your room” button comes up, focused");
 await b.shot(`${out}/device-tap.png`);
@@ -450,7 +461,8 @@ await b.waitFor(`JSON.parse(localStorage.getItem('__calls')).some(c => c.name ==
 check(true, "the next poll reports it opened (the command's id) and what it shows");
 await b.evalJS("window.__same = 1");
 await sleep(9000);
-check(await b.evalJS(`window.__same === 1 && location.pathname === ${js(`/p/${A.id}`)}`), "the same command isn't acted on twice");
+const after = await here();
+check((await b.evalJS(`window.__same === 1 && window.__demo?.product?.id === ${js(A.id)}`)) && sentTo.includes(after), `the same command isn't acted on twice (still ${after}, not reloaded)`);
 await b.evalJS("document.getElementById('s3dTapGo').click()");
 await sleep(400);
 check(await b.evalJS("!document.getElementById('s3dTap') && !document.getElementById('sheet').classList.contains('hide')"), "the tap starts the page's own “View in your room” (here, its guide)");

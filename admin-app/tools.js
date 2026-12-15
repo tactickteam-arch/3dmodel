@@ -103,11 +103,16 @@ function demoData({ me, users, devices, write, wait }) {
   const ready = loadProducts().then((all) => {
     const staff = [users.find((u) => u.user_id === "demo-2") || me, users.find((u) => u.user_id === "demo-4") || me, users.find((u) => u.user_id === "demo-3") || me, me];
     const ids = [...catalogueIds(all)].map(([sid, { p, f }]) => ({ sid, p, f, url: f?.sangeethaUrl || p.sangeethaUrl }));
-    const shown = ids.filter((x) => !x.p.hidden), hidden = ids.filter((x) => x.p.hidden);
+    // one request per product, not one per colour
+    const own = (list) => list.filter((x, i) => list.findIndex((y) => y.p === x.p) === i);
+    const shown = own(ids.filter((x) => !x.p.hidden));
+    // the open and declined requests use the hidden products first, then products further down the list: with every
+    // product on show there are no hidden ones, and the sample lost all its open requests
+    const later = [...own(ids.filter((x) => x.p.hidden)), ...shown.slice(3)];
     const plan = [
       [shown[0], "live", "high", 26, 0], [shown[1], "live", "normal", 22, 2], [shown[2], "review", "high", 9, 1],
-      [hidden[0], "building", "urgent", 6, 3], [hidden[1], "accepted", "normal", 4, 1], [hidden[2], "requested", "high", 1.3, 0],
-      [hidden[3], "requested", "low", 0.4, 1], [hidden[4], "declined", "normal", 12, 2],
+      [later[0], "building", "urgent", 6, 3], [later[1], "accepted", "normal", 4, 1], [later[2], "requested", "high", 1.3, 0],
+      [later[3], "requested", "low", 0.4, 1], [later[4], "declined", "normal", 12, 2],
     ].filter(([x]) => x);
     const steps = ["requested", "accepted", "building", "review", "live"];
     plan.forEach(([x, status, priority, ago, who_], i) => {

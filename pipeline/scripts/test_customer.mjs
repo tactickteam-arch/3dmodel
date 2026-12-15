@@ -76,16 +76,20 @@ await load("haier-hrb-3752bnsa-p");
 const r = JSON.parse(await b.evalJS("JSON.stringify(document.querySelector('model-viewer').getBoundingClientRect())"));
 const spot = JSON.parse(await b.evalJS(`(() => { const mv = document.querySelector('model-viewer'), r = mv.getBoundingClientRect(); for (let fy = 0.45; fy < 0.8; fy += 0.02) for (let fx = 0.4; fx < 0.6; fx += 0.02) { const x = r.x + r.width * fx, y = r.y + r.height * fy, h = mv.positionAndNormalFromPoint(x, y); if (h && h.normal.z > 0.9) return JSON.stringify({ x, y }); } return 'null'; })()`));
 const dbl = async () => { for (let i = 0; i < 2; i++) { await b.send("Input.dispatchMouseEvent", { type: "mousePressed", ...spot, button: "left", clickCount: 1 }); await sleep(30); await b.send("Input.dispatchMouseEvent", { type: "mouseReleased", ...spot, button: "left", clickCount: 1 }); await sleep(90); } };
-const fov0 = await b.evalJS("document.querySelector('model-viewer').getFieldOfView()");
-await dbl(); await sleep(1800);
+// the camera eases to its new lens over many frames: on a Mac short of memory 1.8 s caught it part way (30 -> 24.9
+// degrees), so wait until the lens holds still (up to 15 s) instead of a fixed time
+const fov = () => b.evalJS("document.querySelector('model-viewer').getFieldOfView()");
+const still = async () => { await sleep(400); let last = await fov(), same = 0; for (let i = 0; i < 100 && same < 3; i++) { await sleep(150); const f = await fov(); same = Math.abs(f - last) < 0.05 ? same + 1 : 0; last = f; } };
+const fov0 = await fov();
+await dbl(); await still();
 const fov1 = await b.evalJS("document.querySelector('model-viewer').getFieldOfView()");
 const allShown = await b.evalJS("!document.getElementById('btnAll').classList.contains('hide')");
 await b.shot(`${out}/closeup.png`);
 check(spot && fov1 < fov0 / 2 && allShown, `double-click: close up (lens ${fov0.toFixed(1)} -> ${fov1.toFixed(1)} degrees) and "See all of it" shows`);
-await dbl(); await sleep(1800);
+await dbl(); await still();
 const fov2 = await b.evalJS("document.querySelector('model-viewer').getFieldOfView()");
 check(Math.abs(fov2 - fov0) < 1 && await b.evalJS("document.getElementById('btnAll').classList.contains('hide')"), `a second double-click shows the whole product again (lens ${fov2.toFixed(1)})`);
-await dbl(); await sleep(1500); await tap("#btnAll"); await sleep(1500);
+await dbl(); await still(); await tap("#btnAll"); await still();
 check(Math.abs(await b.evalJS("document.querySelector('model-viewer').getFieldOfView()") - fov0) < 1, `"See all of it" shows the whole product`);
 check(!(await st()).lid, "none of the double-clicks opened the lid");
 

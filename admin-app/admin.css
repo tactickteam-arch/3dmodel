@@ -10,7 +10,7 @@
   --line-2: #34343A;
   --text: #F4F4F5;
   --muted: #A1A1AA;
-  --dim: #71717A;
+  --dim: #85858E;  /* 5.2:1 on the sidebar and page (WCAG AA); #71717A was 3.9 */
   --orange: #F58A29;
   --orange-dk: #B85A12;
   --orange-bg: rgba(245, 138, 41, 0.12);

@@ -2,11 +2,11 @@
 // it at the size the camera model predicts, dragging (slow and fast), the suggested spots, turning, opening
 // parts, the fine-tune sliders, saving the picture, an upright photo and a broken file.
 // The test photo is drawn in the page, so nothing needs to be on disk.
-// usage: node test_room.mjs <baseUrl> <outDir>
+// usage: node test_room.mjs <baseUrl> <outDir> [product ids...]
 import fs from "node:fs";
 import { launch, sleep } from "./cdp.mjs";
 
-const [base, out] = process.argv.slice(2);
+const [base, out, ...only] = process.argv.slice(2);   // product ids after the out dir: only those (default: every product on show)
 // products whose footprint isn't a W x D box, from pipeline/entries/gate.json (a person writes it)
 const FOOTPRINT = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(new URL("../entries/gate.json", import.meta.url), "utf8"))).filter(([, v]) => v?.footprint).map(([k, v]) => [k, v.footprint]));
 fs.mkdirSync(out, { recursive: true });
@@ -42,7 +42,7 @@ const drawnSize = () => b.evalJS(`(async()=>{const m=document.querySelector('.ro
 await b.go(`${base}/`);
 await sleep(1500);
 const catalogue = JSON.parse(await b.evalJS("fetch('/products.json').then((r) => r.text())"));
-for (const p of catalogue.products.filter((p) => !p.hidden)) {
+for (const p of catalogue.products.filter((p) => !p.hidden && (!only.length || only.includes(p.id)))) {
   console.log(`[${p.id}]`);
   const wall = p.placement === "wall";
   const Hm = parseFloat(p.size.h) / 100, Wm = parseFloat(p.size.w) / 100;

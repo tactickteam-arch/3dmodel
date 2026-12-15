@@ -7,6 +7,8 @@
 // 2. real mode shows the sign-in screen (no sample numbers) without touching the database;
 // 3. track.js: off on localhost; with ?track=1 it sends the right body to s3d_track (fetch is stubbed, so
 //    nothing reaches Supabase); the product page's hooks; pairing with ?pair=CODE.
+// 4. the Milestones page (#/orders) without signing in: every milestone, its live/built/waiting counts worked out
+//    from orders-data.js and products.json, waiting reasons, no "Order N" left, and no sideways scroll on a phone.
 // usage: node test_admin.mjs <base url> <out dir> [product id]      (PORT: the browser's debugging port)
 import fs from "node:fs";
 import { launch, sleep } from "./cdp.mjs";
@@ -498,8 +500,49 @@ check(c.some((x) => x.body.p_kind === "VIEW" && x.body.p_device === "11111111-22
 const trackLogs = b.logs.slice(logsBefore).filter((l) => /s3d|track/i.test(l));
 check(trackLogs.length === 0, `track.js writes nothing to the console${trackLogs.length ? ": " + trackLogs.join(" | ") : ""}`);
 
-// xr.js still loads
+// xr.js still loads (checked here, on the product page above: xr.js needs that page's import map for three)
 check((await b.evalJS("import('/xr.js').then(m => typeof m.runXR)")) === "function", "xr.js loads (runXR exported)");
+
+// ── 4. the Milestones page (#/orders), open without signing in: every milestone with its stage counts ──
+// The counts are worked out here from admin-app/orders-data.js and /products.json, the same way the page should.
+{
+  const { ORDERS } = await import(new URL("../../admin-app/orders-data.js", import.meta.url));
+  const byId = new Map(products.map((p) => [p.id, p]));
+  const want = ORDERS.map((o) => ({
+    name: o.name, n: o.items.length, waitingFor: o.waitingFor || "",
+    live: o.items.filter((it) => it.id && byId.get(it.id) && !byId.get(it.id).hidden).length,
+    reasons: o.items.filter((it) => !(it.id && byId.get(it.id)) && it.waiting).map((it) => it.waiting),
+  }));
+  for (const [w, h, mobile, label] of [[1440, 900, false, "desktop"], [390, 844, true, "phone"]]) {
+    console.log(`\n[Milestones page, not signed in, ${label} ${w}×${h}]`);
+    await b.viewport(w, h, mobile, mobile ? IPHONE : DESKTOP);
+    await b.go(`${base}/admin#/orders`);
+    const ready = await b.waitFor("document.getElementById('page')?.dataset.ready === 'orders'", 20000);
+    check(ready, "the Milestones page opens without signing in");
+    const r = JSON.parse(await b.evalJS(`JSON.stringify({
+      h1: document.querySelector('#page h1')?.textContent.trim(),
+      title: document.title,
+      sections: [...document.querySelectorAll('#page section')].map((s) => ({ h2: s.querySelector('h2')?.textContent || '',
+        stages: s.querySelector('.stages')?.innerText || '', text: s.innerText })),
+      all: document.getElementById('page').innerText })`));
+    check(r.h1 === "Milestones" && /^Milestones/.test(r.title), `the page is called "${r.h1}" (tab: "${r.title}")`);
+    check(!/\bOrders?\s+\d/.test(r.all), "no milestone is still called \"Order N\"");
+    for (const m of want) {
+      const s = r.sections.find((x) => x.h2.startsWith(m.name));
+      check(!!s, `${m.name} has its own section`);
+      if (!s) continue;
+      if (m.n) {
+        check(s.stages.includes(`Live ${m.live}`) || (m.live === 0 && !/Live/.test(s.stages)), `${m.name}: its stages line says ${m.live} live ("${s.stages.replace(/\s+/g, " ")}")`);
+        check(s.text.includes(`${m.live} of ${m.n} live`), `${m.name}: ${m.live} of ${m.n} live`);
+        for (const why of m.reasons) check(s.text.includes(why), `${m.name}: a waiting product says why ("${why}")`);
+      } else {
+        check(/Waiting/.test(s.stages) && (!m.waitingFor || s.text.includes(m.waitingFor)), `${m.name}: no products yet, and it says what it waits for ("${m.waitingFor}")`);
+      }
+    }
+    check(await noSideScroll(), `Milestones page: no sideways scroll at ${w} px`);
+    await b.shot(`${out}/${label}-milestones.png`);
+  }
+}
 
 const errs = errors();
 check(errs.length === 0, `no console errors${errs.length ? ":\n    " + errs.slice(0, 8).join("\n    ") : ""}`);

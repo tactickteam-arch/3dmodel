@@ -29,7 +29,7 @@
     --paper: #F4F4F5;
     --card: #FFFFFF;
     --copper: #F58A29;
-    --copper-dk: #B85A12;
+    --copper-dk: #A95311;  /* 4.6:1 or more on every light background here (WCAG AA); #B85A12 was 4.0-4.2 */
     --copper-bg: #FDEBDC;
     --slate: #5E6066;
     --hair: #E3E3E6;
@@ -253,7 +253,7 @@
     .search input { font-size: 16px; } /* (no zoom on iPhone when it takes focus) */
     .results { left: 8px; right: 8px; width: auto; }
     .fbtn { height: 32px; padding: 0 10px; font-size: 12.5px; }
-    .fbtn .lbl { display: none; }
+    .fbtn .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* out of sight, still the button's name */
     .filters { left: 8px; right: 8px; width: auto; }
     .minimap { left: auto; right: 12px; top: 12px; padding: 6px; }
     .tourbar { top: auto; bottom: calc(var(--dock-h) + 12px); }
@@ -343,7 +343,7 @@
       <button class="fbtn" id="btnFilters" type="button" aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="lbl">Filters</span></button>
       <div class="search" id="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Search brand, model or item code" autocomplete="off" spellcheck="false" aria-label="Search the showroom" aria-controls="results" aria-expanded="false" enterkeyhint="go">
+        <input id="q" type="search" role="combobox" aria-autocomplete="list" placeholder="Search brand, model or item code" autocomplete="off" spellcheck="false" aria-label="Search the showroom" aria-controls="results" aria-expanded="false" enterkeyhint="go">
         <kbd>/</kbd>
       </div>
     </div>

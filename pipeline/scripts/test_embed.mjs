@@ -54,11 +54,13 @@ for (const ev of ["Target.targetCreated", "Target.targetInfoChanged"]) b.on(ev, 
 await b.send("Target.setDiscoverTargets", { discover: true });
 await b.viewport(1366, 900, false);
 await b.go(host);
-// the frame can take a while to attach on a busy machine
+// the frame can take a while to attach on a busy machine, and the page puts its colour's address in only once its
+// script has run: waiting for any /p/ address caught the frame before that on a slow Mac
 let child;
-for (let t = 0; t < 60 && !child?.url?.includes("/p/"); t++) {
+const landed = () => child?.url?.includes(`${at}?embed`);
+for (let t = 0; t < 60 && !landed(); t++) {
   child = (await b.send("Page.getFrameTree")).result.frameTree.childFrames?.[0]?.frame;
-  if (!child?.url?.includes("/p/")) await sleep(500);
+  if (!landed()) await sleep(500);
 }
 check(!!child && child.url.includes(`${at}?embed`) && new URL(child.url).origin !== new URL(host).origin, `the frame is on another origin (${child?.url})`);
 const world = await b.send("Page.createIsolatedWorld", { frameId: child.id, worldName: "t" });

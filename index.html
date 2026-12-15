@@ -27,7 +27,7 @@
     --paper: #F4F4F5;
     --card: #FFFFFF;
     --orange: #F58A29;
-    --orange-dk: #B85A12;
+    --orange-dk: #A95311;  /* 4.6:1 or more on every light background here (WCAG AA); #B85A12 was 4.0-4.2 */
     --orange-bg: #FDEBDC;
     --slate: #5E6066;
     --hair: #E3E3E6;
@@ -158,7 +158,7 @@
   .empty b { color: var(--ink); }
   footer { border-top: 1px solid var(--hair); padding: 22px 0 36px; font-size: 13px; line-height: 1.6; color: var(--slate); }
   footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
-  .built-by { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--slate); opacity: .75; white-space: nowrap; }
+  .built-by { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--slate); opacity: .9; white-space: nowrap; }
   .built-by img { height: 13px; width: auto; display: block; }
   .embed header, .embed .hero { display: none; }
   .note { margin: 24px 0 0; padding: 14px 18px; border-radius: 14px; background: var(--orange-bg); font-size: 16px; line-height: 1.45; }
@@ -222,7 +222,7 @@
   <div class="bar">
     <label class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Search model number or name" aria-label="Search by model number or name" autocomplete="off">
+      <input id="q" type="search" placeholder="Model, item code or name" aria-label="Search by model number, item code or name" autocomplete="off">
     </label>
     <div class="chips" id="chips" role="group" aria-label="Category"></div>
     <button class="fbtn" id="fbtn" type="button" aria-haspopup="dialog" aria-controls="fsheet" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<span class="n" id="fbtnN"></span></button>
@@ -249,7 +249,7 @@
 </div>
 
 <script type="module">
-import { esc, CATEGORIES, fitCheck, finishSlug } from "/site.js";
+import { esc, CATEGORIES, fitCheck, finishSlug, finishPath } from "/site.js";
 import { shownProducts } from "/live.js";
 import { loadPrices, mopOf, mopText } from "/prices.js";
 // products marked "hidden": true stay in products.json and /models, but are not shown; remove the flag to show one again.
@@ -271,6 +271,15 @@ const remember = () => { writeURL(); history.replaceState({ ...history.state, ca
 addEventListener("pagehide", remember);
 document.addEventListener("click", (e) => { if (e.target.closest?.("a.card")) remember(); }, true);
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+// What a search finds in one product: its model, name, brand and category, or any colour's Sangeetha item code (staff
+// type the code from Sangeetha's own system, often another colour's, e.g. HES-690SS, or the long form with its
+// suffix, e.g. GLT3426SNPZ.APZZEBN). `fin` is the colour whose code matched, so its card opens that colour.
+const codesOf = (f) => [f.itemCode, f.code, ...(f.altCodes || [])].filter(Boolean).map(String);
+function matchOf(p, n) {
+  if (!n || norm(`${p.model} ${p.name} ${p.brand} ${p.category}`).includes(n)) return { hit: true, fin: -1 };
+  const fin = (p.finishes || []).findIndex((f) => codesOf(f).some((c) => norm(c).includes(n)));
+  return { hit: fin >= 0, fin };
+}
 const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const AR = svg('<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>');
 const TICK = svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>');
@@ -503,7 +512,7 @@ $("cclear").addEventListener("click", () => { picks = []; try { localStorage.rem
 function render() {
   const query = q.value.trim();
   const n = norm(query);
-  const inSearch = products.filter((p) => !n || norm(`${p.model} ${p.name} ${p.brand} ${p.category}`).includes(n));
+  const inSearch = products.filter((p) => matchOf(p, n).hit);
   const list = inSearch.filter((p) => (!cat || p.category === cat) && passes(p, groupsNow()));
   renderFilters(inSearch, list);
   const grid = $("grid");
@@ -515,12 +524,17 @@ function render() {
   }
   grid.innerHTML = list.map((p) => {
     const tags = [`W ${parseFloat(p.size.w)} × H ${parseFloat(p.size.h)} × D ${parseFloat(p.size.d)} cm`, p.parts?.length ? "Opens: " + p.parts.map((x) => x.label).join(", ") : null].filter(Boolean);
-    return `<div class="cell"><a class="card" href="/p/${p.id}">
+    // found by a colour's item code: show that code and colour, and open that colour (the first colour is the product)
+    const m = matchOf(p, n), f = m.fin >= 0 ? p.finishes[m.fin] : null;
+    const code = f ? codesOf(f).find((c) => norm(c).includes(n)) : null;
+    const href = m.fin > 0 ? finishPath(p, m.fin) || `/p/${p.id}` : `/p/${p.id}`;
+    return `<div class="cell"><a class="card" href="${esc(href)}">
       <div class="pic"><img src="${p.thumb}" alt="${esc(p.name)}" loading="lazy" width="900" height="900"><span class="badge">${AR}3D and AR</span></div>
       <div class="body">
         <img class="brandlogo" src="${p.brandLogo}" alt="${esc(p.brand)}" loading="lazy" decoding="async">
         <h2>${esc(p.shortName)}</h2>
         <div class="model">Model ${highlight(p.model, query)}</div>
+        ${f ? `<div class="model matched">Item code ${highlight(code, query)} · ${esc(f.name)}</div>` : ""}
         ${mopLine(p)}
         <div class="tags">${tags.map((t) => `<span>${esc(t)}</span>`).join("")}${fitsTag(p)}</div>
         <div class="open">Open in 3D <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
