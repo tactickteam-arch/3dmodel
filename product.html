@@ -401,6 +401,21 @@
   .embed .embed-open svg { color: var(--copper); }
   .embed #btnShowFeat { top: 72px; }
   .embed .hint { right: auto; max-width: calc(100% - 230px); }
+  /* the box is shown to the customer as it is (Sangeetha Connect, sangeetha.com): the product, its features and its
+     colours, nothing else. The colours sit on the 3D view, just above the part buttons */
+  .colours { display: none; }
+  .customer-box .colours:not(.hide) { position: absolute; left: 50%; bottom: calc(var(--bar, 0px) + 32px); transform: translateX(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 5px; width: max-content; max-width: calc(100% - 16px); padding: 6px 10px 8px; border-radius: 22px; transition: opacity .25s; }
+  .customer-box .stage.parts-below .colours:not(.hide) { position: relative; left: auto; bottom: auto; transform: none; flex: none; margin: 6px auto 0; }
+  .colours small { font-size: 12.5px; line-height: 1.2; color: var(--slate); text-align: center; }
+  .colours small b { color: var(--navy); font-weight: 600; }
+  .colours div { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .colours button { width: 30px; height: 30px; flex: none; border-radius: 50%; border: 2px solid transparent; padding: 0; background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+  .colours button[aria-pressed="true"] { border-color: var(--navy); box-shadow: inset 0 0 0 2px #fff; }
+  /* a feature's card takes that spot while it is open */
+  .customer-box .stage:has(.fcard:not(.gone)) .colours { opacity: 0; pointer-events: none; }
+  /* the view buttons under "Show features", never behind it; the four set views go (dragging turns it) */
+  .customer-box .controls { top: 124px; bottom: auto; transform: none; }
+  .customer-box .controls .view, .customer-box .controls hr:nth-of-type(2) { display: none; }
 </style>
 </head>
 <body>
@@ -475,6 +490,7 @@
       <button class="view" data-view="top" title="View from above" aria-label="View from above">Top</button>
     </div>
 
+    <div class="colours glass hide" id="colours" role="group" aria-label="Colours"><small id="colourName"></small><div id="colourDots"></div></div>
     <div class="parts glass hide" id="parts" role="group" aria-label="Open and close"></div>
 
     <div class="fcard glass gone" id="fcard" role="dialog" aria-labelledby="fcTitle" aria-hidden="true" inert>
@@ -749,6 +765,9 @@ const androidChrome = isAndroid && /Chrome\/\d/.test(ua) && !/SamsungBrowser|Edg
 // site's frame is not dependable on every phone, so its button opens the full page in a new tab.
 if (new URLSearchParams(location.search).has("embed")) {
   document.documentElement.classList.add("embed");
+  // the box a customer is shown as it is (Sangeetha Connect, sangeetha.com): its colours on the 3D view, nothing over
+  // the product. The kiosk's frames (&kiosk) dress themselves and stay as they were
+  if (!new URLSearchParams(location.search).has("kiosk")) document.documentElement.classList.add("customer-box");
   $("embedOpen").href = shareUrl;
 }
 const platform = hasQuickLook ? (isVisionPro ? "visionos" : "ios")
@@ -862,6 +881,7 @@ if (platform === "desktop") $("arNote").querySelector("span").textContent = "Rea
 function renderSwatches() {
   $("swatches").innerHTML = "";
   $("arFinishes").innerHTML = "";
+  $("colourDots").innerHTML = "";
   product.finishes.forEach((f, i) => {
     const bg = f.swatch ? `background-image:url(${f.swatch})` : `background:${f.swatchColor}`;
     const b = document.createElement("button");
@@ -877,8 +897,23 @@ function renderSwatches() {
     a.setAttribute("aria-pressed", String(i === finishIndex));
     a.addEventListener("click", () => chooseFinish(i));
     $("arFinishes").appendChild(a);
+    // ?embed: the same colours on the 3D view
+    const d = document.createElement("button");
+    d.type = "button";
+    d.style.cssText = bg;
+    d.title = f.name;
+    d.setAttribute("aria-label", f.name);
+    d.setAttribute("aria-pressed", String(i === finishIndex));
+    d.addEventListener("click", () => chooseFinish(i));
+    $("colourDots").appendChild(d);
   });
   $("arFinishes").classList.toggle("hide", product.finishes.length < 2);
+  $("colours").classList.toggle("hide", product.finishes.length < 2);
+  nameColour();
+}
+// the chosen colour's name over the dots (?embed)
+function nameColour() {
+  $("colourName").innerHTML = `${product.finishes.length} colours · <b>${esc(product.finishes[finishIndex].name)}</b>`;
 }
 // MOP: the chosen colour's, or the placeholder until the server has /prices.json (prices.js)
 let prices = null;
@@ -893,7 +928,8 @@ function applyFinish(i) {
   renderMop();
   const f = product.finishes[i];
   if (f.variant || (product.finishes || []).length > 1) mv.variantName = f.variant || null;
-  document.querySelectorAll("#swatches .swatch, #arFinishes button").forEach((b) => b.setAttribute("aria-pressed", String([...b.parentNode.children].indexOf(b) === i)));
+  document.querySelectorAll("#swatches .swatch, #arFinishes button, #colourDots button").forEach((b) => b.setAttribute("aria-pressed", String([...b.parentNode.children].indexOf(b) === i)));
+  nameColour();
 }
 // a colour the shopper picks: shown, and kept in the address and the share links
 function chooseFinish(i) {
@@ -933,13 +969,27 @@ function renderParts() {
   }
   fitParts();
 }
-// the buttons sit under the model on phones, and wherever they don't fit across it in one row
+// the buttons sit under the model on phones, in the customer's box (?embed: nothing there may cover the product), and
+// wherever they don't fit across it in one row
 function fitParts() {
   const stage = $("stage"), bar = $("parts");
   const buttons = [...bar.children], gap = 8, pad = 12;
   const need = buttons.reduce((w, b) => w + b.offsetWidth, 0) + gap * Math.max(0, buttons.length - 1) + pad;
-  stage.classList.toggle("parts-below", innerWidth <= 900 || need > stage.clientWidth - 32);
+  stage.classList.toggle("parts-below", document.documentElement.classList.contains("customer-box") || innerWidth <= 900 || need > stage.clientWidth - 32);
+  fitColours();
   stage.style.setProperty("--bar", `${bar.offsetHeight}px`);
+}
+// ?embed's colour dots: one row when they fit, else rows of even length (6 and 5, not 10 and 1)
+function fitColours() {
+  const row = $("colourDots"), dots = [...row.children];
+  row.style.maxWidth = "";
+  if (dots.length < 2 || !dots[0].offsetWidth) return;
+  const step = dots[0].offsetWidth + (parseFloat(getComputedStyle(row).columnGap) || 0);
+  const box = $("colours"), cs = getComputedStyle(box);
+  const room = $("stage").clientWidth - 16 - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const perRow = Math.max(1, Math.floor((room + step - dots[0].offsetWidth) / step));
+  // + 1 px: a width that fits them exactly can still wrap the last one on a rounding error
+  if (dots.length > perRow) row.style.maxWidth = `${Math.ceil(dots.length / Math.ceil(dots.length / perRow)) * step - (step - dots[0].offsetWidth) + 1}px`;
 }
 new ResizeObserver(() => fitParts()).observe($("stage"));
 new MutationObserver(() => fitParts()).observe($("parts"), { childList: true, subtree: true, characterData: true }); // Fill joins once the model loads

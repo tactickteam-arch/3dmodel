@@ -28,6 +28,8 @@ const [a, b2] = products;
 const PAGES = [
   ["catalogue", "/", "document.querySelectorAll('#grid .card').length > 0"],
   ["product", `/p/${many.id}`, "document.querySelector('model-viewer')?.loaded === true"],
+  // the box Sangeetha Connect and sangeetha.com show the customer, with its colour dots on the 3D view
+  ["product box (?embed)", `/p/${many.id}?embed`, "document.querySelector('model-viewer')?.loaded === true"],
   ["compare", `/compare?a=${a.id}&b=${b2.id}`, "window.__compare && window.__compare.sides.every((s) => !s.mv || s.mv.loaded)"],
   ["showroom", "/showroom?cap=4", "!!window.__showroom && !document.getElementById('loading')"],
   ["admin (demo)", "/admin?demo=1#/dashboard", "window.__admin?.page === 'dashboard'"],

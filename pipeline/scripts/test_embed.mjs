@@ -2,7 +2,10 @@
 // 1. on its own: header and side panel hidden, the viewer fills the window, "View in your room" links to the full page
 //    without ?embed, doors and Fill still work, no console errors;
 // 2. inside an iframe on another origin (a mock retailer page): it loads, Fill works from inside the frame,
-//    and the AR link opens the full page in a new tab.
+//    and the AR link opens the full page in a new tab;
+// 3. the colours on the 3D view (the box Sangeetha Connect shows the customer), on the product with the most colours,
+//    phone to laptop: all of them, in even rows, under the product with the part buttons, nothing on top of anything,
+//    a tapped colour shown, named and carried into "View in your room".
 // usage: node test_embed.mjs <site base url> <host page url> <out dir> [product id]
 import fs from "node:fs";
 import { launch, sleep } from "./cdp.mjs";
@@ -37,6 +40,68 @@ for (const [w, h, mobile] of [[900, 640, false], [390, 480, true]]) {
   check(r.open !== "none" && r.target === "_blank" && r.href.endsWith(at), `${w}×${h}: "View in your room" opens ${r.href} in a new tab`);
   await b.shot(`${out}/embed-${w}x${h}.png`);
 }
+// 3. the box a customer is shown (Sangeetha Connect, sangeetha.com): the product, its features and its colours, and
+// nothing covering the product. Checked on the product with the most colours, phone to laptop
+const catalogue = JSON.parse(fs.readFileSync(new URL("../../products.json", import.meta.url), "utf8")).products.filter((p) => !p.hidden);
+const many = [...catalogue].sort((x, y) => y.finishes.length - x.finishes.length)[0];
+const one = catalogue.find((p) => p.finishes.length === 1);
+console.log(`\n[${many.id}?embed: ${many.finishes.length} colours on the 3D view]`);
+const boxes = `JSON.stringify((() => {
+  const box = (el) => { if (!el) return null; const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+    return r.width && r.height && s.display !== 'none' && s.visibility !== 'hidden' && +s.opacity > 0 ? { l: r.left, t: r.top, r: r.right, b: r.bottom } : null; };
+  const dots = [...document.querySelectorAll('#colourDots button')];
+  const rows = {}; for (const d of dots) { const t = Math.round(d.getBoundingClientRect().top); rows[t] = (rows[t] || 0) + 1; }
+  return { colours: box(document.getElementById('colours')), parts: box(document.getElementById('parts')), viewer: box(document.querySelector('model-viewer')),
+    open: box(document.getElementById('embedOpen')), feat: box(document.getElementById('btnShowFeat')), controls: box(document.querySelector('.controls')),
+    dots: dots.length, inside: dots.every((d) => { const r = d.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight && r.width >= 24; }),
+    rows: Object.values(rows), name: document.getElementById('colourName').textContent, pressed: dots.findIndex((d) => d.getAttribute('aria-pressed') === 'true'),
+    views: [...document.querySelectorAll('.controls .view')].filter((v) => v.offsetWidth).length, w: innerWidth, h: innerHeight };
+})())`;
+const meet = (a, c) => a && c && a.l < c.r - 0.5 && c.l < a.r - 0.5 && a.t < c.b - 0.5 && c.t < a.b - 0.5;
+for (const [w, h, mobile] of [[360, 520, true], [390, 560, true], [820, 600, true], [1280, 640, false]]) {
+  await b.viewport(w, h, mobile);
+  await b.go(`${base}/p/${many.id}?embed`);
+  await b.waitFor("document.querySelector('model-viewer')?.loaded === true", 60000);
+  await sleep(1500);
+  const r = JSON.parse(await b.evalJS(boxes));
+  check(r.colours && r.dots === many.finishes.length && r.inside, `${w}×${h}: all ${many.finishes.length} colours on the 3D view, inside the box (${r.dots} shown)`);
+  check(Math.max(...r.rows) - Math.min(...r.rows) <= 1, `${w}×${h}: colour rows of even length (${r.rows.join(" + ")})`);
+  check(r.name.includes(many.finishes[0].name) && r.pressed === 0, `${w}×${h}: names the colour shown ("${r.name}")`);
+  check(r.colours && r.viewer && r.colours.t >= r.viewer.b - 0.5 && r.parts && r.parts.t >= r.colours.b - 0.5, `${w}×${h}: colours and part buttons under the product, not over it`);
+  const clash = [["colours", "parts"], ["colours", "open"], ["colours", "feat"], ["colours", "controls"], ["feat", "controls"], ["open", "feat"], ["open", "controls"]].filter(([x, y]) => meet(r[x], r[y]));
+  check(!clash.length, `${w}×${h}: no two buttons on top of each other${clash.length ? ` (${clash.map((c) => c.join("/")).join(", ")})` : ""}`);
+  check(r.views === 0, `${w}×${h}: no Front/Side/Back/Top buttons`);
+  await b.shot(`${out}/colours-${w}x${h}.png`);
+}
+// a colour tapped: shown at once, named, and "View in your room" opens that colour
+const pick = Math.min(2, many.finishes.length - 1);
+await b.evalJS(`document.querySelectorAll('#colourDots button')[${pick}].click()`);
+await sleep(600);
+const after = JSON.parse(await b.evalJS(`JSON.stringify({ variant: document.querySelector('model-viewer').variantName, name: document.getElementById('colourName').textContent,
+  pressed: [...document.querySelectorAll('#colourDots button')].findIndex((d) => d.getAttribute('aria-pressed') === 'true'), href: document.getElementById('embedOpen').href, path: location.pathname })`));
+const want = encodeURI(finishPath(many, pick));
+check(after.variant === (many.finishes[pick].variant || null) && after.pressed === pick && after.name.includes(many.finishes[pick].name), `tapping ${many.finishes[pick].name} shows it and names it`);
+check(after.href.endsWith(want) && !after.href.includes("embed") && after.path === want, `"View in your room" then opens ${want}`);
+// a feature's card takes the colours' spot while it is open
+await b.evalJS("window.__demo.showFeature(0)");
+await sleep(900);
+check(await b.evalJS("+getComputedStyle(document.getElementById('colours')).opacity === 0 && getComputedStyle(document.getElementById('colours')).pointerEvents === 'none'"), "a feature's card hides the colours while it is open");
+await b.evalJS("window.__demo.closeFeature()");
+await sleep(900);
+check(await b.evalJS("+getComputedStyle(document.getElementById('colours')).opacity === 1"), "closing the card brings the colours back");
+// one colour: no row; the full page: its colours stay in the side panel
+await b.go(`${base}/p/${one.id}?embed`);
+await b.waitFor("document.querySelector('model-viewer')?.loaded === true", 60000);
+check(await b.evalJS("getComputedStyle(document.getElementById('colours')).display === 'none'"), `${one.id} (one colour): no colour row`);
+await b.viewport(1280, 800, false);
+await b.go(`${base}/p/${many.id}`);
+await b.waitFor("document.querySelector('model-viewer')?.loaded === true", 60000);
+check(await b.evalJS("getComputedStyle(document.getElementById('colours')).display === 'none' && document.querySelectorAll('#swatches .swatch').length === " + many.finishes.length), "the full page keeps its colours in the side panel only");
+// the kiosk's frames (?embed&kiosk=1) dress themselves: no colour row, the set views still there
+await b.go(`${base}/p/${many.id}?embed&kiosk=1`);
+await b.waitFor("document.querySelector('model-viewer')?.loaded === true", 60000);
+check(await b.evalJS("getComputedStyle(document.getElementById('colours')).display === 'none' && !document.documentElement.classList.contains('customer-box') && [...document.querySelectorAll('.controls .view')].filter((v) => v.offsetWidth).length === 4"), "the kiosk's frame stays as it was (no colour row, set views kept)");
+
 await b.viewport(900, 640, false);
 await b.go(`${base}/p/${id}?embed`);
 await b.waitFor("document.querySelector('model-viewer')?.loaded === true", 60000);
