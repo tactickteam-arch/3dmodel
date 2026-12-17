@@ -1,0 +1,121 @@
+{
+  "products": [
+    {
+      "id": "haier-hw80-im12929ebkf",
+      "brand": "Haier",
+      "brandLogo": "/logos/haier.png",
+      "category": "Washing machine",
+      "model": "HW80-IM12929EBKF",
+      "name": "Haier 929 series 8 kg front-load washer with Puri Steam",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/haier-8-kg-front-load-washing-machine-or-hw80-im12929ebkf-hw80-im12929ebkf/18221",
+      "shortName": "8 kg 929 front-load washer",
+      "summary": "Open the door to see the 525 mm Super Drum and pull out the detergent drawer, then place it in your home at its real size.",
+      "arTip": "Tap the door or the drawer to open it",
+      "glb": "/models/haier-hw80-im12929ebkf.glb",
+      "thumb": "/photos/haier-hw80-im12929ebkf/0.jpg",
+      "photos": ["/photos/haier-hw80-im12929ebkf/0.jpg", "/photos/haier-hw80-im12929ebkf/1.jpg", "/photos/haier-hw80-im12929ebkf/2.jpg", "/photos/haier-hw80-im12929ebkf/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-26deg 76deg 118%",
+      "finishes": [
+        {
+          "name": "Black",
+          "swatchColor": "#232836",
+          "usdz": "/models/usdz/haier-hw80-im12929ebkf-black.usdz",
+          "itemCode": "HW80-IM12929EBKF",
+          "code": "HW80-IM12929EBKF"
+        }
+      ],
+      "parts": [
+        {
+          "key": "drawer",
+          "label": "drawer",
+          "node": "Drawer",
+          "slide": [0, 0, 0.22],
+          "zone": {
+            "closed": [
+              [-0.295, 0.729, -0.028],
+              [-0.118, 0.85, 0.234]
+            ],
+            "open": [
+              [-0.295, 0.729, 0.192],
+              [-0.118, 0.85, 0.454]
+            ]
+          }
+        },
+        {
+          "key": "door",
+          "label": "door",
+          "node": "Door",
+          "axis": "y",
+          "angle": -115,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.279, 0.19, 0.147],
+              [0.279, 0.748, 0.262]
+            ],
+            "open": [
+              [-0.497, 0.19, 0.233],
+              [-0.198, 0.748, 0.747]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "59.5 cm",
+        "h": "85 cm",
+        "d": "46.8 cm"
+      },
+      "sizeNote": "About 50 cm deep with the door",
+      "specs": [
+        ["Capacity", "8 kg"],
+        ["Type", "Front-load washer, fully automatic"],
+        ["Max spin", "1400 rpm"],
+        ["Motor", "Inverter motor"],
+        ["Drum", "525 mm Super Drum, pillow-shape drum, high-strength welding"],
+        ["Controls", "Programme knob, LED display"],
+        ["Programmes", "15: Cotton, Synthetics, Mix, Allergen, Baby Care, Daily, Delicate, Refresh, Quick 15', Sportswear, Jeans, Duvet, Self Clean, Shirts, Spin"],
+        ["Features", "Puri Steam, Dual Spray, Intense function, Anti-Bacterial Treatment on the gasket and the dispenser"],
+        ["Energy", "5 star, 0.0464 kWh per kg per cycle"],
+        ["Water", "7.59 litres per kg per cycle"],
+        ["Supply", "220 V, 50 Hz, 10 A, 1800 W"],
+        ["Weight", "60 kg"],
+        ["Door", "Hinged on the left, half-transparent glass with black"],
+        ["Gasket", "Dark grey"],
+        ["Warranty", "4 years comprehensive, 12 years on the motor"]
+      ],
+      "source": "https://web.archive.org/web/20260613000000*/https://www.haier.com/in/washing-machines/front-load-fully-automatic-hw80-im12929ebkf.shtml",
+      "hotspots": [
+        {
+          "title": "Puri Steam",
+          "text": "Touch Steam to add Haier's Puri-Steam to the wash.",
+          "pos": [-0.0347, 0.784, 0.2265],
+          "normal": [0, 0.5, 0.866],
+          "show": "always"
+        },
+        {
+          "title": "Inverter Motor",
+          "text": "Haier's inverter motor, with a 12-year warranty on the motor.",
+          "pos": [-0.24, 0.806, 0.2136],
+          "normal": [0, 0.5, 0.866],
+          "show": "always"
+        },
+        {
+          "title": "15 programmes",
+          "text": "Turn the knob to pick one of 15 programmes, from Cotton and Baby Care to Quick 15' and Self Clean.",
+          "pos": [0.247, 0.806, 0.2137],
+          "normal": [0, 0.5, 0.866],
+          "show": "always"
+        },
+        {
+          "title": "525 mm Super Drum",
+          "text": "A 525 mm pillow-shape drum of high-strength welded steel.",
+          "pos": [0.1, 0.52, -0.176],
+          "normal": [0, 0, 1],
+          "show": "door"
+        }
+      ]
+    }
+  ]
+}
