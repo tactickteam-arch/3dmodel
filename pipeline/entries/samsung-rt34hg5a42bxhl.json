@@ -2,7 +2,6 @@
   "products": [
     {
       "id": "samsung-rt34hg5a42bxhl",
-      "hidden": true,
       "brand": "Samsung",
       "brandLogo": "/logos/samsung.png",
       "category": "Refrigerator",
@@ -21,7 +20,19 @@
         {
           "name": "Luxe Black",
           "swatchColor": "#2b2d31",
-          "usdz": "/models/usdz/samsung-rt34hg5a42bxhl-luxe-black.usdz"
+          "usdz": "/models/usdz/samsung-rt34hg5a42bxhl-luxe-black.usdz",
+          "itemCode": "RT34HG5A42BXHL",
+          "code": "RT34HG5A42BXHL",
+          "variant": "Luxe Black"
+        },
+        {
+          "name": "Elegant Inox",
+          "swatchColor": "#76787b",
+          "usdz": "/models/usdz/samsung-rt34hg5a42bxhl-elegant-inox.usdz",
+          "variant": "Elegant Inox",
+          "code": "RT34HG5A42S8HL",
+          "itemCode": "RT34HG5A42S8HL",
+          "sangeethaUrl": "https://www.sangeetha.com/product-details/samsung-330-l-double-door-refrigerator-with-bespoke-ai-or-2-or-active-fresh-filter-or-elegant-inox-or-rt34hg5a42s8-rt34hg5a42s8hl/21089"
         }
       ],
       "parts": [

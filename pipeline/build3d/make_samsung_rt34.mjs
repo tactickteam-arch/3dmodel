@@ -1,4 +1,5 @@
-// Samsung RT34HG5A42BXHL, 330 L double door, Luxe Black.
+// Samsung RT34HG5A42BXHL, 330 L double door, Luxe Black, and the same body in Elegant Inox (RT34HG5A42S8HL; Samsung's
+// spec tables for the two codes are the same apart from the colour, and BEE lists both at 330 L and 241 units a year).
 // Built to Samsung's published size, 630 W x 1710 H x 740 D mm, and the official photos: freezer on top (75 L), fridge
 // below (255 L), both doors hinged on the right with recessed handles on the left edge, a silver strip with the SAMSUNG
 // wordmark across the top of the fridge door, the model's own BEE label on the freezer door.
@@ -14,6 +15,8 @@
 import fs from "node:fs";
 import { LGStock } from "./stock_lg.mjs";
 import { THREE, mat, mesh, box, faced, group, stateClips, exportGLB, productParts, saveZones } from "./lib.mjs";
+import { NodeIO } from "@gltf-transform/core";
+import { ALL_EXTENSIONS, KHRMaterialsVariants } from "@gltf-transform/extensions";
 
 const [PRODUCTS, TEX, OUT] = process.argv.slice(2);
 const ID = "samsung-rt34hg5a42bxhl";
@@ -57,6 +60,8 @@ const doorEdge = mat("DoorEdge", 0x4a4b50, { metal: 0.3, rough: 0.45 });     // 
 const trimSilver = mat("TrimSilver", 0xc3c6ca, { metal: 0.85, rough: 0.3 });
 const labelM = mat("LabelBEE", 0xffffff, { rough: 0.5, opacity: 0.999 });
 const markM = mat("SamsungMark", 0xffffff, { rough: 0.5, opacity: 0.999 });
+// the label's "Model No.:" line, laid over the label: each colour's own (tex_samsung_rt34_s8.py)
+const labelModelM = mat("LabelModel", 0xffffff, { rough: 0.5, opacity: 0.999 });
 const recess = mat("Recess", 0x0c0d0f, { rough: 0.6 });
 const liner = mat("Liner", 0xdfe2e5, { rough: 0.72, emissive: 0x7d8186, emissiveIntensity: 0.55 });
 const glass = mat("Glass", 0xcfe3ea, { rough: 0.05, opacity: 0.45 });
@@ -290,6 +295,8 @@ function door(name, y0, h, frontMat) {
   } else {
     // the model's own BEE label, 125 x 226 mm, 56 mm in from the hinge edge and 76 mm down (Sangeetha's front photo)
     pivot.add(mesh("BeeLabelDecal", flipV(new THREE.PlaneGeometry(0.125, 0.226)), labelM, -0.056 - 0.0625, h - 0.076 - 0.113, doorT + 0.0006));
+    // its model line (0.06-0.92 across, 0.812-0.860 down the label), 0.3 mm in front of it
+    pivot.add(mesh("BeeLabelModelDecal", flipV(new THREE.PlaneGeometry(0.125 * 0.86, 0.226 * 0.048)), labelModelM, -0.056 - 0.125 + 0.125 * 0.49, h - 0.076 - 0.226 * 0.836, doorT + 0.0009));
   }
   // recessed handle: a vertical pocket in the free edge, 232 mm long (freezer 1279 to 1511 mm, fridge from 23 mm below the top)
   const rh = 0.232;
@@ -338,6 +345,7 @@ await exportGLB(root, clips, OUT, {
   FreezerFront: `${TEX}/samsung/door_freezer.jpg`,
   FridgeFront: `${TEX}/samsung/door_fridge.jpg`,
   LabelBEE: `${TEX}/samsung/label.png`,
+  LabelModel: `${TEX}/samsung/label_model_bx.png`,
   SamsungMark: `${TEX}/samsung/mark.png`,
   InnerPanel: `${TEX}/samsung/inner_panel.png`,
   BackFreezer: `${TEX}/samsung/back_freezer.png`,
@@ -353,3 +361,50 @@ await exportGLB(root, clips, OUT, {
   FridgeFront: { type: "hairline_soft", dir: "h" },
   SidePaint: { type: "peel_soft" }, TopSkin: { type: "peel_soft" },
 } });
+
+// ── the Elegant Inox colour (RT34HG5A42S8HL) as a KHR_materials_variants colour: its own door fronts (Sangeetha's front
+// photo of that code, tex_samsung_rt34_s8.py), its lighter door edges and its label's model line. The sides, the silver
+// strip and its SAMSUNG mark, the BEE label's other words and the inside are the same on both colours (Samsung's 3/4
+// photos of both: the side panels read 99-107 on each). The default materials stay Luxe Black, unchanged.
+{
+  const FIN = [
+    { name: "Luxe Black" },
+    // door edges: 77 against the Luxe Black's 42 at the same place in Samsung's 3/4 right photos (550750170 and
+    // g_550669404), so the Luxe Black edge colour 0x4a4b50 scaled by 77/42
+    { name: "Elegant Inox", tex: { FreezerFront: "door_freezer_s8.jpg", FridgeFront: "door_fridge_s8.jpg", LabelModel: "label_model_s8.png" }, edge: 0x87888d },
+  ];
+  const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
+  const doc = await io.read(OUT);
+  const R = doc.getRoot();
+  const byName = (n) => R.listMaterials().find((m) => m.getName() === n);
+  const varExt = doc.createExtension(KHRMaterialsVariants);
+  const hex = (c) => [((c >> 16) & 255) / 255, ((c >> 8) & 255) / 255, (c & 255) / 255].map((v) => Math.pow(v, 2.2));
+  const VARY = ["FreezerFront", "FridgeFront", "LabelModel", "DoorEdge"];
+  const base = Object.fromEntries(VARY.map((n) => [n, byName(n)]));
+  for (const n of VARY) if (!base[n]) throw new Error(`no material ${n}`);
+  const mats = FIN.map((f, i) => Object.fromEntries(VARY.map((n) => {
+    if (i === 0) return [n, base[n]];
+    const m = base[n].clone().setName(`${n}_s8`);
+    if (f.tex[n]) {
+      const file = `${TEX}/samsung/${f.tex[n]}`;
+      m.setBaseColorTexture(doc.createTexture(`${n}_s8`).setImage(new Uint8Array(fs.readFileSync(file))).setMimeType(file.endsWith(".png") ? "image/png" : "image/jpeg"));
+    } else m.setBaseColorFactor([...hex(f.edge), 1]);
+    return [n, m];
+  })));
+  const variants = FIN.map((f) => varExt.createVariant(f.name));
+  let mapped = 0;
+  for (const node of R.listNodes()) {
+    const me = node.getMesh();
+    if (!me) continue;
+    for (const p of me.listPrimitives()) {
+      const n = VARY.find((k) => p.getMaterial() === base[k]);
+      if (!n) continue;
+      const list = varExt.createMappingList();
+      FIN.forEach((f, i) => list.addMapping(varExt.createMapping().setMaterial(mats[i][n]).addVariant(variants[i])));
+      p.setExtension("KHR_materials_variants", list);
+      mapped++;
+    }
+  }
+  fs.writeFileSync(OUT, await io.writeBinary(doc));
+  console.log(`variants: ${FIN.map((f) => f.name).join(", ")}; ${mapped} primitives mapped;`, fs.statSync(OUT).size, "bytes");
+}
