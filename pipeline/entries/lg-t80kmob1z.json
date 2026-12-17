@@ -1,0 +1,124 @@
+{
+  "products": [
+    {
+      "id": "lg-t80kmob1z",
+      "brand": "LG",
+      "brandLogo": "/logos/lg.png",
+      "category": "Washing machine",
+      "model": "T80KMOB1Z",
+      "name": "LG 8 kg top-load washing machine with Hard Water Wash",
+      "shortName": "8 kg top-load washer, Hard Water Wash",
+      "summary": "Lift the tempered glass lid with its gold flower print, pull out the detergent drawer and look into the TurboDrum, then place it in your home at its real size.",
+      "arTip": "Tap the lid to open it",
+      "glb": "/models/lg-t80kmob1z.glb",
+      "thumb": "/photos/lg-t80kmob1z/0.jpg",
+      "photos": ["/photos/lg-t80kmob1z/0.jpg", "/photos/lg-t80kmob1z/1.jpg", "/photos/lg-t80kmob1z/2.jpg", "/photos/lg-t80kmob1z/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Onyx Black",
+          "swatchColor": "#0c0c0e",
+          "usdz": "/models/usdz/lg-t80kmob1z-onyx-black.usdz",
+          "itemCode": "T80KMOB1Z.ANBQEIL",
+          "code": "T80KMOB1Z"
+        }
+      ],
+      "size": {
+        "w": "54 cm",
+        "h": "90.4 cm",
+        "d": "58.5 cm"
+      },
+      "sizeNote": "90.4 cm tall with the lid shut; with the lid open it is 120.5 cm",
+      "parts": [
+        {
+          "key": "lid",
+          "label": "lid",
+          "node": "Lid",
+          "axis": "x",
+          "angle": -110,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.269, 0.805, -0.112],
+              [0.269, 0.853, 0.291]
+            ],
+            "open": [
+              [-0.269, 0.852, -0.248],
+              [0.269, 1.247, -0.066]
+            ]
+          }
+        },
+        {
+          "key": "detergent",
+          "label": "detergent drawer",
+          "node": "DetergentDrawer",
+          "slide": [0, 0, 0.11],
+          "needs": "lid",
+          "zone": {
+            "closed": [
+              [-0.13, 0.769, -0.228],
+              [0.04, 0.803, -0.101]
+            ],
+            "open": [
+              [-0.13, 0.769, -0.118],
+              [0.04, 0.803, 0.009]
+            ]
+          }
+        }
+      ],
+      "specs": [
+        ["Capacity", "8 kg"],
+        ["Type", "Fully automatic top load"],
+        ["Energy rating", "5 star, 0.0100 kWh/kg/cycle"],
+        ["Motor", "ProShield Motor"],
+        ["Wash", "TurboDrum, Hard Water Wash, Turbo Spin, Low Pressure Fill, Manual Fill"],
+        ["Drum", "Semi stainless steel, embossed inner drum"],
+        ["Programmes", "Normal, Quick Wash, Duvet (Blanket), Tub Clean (Descaling), Spin Only, Gentle (Saree), Eco Wash, Hard Water"],
+        ["Lid", "Tempered glass, soft closing"],
+        ["Display", "Hard buttons and LED display (88)"],
+        ["Options", "Child Lock, Aqua Reserve, Auto Restart, Smart Diagnosis"],
+        ["Water", "Cold only inlet; 6 water levels, 3 spin levels, rinse up to 3 times"],
+        ["Weight", "31.5 kg"]
+      ],
+      "source": "https://www.lg.com/in/laundry/top-loading-washing-machines/t80kmob1z/",
+      "hotspots": [
+        {
+          "title": "Water Resistant Control Panel",
+          "text": "Designed for damp environments with an IPX4 rating. The high Water Resistant rating and rear-mounted controls ensure lasting durability.",
+          "pos": [-0.16, 0.873, -0.155],
+          "normal": [0, 0.866, 0.5],
+          "show": "always"
+        },
+        {
+          "title": "ProShield Motor",
+          "text": "Long Lasting Performance. Defends against moisture, dust, and even insects, so your motor keeps going strong for years.",
+          "pos": [-0.12, 0.25, 0.2935],
+          "normal": [0, 0, 1],
+          "show": "always"
+        },
+        {
+          "title": "Hard Water Course",
+          "text": "Built To Beat Tough Water Conditions. Ensures thorough cleaning and fabric care, even in hard water conditions.",
+          "pos": [0, 0.356, 0.035],
+          "normal": [0, 1, 0],
+          "show": "lid"
+        },
+        {
+          "title": "Manual Fill",
+          "text": "Bucket or Tap, Fill Your Way! Experience washing convenience with the flexibility to add water manually whenever needed.",
+          "pos": [0.17, 0.766, 0.2325],
+          "normal": [0, 1, 0],
+          "show": "lid"
+        }
+      ],
+      "fit": {
+        "sides": 2,
+        "back": 10,
+        "top": 30.1,
+        "note": "From LG's owner's manual: leave 10 cm behind the machine and 2 cm on the left and right. The lid swings up and back: LG gives the height with the lid open as 120.5 cm, so keep 30.1 cm free above it."
+      }
+    }
+  ]
+}
