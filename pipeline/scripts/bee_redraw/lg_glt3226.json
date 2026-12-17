@@ -1,0 +1,15 @@
+{
+ "_about": "LG GLT3226SNPZ: LG's label image for this model's body (2010x1334-2-v.jpg on LG's GLT3226 pages; it prints LG's family name GLT322), cut out by tex_lg_glt3226.py.",
+ "template": "lg2026b",
+ "src": "pipeline/sources/photos/lg_glt3226/bee_cut_label.png",
+ "out": "pipeline/tex/lg_glt3226/label.png",
+ "width_mm": 70.5,
+ "words": {
+  "series": "2026 - 28",
+  "value": "242",
+  "type": "Frost Free",
+  "volume": "322",
+  "model": "GLT322",
+  "country": "India"
+ }
+}

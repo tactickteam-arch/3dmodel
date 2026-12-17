@@ -1,0 +1,161 @@
+{
+  "products": [
+    {
+      "id": "lg-glt3226snpz",
+      "brand": "LG",
+      "brandLogo": "/logos/lg.png",
+      "category": "Refrigerator",
+      "model": "GLT3226SNPZ",
+      "name": "LG 322 L double-door refrigerator with Smart Inverter Compressor",
+      "shortName": "322 L double-door refrigerator",
+      "summary": "Open the freezer, slide the ice tray out and open the fridge, take the trays out, look inside, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/lg-glt3226snpz.glb",
+      "thumb": "/photos/lg-glt3226snpz/0.jpg",
+      "photos": ["/photos/lg-glt3226snpz/0.jpg", "/photos/lg-glt3226snpz/1.jpg", "/photos/lg-glt3226snpz/2.jpg", "/photos/lg-glt3226snpz/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 135%",
+      "finishes": [
+        {
+          "name": "Shiny Steel",
+          "swatchColor": "#b4b5b7",
+          "usdz": "/models/usdz/lg-glt3226snpz-shiny-steel.usdz",
+          "itemCode": "GLT3226SNPZ.APZZEBN",
+          "code": "GLT3226SNPZ"
+        }
+      ],
+      "parts": [
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 135,
+          "zone": {
+            "closed": [
+              [-0.296, 1.105, 0.23],
+              [0.3, 1.64, 0.356]
+            ],
+            "open": [
+              [0.279, 1.105, 0.278],
+              [0.753, 1.64, 0.753]
+            ]
+          }
+        },
+        {
+          "key": "icemaker",
+          "label": "ice tray",
+          "node": "IceMaker",
+          "slide": [0, 0, 0.16],
+          "needs": "freezer",
+          "zone": {
+            "closed": [
+              [-0.265, 1.124, 0.07],
+              [-0.089, 1.268, 0.279]
+            ],
+            "open": [
+              [-0.265, 1.124, 0.23],
+              [-0.089, 1.268, 0.439]
+            ]
+          }
+        },
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 135,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.296, 0.028, 0.205],
+              [0.3, 1.098, 0.355]
+            ],
+            "open": [
+              [0.268, 0.028, 0.278],
+              [0.753, 1.098, 0.763]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": ["Take out trays", "Put trays back"],
+          "node": "FridgeTrays",
+          "slide": [0, 0, 0.62],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [-0.26, 0.098, -0.283],
+              [0.26, 1.011, 0.198]
+            ],
+            "open": [
+              [-0.26, 0.098, 0.337],
+              [0.26, 1.011, 0.818]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "60 cm",
+        "h": "164 cm",
+        "d": "71 cm"
+      },
+      "sizeNote": "Height from LG's owner's manual (LG's product page prints 166 cm). Both doors open to about 135 degrees",
+      "specs": [
+        ["Total capacity", "322 L (freezer 81 L, fridge 241 L)"],
+        ["Type", "Frost free, double door"],
+        ["Convertible", "Yes"],
+        ["Energy rating", "2 star, 242 units a year"],
+        ["Compressor", "Smart Inverter (BLDC), 10 years on the compressor"],
+        ["Cooling", "Multi Air Flow"],
+        ["Fresh zones", "Fresh 0 Zone pull-out tray and a Fresh Zone drawer"],
+        ["Shelves", "2 tempered glass (fridge), 1 (freezer)"],
+        ["Door baskets", "2 in the freezer, 4 in the fridge, transparent"],
+        ["Ice maker", "Manual, 1 lever and 2 trays, a moving ice tray"],
+        ["Control", "Manual, Express Freeze, door alarm"],
+        ["Display", "Inner dot display (internal LED)"],
+        ["Handle", "Pocket, black decor"],
+        ["Light", "Top LED"],
+        ["Smart", "Smart Diagnosis"],
+        ["Weight", "59 kg"]
+      ],
+      "source": "https://www.lg.com/in/support/product-support/cs-GLT3226SNPZ.APZZEBN/",
+      "hotspots": [
+        {
+          "title": "Convertible",
+          "text": "Convert a section of the freezer to more refrigeration as needed to keep foods fresher for longer.",
+          "pos": [-0.06, 1.405, -0.2985],
+          "normal": [0, 0, 1],
+          "show": "freezer"
+        },
+        {
+          "title": "Moving Ice Tray",
+          "text": "The sliding ice tray can be moved to the left or right to position it in your preferred location.",
+          "pos": [-0.18, 1.305, 0.2945],
+          "normal": [0, 0, 1],
+          "show": "freezer"
+        },
+        {
+          "title": "Multi Air Flow",
+          "text": "Digital sensors constantly monitor conditions inside the refrigerator, and vents are strategically placed to surround your food with cool air.",
+          "pos": [-0.04, 0.8, -0.2985],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "Smart Inverter Compressor",
+          "text": "Adjusts cooling performance efficiently, with a 10-year warranty on the compressor part.",
+          "pos": [0, 0.85, 0.355],
+          "normal": [0, 0, 1],
+          "show": "!fridge"
+        }
+      ],
+      "fit": {
+        "back": 5,
+        "note": "From LG's owner's manual for this model (GLT32*): keep at least 5 cm between the back and the wall. The door swing is not published; the doors open about 135 degrees in this model."
+      }
+    }
+  ]
+}
