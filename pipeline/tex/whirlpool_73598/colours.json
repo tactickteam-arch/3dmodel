@@ -1,0 +1,95 @@
+{
+ "finishes": {
+  "wine_belita": {
+   "side": [
+    33,
+    17,
+    17
+   ],
+   "stand": [
+    35,
+    10,
+    10
+   ],
+   "cap": [
+    45,
+    18,
+    18
+   ],
+   "capB": [
+    34,
+    15,
+    14
+   ],
+   "pocket": [
+    48,
+    19,
+    18
+   ]
+  },
+  "sapphire_belita": {
+   "side": [
+    17,
+    16,
+    29
+   ],
+   "stand": [
+    7,
+    6,
+    38
+   ],
+   "cap": [
+    16,
+    14,
+    50
+   ],
+   "capB": [
+    10,
+    11,
+    40
+   ],
+   "pocket": [
+    17,
+    15,
+    57
+   ]
+  },
+  "imperial_steel": {
+   "side": [
+    80,
+    80,
+    80
+   ],
+   "stand": [
+    125,
+    125,
+    125
+   ],
+   "cap": [
+    126,
+    126,
+    126
+   ],
+   "capB": [
+    136,
+    136,
+    136
+   ],
+   "pocket": [
+    121,
+    121,
+    121
+   ]
+  }
+ },
+ "logo_aspect": 3.0,
+ "badge_aspect": 2.2963,
+ "prints": {
+  "print_fastice": 8.326,
+  "print_milkzone": 10.276,
+  "print_veggie": 13.701,
+  "print_easyrack": 10.368,
+  "print_bottlerack": 12.821,
+  "print_masalabin": 11.453
+ }
+}

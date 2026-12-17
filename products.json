@@ -18973,6 +18973,338 @@
       ]
     },
     {
+      "id": "whirlpool-73598",
+      "brand": "Whirlpool",
+      "brandLogo": "/logos/whirlpool.png",
+      "category": "Refrigerator",
+      "model": "73598",
+      "name": "Whirlpool Icemagic Powercool 184 L single-door refrigerator with base drawer, Wine Belita",
+      "shortName": "184 L Icemagic Powercool refrigerator",
+      "summary": "Open the door, the freezer flap and the base drawer, slide out the trays, then stand it in your kitchen at its real size.",
+      "arTip": "Tap the door to open it",
+      "glb": "/models/whirlpool-73598.glb",
+      "thumb": "/photos/whirlpool-73598/0.jpg",
+      "photos": [
+        "/photos/whirlpool-73598/0.jpg",
+        "/photos/whirlpool-73598/1.jpg",
+        "/photos/whirlpool-73598/2.jpg",
+        "/photos/whirlpool-73598/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 118%",
+      "finishes": [
+        {
+          "name": "Wine Belita",
+          "swatchColor": "#4a1420",
+          "variant": "Wine Belita",
+          "usdz": "/models/usdz/whirlpool-73598-wine-belita.usdz",
+          "itemCode": "73598",
+          "code": "73598"
+        },
+        {
+          "name": "Sapphire Belita",
+          "swatchColor": "#1b1f4a",
+          "variant": "Sapphire Belita",
+          "usdz": "/models/usdz/whirlpool-73598-sapphire-belita.usdz",
+          "code": "73597"
+        },
+        {
+          "name": "Imperial Steel",
+          "swatchColor": "#9ea3a8",
+          "variant": "Imperial Steel",
+          "usdz": "/models/usdz/whirlpool-73598-imperial-steel.usdz",
+          "code": "73596"
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 115,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.267,
+                0.16,
+                0.141
+              ],
+              [
+                0.267,
+                1.303,
+                0.31
+              ]
+            ],
+            "open": [
+              [
+                0.183,
+                0.16,
+                0.237
+              ],
+              [
+                0.538,
+                1.303,
+                0.745
+              ]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerFlap",
+          "axis": "y",
+          "angle": -90,
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.202,
+                1.051,
+                0.035
+              ],
+              [
+                0.192,
+                1.22,
+                0.047
+              ]
+            ],
+            "open": [
+              [
+                -0.214,
+                1.051,
+                0.035
+              ],
+              [
+                -0.201,
+                1.22,
+                0.429
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            0,
+            0,
+            0.25
+          ],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.233,
+                0.202,
+                -0.263
+              ],
+              [
+                0.233,
+                0.998,
+                0.136
+              ]
+            ],
+            "open": [
+              [
+                -0.233,
+                0.202,
+                -0.013
+              ],
+              [
+                0.233,
+                0.998,
+                0.386
+              ]
+            ]
+          }
+        },
+        {
+          "key": "drawer",
+          "label": "base drawer",
+          "node": "BaseDrawer",
+          "slide": [
+            0,
+            0,
+            0.25
+          ],
+          "zone": {
+            "closed": [
+              [
+                -0.222,
+                0.023,
+                -0.156
+              ],
+              [
+                0.222,
+                0.144,
+                0.302
+              ]
+            ],
+            "open": [
+              [
+                -0.222,
+                0.023,
+                0.094
+              ],
+              [
+                0.222,
+                0.144,
+                0.552
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54.3 cm",
+        "h": "130.3 cm",
+        "d": "62 cm"
+      },
+      "sizeNote": "Whirlpool gives 54.3 × 130.3 × 62 cm (W × H × D) and publishes no door swing or clearances",
+      "specs": [
+        [
+          "Total capacity",
+          "184 L"
+        ],
+        [
+          "Type",
+          "Direct cool, single door, base drawer"
+        ],
+        [
+          "Defrost",
+          "Manual"
+        ],
+        [
+          "Energy rating",
+          "2 star, 170 units a year (BEE label 2026-28)"
+        ],
+        [
+          "Compressor",
+          "Non-inverter, auto-connects to a home inverter"
+        ],
+        [
+          "Cooling",
+          "Insulated Capillary Technology, laminar air flow, 12 hours of cooling retention"
+        ],
+        [
+          "Controls",
+          "Knob next to the freezer"
+        ],
+        [
+          "Shelves",
+          "Toughened glass: 2 in the fridge, 1 in the freezer"
+        ],
+        [
+          "Door storage",
+          "Door pockets, egg tray"
+        ],
+        [
+          "Storage",
+          "Large vegetable crisper with a honeycomb moisture-lock cover"
+        ],
+        [
+          "Light",
+          "Bulb"
+        ],
+        [
+          "Handle",
+          "External handle, lock and key"
+        ],
+        [
+          "Voltage",
+          "130-300 V, no stabiliser needed"
+        ],
+        [
+          "In the box",
+          "1 egg tray, 1 ice tray, manual, key"
+        ],
+        [
+          "Model on the energy label",
+          "DAS18433FTIMC"
+        ],
+        [
+          "Weight",
+          "36.4 kg"
+        ],
+        [
+          "Warranty",
+          "1 year on the product, 10 years on the compressor"
+        ]
+      ],
+      "source": "https://india.whirlpool.in/icemagic-powercool-184l-2-star-single-door-refrigerator-with-base-drawer-belita-y/p",
+      "hotspots": [
+        {
+          "title": "Number 1 in ice-making",
+          "text": "The advanced Insulated Capillary Technology and powerful compressor in Whirlpool refrigerators makes ice faster than any other products in its class - so that you are never short of ice.",
+          "pos": [
+            0.08,
+            1.231,
+            0.038
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Honey comb moisture lock crisper cover",
+          "text": "Vegetable Crisper with Honey Comb Moisture Lock-in Technology maintains optimum moisture in your vegetables and keeps them fresher for longer.",
+          "pos": [
+            0.12,
+            0.33,
+            0.137
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Up to 12 hours cooling retention even during power cut",
+          "text": "IceMagic range of refrigerators, powered by Insulated Capillary Technology ensured that cooling stays locked inside, retaining it for up to 12 Hours. This means, you can enjoy cold beverages even during long power cuts.",
+          "pos": [
+            0.1,
+            0.9,
+            0.3072
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!fridge"
+        },
+        {
+          "title": "Stabilizer free operation",
+          "text": "Whirlpool Refrigerators can stably operate even in high fluctuation of voltage (130V-300V) and do not require a separate stabilizer.",
+          "pos": [
+            0.1,
+            0.45,
+            0.3072
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!fridge"
+        }
+      ]
+    },
+    {
       "id": "bluestar-ia318exu",
       "brand": "Blue Star",
       "brandLogo": "/logos/bluestar.png",
