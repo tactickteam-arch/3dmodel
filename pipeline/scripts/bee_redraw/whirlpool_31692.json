@@ -1,0 +1,43 @@
+{
+  "_about": "Whirlpool 31692 (Stainwash Pro 8 kg, VA A 80 5S): Whirlpool's own 2024-26 label image on this product's page (image 177258, 31692.jpg), cut out by tex_bee_label.py (bee_cut_label.png).",
+  "template": "sw2024",
+  "src": "pipeline/sources/photos/whirlpool_31692/bee_cut_label.png",
+  "out": "pipeline/tex/whirlpool_31692/bee_label.png",
+  "width_mm": 64,
+  "words": {
+    "series": "2024 - 26",
+    "value": "0.0104",
+    "type": "Top Load",
+    "cap": "8.0",
+    "model": "VA A 80 5S",
+    "country": "India"
+  },
+  "items": [
+    {
+      "key": "brand",
+      "t": "Whirlpool"
+    },
+    {
+      "key": "value",
+      "win": [
+        0.06,
+        0.558,
+        0.527,
+        0.628
+      ]
+    },
+    {
+      "key": "ast",
+      "win": [
+        0.527,
+        0.545,
+        0.58,
+        0.585
+      ]
+    },
+    {
+      "key": "foot1",
+      "t": "*Under test conditions, when tested in accordance with relevant standards."
+    }
+  ]
+}

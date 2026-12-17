@@ -29237,6 +29237,213 @@
       }
     },
     {
+      "id": "whirlpool-31692",
+      "brand": "Whirlpool",
+      "brandLogo": "/logos/whirlpool.png",
+      "category": "Washing machine",
+      "model": "31692",
+      "name": "Whirlpool Stainwash Pro 8 kg top-load washing machine",
+      "shortName": "8 kg Stainwash Pro top-load washer",
+      "summary": "Lift the toughened glass lid, look into the stainless steel drum at the Spa Wash impeller, then place it in your home at its real size.",
+      "arTip": "Tap the lid to open it",
+      "glb": "/models/whirlpool-31692.glb",
+      "thumb": "/photos/whirlpool-31692/0.jpg",
+      "photos": [
+        "/photos/whirlpool-31692/0.jpg",
+        "/photos/whirlpool-31692/1.jpg",
+        "/photos/whirlpool-31692/2.jpg",
+        "/photos/whirlpool-31692/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Grey",
+          "swatchColor": "#3c3c3e",
+          "usdz": "/models/usdz/whirlpool-31692-grey.usdz",
+          "itemCode": "31692",
+          "code": "31692"
+        }
+      ],
+      "parts": [
+        {
+          "key": "lid",
+          "label": "lid",
+          "node": "Lid",
+          "axis": "x",
+          "angle": -130,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.256,
+                0.817,
+                -0.143
+              ],
+              [
+                0.256,
+                0.953,
+                0.293
+              ]
+            ],
+            "open": [
+              [
+                -0.256,
+                0.953,
+                -0.413
+              ],
+              [
+                0.256,
+                1.371,
+                -0.04
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54 cm",
+        "h": "101 cm",
+        "d": "58 cm"
+      },
+      "sizeNote": "Body only, 101 cm tall; with the lid open it is about 137 cm",
+      "specs": [
+        [
+          "Capacity",
+          "8 kg"
+        ],
+        [
+          "Type",
+          "Fully automatic top load"
+        ],
+        [
+          "Energy rating",
+          "5 star, 0.0104 kWh/kg/cycle"
+        ],
+        [
+          "Heater",
+          "No in-built heater"
+        ],
+        [
+          "Programmes",
+          "12: Daily, Heavy, Delicates, Whites, Woolens, Eco Wash, Bed Sheets, Rinse+Dry, Dry Only, Wash Only, Stainwash, Aqua Store"
+        ],
+        [
+          "Technology",
+          "Spiro Wash Action, Spa Wash System, Power Scrub Technology, Zero Pressure Fill, 6th Sense smart sensors"
+        ],
+        [
+          "Stains",
+          "Removes up to 25 tough stains"
+        ],
+        [
+          "Spin speed",
+          "Up to 740 rpm"
+        ],
+        [
+          "Water levels",
+          "5"
+        ],
+        [
+          "Tub",
+          "Stainless steel"
+        ],
+        [
+          "Lid",
+          "Toughened glass"
+        ],
+        [
+          "Display",
+          "Digital"
+        ],
+        [
+          "Extras",
+          "Express Wash, Hard Water Wash, Child Lock, Magic Lint Filter, Auto Tub Clean, Rat Mesh"
+        ],
+        [
+          "Power",
+          "360 W, 220-240 V, 50 Hz"
+        ],
+        [
+          "Colour",
+          "Grey"
+        ],
+        [
+          "Weight",
+          "32 kg"
+        ],
+        [
+          "Warranty",
+          "2 years comprehensive, 10 years on the motor and prime mover"
+        ]
+      ],
+      "source": "https://india.whirlpool.in/stainwash-pro-8kg-5-star-fully-automatic-top-load-washing-machine/p",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/whirlpool-stainwash-pro-8-kg-5-star-fully-automatic-top-load-washing-machine-grey-31692/21170",
+      "hotspots": [
+        {
+          "title": "Spa wash system",
+          "text": "The new spa wash system delivers the perfect wash and 40% less tangling with its specially designed prime mover and drum combination. Its drum has 50% fewer holes than an ordinary wash drum, for a smoother wash and less lint (Whirlpool's own laboratory tests).",
+          "pos": [
+            0.05,
+            0.336,
+            0.13
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "show": "lid"
+        },
+        {
+          "title": "Express wash",
+          "text": "Express Wash reduces wash time for less soiled clothes, thereby saving energy and detergent.",
+          "pos": [
+            0.0315,
+            0.9943,
+            -0.238
+          ],
+          "normal": [
+            0,
+            0.93,
+            0.367
+          ],
+          "show": "always"
+        },
+        {
+          "title": "Hard water wash",
+          "text": "Adapts the operations for washing in hard water, maintaining the softness and colour of your clothes.",
+          "pos": [
+            0.066,
+            0.9824,
+            -0.2078
+          ],
+          "normal": [
+            0,
+            0.93,
+            0.367
+          ],
+          "show": "always"
+        },
+        {
+          "title": "Magic lint filter",
+          "text": "Invisible to the naked eye, the advanced magic lint filter automatically collects and cleans the lint from the machine during the spin cycle of every wash, with no need to empty it by hand.",
+          "pos": [
+            -0.002,
+            0.9623,
+            -0.1567
+          ],
+          "normal": [
+            0,
+            0.93,
+            0.367
+          ],
+          "show": "always"
+        }
+      ]
+    },
+    {
       "id": "lg-dfb532fp",
       "brand": "LG",
       "brandLogo": "/logos/lg.png",
