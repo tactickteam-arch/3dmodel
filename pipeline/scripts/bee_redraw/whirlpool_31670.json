@@ -1,0 +1,43 @@
+{
+  "_about": "Whirlpool 31670 (360 Bloomwash Pro 8 kg, VA I4 80 5S): Whirlpool's own 2024-26 label image on this product's page (image 177249, 31670.jpg; the same picture is in Sangeetha's listing 22318), cut out by tex_bee_label.py (bee_cut_label.png).",
+  "template": "sw2024",
+  "src": "pipeline/sources/photos/whirlpool_31670/bee_cut_label.png",
+  "out": "pipeline/tex/whirlpool_31670/bee_label.png",
+  "width_mm": 64,
+  "words": {
+    "series": "2024 - 26",
+    "value": "0.0107",
+    "type": "Top Load",
+    "cap": "8.0",
+    "model": "VA I4 80 5S",
+    "country": "India"
+  },
+  "items": [
+    {
+      "key": "brand",
+      "t": "Whirlpool"
+    },
+    {
+      "key": "value",
+      "win": [
+        0.06,
+        0.558,
+        0.527,
+        0.628
+      ]
+    },
+    {
+      "key": "ast",
+      "win": [
+        0.527,
+        0.545,
+        0.58,
+        0.585
+      ]
+    },
+    {
+      "key": "foot1",
+      "t": "*Under test conditions, when tested in accordance with relevant standards."
+    }
+  ]
+}
