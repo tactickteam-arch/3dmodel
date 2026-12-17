@@ -30391,6 +30391,273 @@
       ]
     },
     {
+      "id": "haier-hwd120-dm14f17bku1",
+      "brand": "Haier",
+      "brandLogo": "/logos/haier.png",
+      "category": "Washing machine",
+      "model": "HWD120-DM14F17BKU1",
+      "name": "Haier F17 12 kg front-load washer dryer with Smart Tilt Screen",
+      "shortName": "12 kg F17 front-load washer dryer",
+      "summary": "Tilt the touch screen, open the door to see the 525 mm Super Drum and pull out the Smart Dosing drawer, then place it in your home at its real size.",
+      "arTip": "Tap the door or the drawer to open it, or the screen to tilt it",
+      "glb": "/models/haier-hwd120-dm14f17bku1.glb",
+      "thumb": "/photos/haier-hwd120-dm14f17bku1/0.jpg",
+      "photos": [
+        "/photos/haier-hwd120-dm14f17bku1/0.jpg",
+        "/photos/haier-hwd120-dm14f17bku1/1.jpg",
+        "/photos/haier-hwd120-dm14f17bku1/2.jpg",
+        "/photos/haier-hwd120-dm14f17bku1/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-26deg 76deg 118%",
+      "finishes": [
+        {
+          "name": "Black",
+          "swatchColor": "#3a3e45",
+          "usdz": "/models/usdz/haier-hwd120-dm14f17bku1-black.usdz",
+          "itemCode": "HWD120-DM14F17BKU1",
+          "code": "HWD120-DM14F17BKU1"
+        }
+      ],
+      "parts": [
+        {
+          "key": "drawer",
+          "label": "drawer",
+          "node": "Drawer",
+          "slide": [
+            0,
+            0,
+            0.24
+          ],
+          "zone": {
+            "closed": [
+              [
+                -0.29,
+                0.738,
+                0.019
+              ],
+              [
+                -0.099,
+                0.841,
+                0.306
+              ]
+            ],
+            "open": [
+              [
+                -0.29,
+                0.738,
+                0.259
+              ],
+              [
+                -0.099,
+                0.841,
+                0.546
+              ]
+            ]
+          }
+        },
+        {
+          "key": "screen",
+          "label": "screen",
+          "node": "ScreenFlap",
+          "axis": "x",
+          "angle": -25,
+          "text": [
+            "Tilt the screen",
+            "Put the screen back"
+          ],
+          "zone": {
+            "closed": [
+              [
+                -0.098,
+                0.745,
+                0.283
+              ],
+              [
+                0.121,
+                0.841,
+                0.305
+              ]
+            ],
+            "open": [
+              [
+                -0.098,
+                0.749,
+                0.287
+              ],
+              [
+                0.121,
+                0.841,
+                0.346
+              ]
+            ]
+          }
+        },
+        {
+          "key": "door",
+          "label": "door",
+          "node": "Door",
+          "axis": "y",
+          "angle": -126,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.269,
+                0.18,
+                0.215
+              ],
+              [
+                0.27,
+                0.718,
+                0.323
+              ]
+            ],
+            "open": [
+              [
+                -0.56,
+                0.18,
+                0.304
+              ],
+              [
+                -0.214,
+                0.718,
+                0.745
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "59.5 cm",
+        "h": "85 cm",
+        "d": "61 cm"
+      },
+      "sizeNote": "About 66 cm deep in all: the door stands about 2 cm in front and the top cover's lip about 3 cm behind, over the drain hose",
+      "specs": [
+        [
+          "Capacity",
+          "12 kg wash, 7 kg dry"
+        ],
+        [
+          "Type",
+          "Front-load washer dryer, fully automatic"
+        ],
+        [
+          "Max spin",
+          "1400 rpm"
+        ],
+        [
+          "Motor",
+          "Direct Motion Motor, beltless"
+        ],
+        [
+          "Drum",
+          "Superdrum-525: 525 mm, pillow-shaped drum, stainless steel tub"
+        ],
+        [
+          "Screen",
+          "Smart Tilt Screen: TFT touch screen with three angles, 5°, 15° and 25°"
+        ],
+        [
+          "Programmes",
+          "24, including AI Wash, Cotton, Hygiene, Baby Care, Jeans, Mumma Wash, Delicate, Drum Clean, Rinse+Spin, Spin, Saree, Eco and Quick"
+        ],
+        [
+          "Functions",
+          "Stain, Temp, Speed, Extra rinse, i-Time, Child lock, Delay, Start/Pause"
+        ],
+        [
+          "Features",
+          "Smart Dosing, AI Wash, Stain Removal Wash, Dual Spray, Essence Wash, Steam Wash, Anti-Bacteria Treatment"
+        ],
+        [
+          "Smart",
+          "Wi-Fi control"
+        ],
+        [
+          "Energy",
+          "5 star"
+        ],
+        [
+          "Supply",
+          "220 V~, 50 Hz"
+        ],
+        [
+          "Colour",
+          "Black"
+        ],
+        [
+          "Warranty",
+          "4 years comprehensive, 12 years on the motor"
+        ]
+      ],
+      "source": "https://www.haierindia.com/washing-machines/front-load-fully-automatic/haier-f17-12kg-washer-dryer/hwd120-dm14f17bku1",
+      "hotspots": [
+        {
+          "title": "Smart Tilt Screen",
+          "text": "Three adjustable angles – 5°, 15° and 25° – for easy viewing and operation without bending down.",
+          "pos": [
+            0.1,
+            0.83,
+            0.3055
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!screen"
+        },
+        {
+          "title": "Smart Dosing",
+          "text": "Doses detergent by laundry weight. Fill once for multiple washes, with adjustable detergent and softener levels.",
+          "pos": [
+            -0.125,
+            0.755,
+            0.3055
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!drawer"
+        },
+        {
+          "title": "Superdrum-525",
+          "text": "The 525 mm drum gives clothes more room to move, for tangle-free laundry and 25% improved wash quality.",
+          "pos": [
+            0.1,
+            0.52,
+            -0.13
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "door"
+        },
+        {
+          "title": "Direct Motion Motor",
+          "text": "Beltless motor connects directly to the drum for silent, vibration-free washing with lasting efficiency.",
+          "pos": [
+            0,
+            0.45,
+            -0.3055
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "show": "always"
+        }
+      ]
+    },
+    {
       "id": "lg-dfb532fp",
       "brand": "LG",
       "brandLogo": "/logos/lg.png",
