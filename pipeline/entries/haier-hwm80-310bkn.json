@@ -1,0 +1,106 @@
+{
+  "products": [
+    {
+      "id": "haier-hwm80-310bkn",
+      "brand": "Haier",
+      "brandLogo": "/logos/haier.png",
+      "category": "Washing machine",
+      "model": "HWM80-310BKN",
+      "name": "Haier 8 kg fully automatic top-load washing machine, Black",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/haier-8-kg-fully-automatic-top-load-washing-machine-hwm80-310bkn-hwm80-310bkn/21230",
+      "shortName": "8 kg top-load washer, Black",
+      "summary": "Lift the glass lid to see the Oceanus Wave tub and the pillow drum, read the front control panel, then place it in your home at its real size.",
+      "arTip": "Tap the lid to open it",
+      "glb": "/models/haier-hwm80-310bkn.glb",
+      "thumb": "/photos/haier-hwm80-310bkn/0.jpg",
+      "photos": ["/photos/haier-hwm80-310bkn/0.jpg", "/photos/haier-hwm80-310bkn/1.jpg", "/photos/haier-hwm80-310bkn/2.jpg", "/photos/haier-hwm80-310bkn/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Black",
+          "swatchColor": "#232427",
+          "usdz": "/models/usdz/haier-hwm80-310bkn-black.usdz",
+          "itemCode": "HWM80-310BKN",
+          "code": "HWM80-310BKN"
+        }
+      ],
+      "parts": [
+        {
+          "key": "lid",
+          "label": "lid",
+          "node": "Lid",
+          "axis": "x",
+          "angle": -80,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.243, 0.815, -0.229],
+              [0.243, 0.912, 0.197]
+            ],
+            "open": [
+              [-0.243, 0.897, -0.229],
+              [0.243, 1.331, -0.06]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "52 cm",
+        "h": "93 cm",
+        "d": "54 cm"
+      },
+      "sizeNote": "Body only, 93 cm tall at the band across the back; with the lid open it is about 133 cm",
+      "specs": [
+        ["Capacity", "8 kg"],
+        ["Type", "Fully automatic top load"],
+        ["Energy rating", "5 star"],
+        ["Programmes", "Smart, Quick, Heavy, Delicate, Shirt, Blanket, Spin, Tub Clean"],
+        ["Wash steps", "Water level, Soak, Wash, Rinse, Spin"],
+        ["Controls", "Front control panel with digital display: Program, Optional, DIY, Start/Pause, Power; Delay, Child Lock and Ultra Fresh Air on a 3-second hold"],
+        ["Features", "Fuzzy, NZP, Auto Restart, Oceanus Wave, Ultra Fresh Air, memory backup"],
+        ["Filter", "Dual Magic Filter"],
+        ["Lid", "Toughened glass"],
+        ["Tub", "Stainless steel"],
+        ["Warranty", "2 years comprehensive, 10 years on the motor"]
+      ],
+      "source": "https://www.haierindia.com/washing-machines/top-load-washing-machines/haier-8kg-top-load-washing-machine-hwm80-310bkn/hwm80-310bkn-noida",
+      "hotspots": [
+        {
+          "title": "Digital display",
+          "text": "A digital display and eight programmes on the front panel: Smart, Quick, Heavy, Delicate, Shirt, Blanket, Spin and Tub Clean.",
+          "pos": [0.001, 0.8042, 0.2199],
+          "normal": [0, 0.927, 0.375],
+          "show": "always"
+        },
+        {
+          "title": "Child Lock",
+          "text": "Hold the Optional key for 3 seconds to lock the panel, so a wash can't be changed by mistake.",
+          "pos": [-0.0308, 0.797, 0.2376],
+          "normal": [0, 0.927, 0.375],
+          "show": "always"
+        },
+        {
+          "title": "Memory backup",
+          "text": "After a power cut the machine carries on from where it stopped (memory backup, Auto Restart on the panel).",
+          "pos": [0.2068, 0.8024, 0.2243],
+          "normal": [0, 0.927, 0.375],
+          "show": "always"
+        },
+        {
+          "title": "Toughened glass lid",
+          "text": "A toughened glass lid that closes softly (soft fall).",
+          "pos": [-0.15, 0.8793, -0.01],
+          "normal": [0, 0.989, 0.148],
+          "show": "!lid"
+        }
+      ],
+      "fit": {
+        "sides": 2,
+        "back": 2,
+        "note": "From Haier's 306 Series user manual, which Haier's own page for this body (HWM80-310BK) links: keep at least 20 mm between the machine and the wall. The lid swings up and stands upright: with it open the machine is about 133 cm tall (the opening angle is estimated from Haier's photos)."
+      }
+    }
+  ]
+}
