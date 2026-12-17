@@ -1,0 +1,160 @@
+{
+  "products": [
+    {
+      "id": "whirlpool-22329",
+      "brand": "Whirlpool",
+      "brandLogo": "/logos/whirlpool.png",
+      "category": "Refrigerator",
+      "model": "22329",
+      "name": "Whirlpool Neofresh 235 L glass-finish frost-free double-door refrigerator",
+      "shortName": "235 L Neofresh glass-finish refrigerator",
+      "summary": "Open the freezer and the fridge one at a time, slide out the trays, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/whirlpool-22329.glb",
+      "thumb": "/photos/whirlpool-22329/0.jpg",
+      "photos": ["/photos/whirlpool-22329/0.jpg", "/photos/whirlpool-22329/1.jpg", "/photos/whirlpool-22329/2.jpg", "/photos/whirlpool-22329/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-21deg 78deg 122%",
+      "finishes": [
+        {
+          "name": "Crystal Mirror",
+          "swatchColor": "#e1f2fe",
+          "variant": "Crystal Mirror",
+          "usdz": "/models/usdz/whirlpool-22329-crystal-mirror.usdz",
+          "itemCode": "22329",
+          "code": "22329"
+        },
+        {
+          "name": "Karigari",
+          "swatchColor": "#2a0d40",
+          "variant": "Karigari",
+          "usdz": "/models/usdz/whirlpool-22329-karigari.usdz",
+          "code": "22330"
+        },
+        {
+          "name": "Swarna Emerald",
+          "swatchColor": "#1d3a30",
+          "variant": "Swarna Emerald",
+          "usdz": "/models/usdz/whirlpool-22329-swarna-emerald.usdz",
+          "code": "22331"
+        },
+        {
+          "name": "Swarna Ruby",
+          "swatchColor": "#4a0c14",
+          "variant": "Swarna Ruby",
+          "usdz": "/models/usdz/whirlpool-22329-swarna-ruby.usdz",
+          "code": "22332"
+        }
+      ],
+      "parts": [
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 120,
+          "zone": {
+            "closed": [
+              [-0.28, 1.066, 0.185],
+              [0.282, 1.587, 0.329]
+            ],
+            "open": [
+              [0.228, 1.066, 0.251],
+              [0.608, 1.587, 0.766]
+            ]
+          }
+        },
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 120,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.28, 0.032, 0.16],
+              [0.282, 1.057, 0.329]
+            ],
+            "open": [
+              [0.207, 0.032, 0.251],
+              [0.608, 1.057, 0.778]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": ["Take out trays", "Put trays back"],
+          "node": "FridgeTrays",
+          "slide": [0, 0, 0.3],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [-0.235, 0.092, -0.267],
+              [0.235, 0.997, 0.153]
+            ],
+            "open": [
+              [-0.235, 0.092, 0.033],
+              [0.235, 0.997, 0.453]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "56.4 cm",
+        "h": "158.7 cm",
+        "d": "65.7 cm"
+      },
+      "sizeNote": "Whirlpool gives 56.4 × 158.7 × 65.7 cm (W × H × D) and publishes no door swing or clearances",
+      "specs": [
+        ["Total capacity", "235 L"],
+        ["Type", "Frost free, top-mount double door"],
+        ["Doors", "Glass finish"],
+        ["Energy rating", "2 star, 228 units a year (BEE label 2026-28)"],
+        ["Compressor", "Fixed speed, auto-connects to a home inverter"],
+        ["Shelves", "Toughened glass: 4 in the fridge, 1 in the freezer"],
+        ["Door storage", "4 fridge door pockets, 2 freezer door pockets, egg tray"],
+        ["Storage", "Vegetable and fruit drawer, ice twister and collector"],
+        ["Light", "LED"],
+        ["Handle", "Side pocket handle"],
+        ["Voltage", "160-300 V"],
+        ["Model on the energy label", "NDT23527FT1NCTE"],
+        ["Weight", "47 kg"],
+        ["Warranty", "1 year comprehensive, 10 years on the compressor"]
+      ],
+      "source": "https://india.whirlpool.in/neofresh-235l-2-star-glass-finish-frost-free-double-door-refrigerator-crystal-mirror/p",
+      "hotspots": [
+        {
+          "title": "Ice Twister and Collector",
+          "text": "Dispense and collect ice cubes conveniently inside the collector box with easy twist action",
+          "pos": [-0.142, 1.41, 0.164],
+          "normal": [0, 0, 1],
+          "show": "freezer"
+        },
+        {
+          "title": "Up to 40% Faster Bottle Cooling",
+          "text": "The scientifically designed Freshflow Air Tower with strategically placed vents let out cool and fresh air into different sections of the refrigerator, to give uniform and faster bottle cooling and long lasting freshness.",
+          "pos": [0.052, 0.739, -0.2665],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "Anti-Odour action",
+          "text": "The effective anti-odour action of Active Deo keeps the refrigerator environment fresh and odour free.",
+          "pos": [0, 0.549, -0.2565],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "Experience up to 12 days of freshness",
+          "text": "Keep your fruits and vegetables garden fresh for up to 12 days",
+          "pos": [-0.12, 0.6, 0.3285],
+          "normal": [0, 0, 1],
+          "show": "!fridge"
+        }
+      ]
+    }
+  ]
+}

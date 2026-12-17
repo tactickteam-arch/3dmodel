@@ -1,0 +1,19 @@
+{
+  "_about": "Whirlpool Neofresh 235 L (NDT23527FT1NCTE): Whirlpool's own 2026-28 label image on this product's page (image 176383, the same file on every Neofresh 235 L colour), cut out by tex_bee_label.py (bee_cut_bee_label.png).",
+  "template": "wp2026r",
+  "src": "pipeline/sources/photos/whirlpool_22329/bee_cut_bee_label.png",
+  "out": "pipeline/tex/whirlpool_22329/bee_label.png",
+  "width_mm": 90,
+  "words": {
+    "series": "2026 - 28",
+    "value": "228",
+    "type": "Frost Free",
+    "brand": "Whirlpool",
+    "volume": "235",
+    "model": "NDT23527FT1NCTE",
+    "country": "India"
+  },
+  "rim": {"px": 4, "to": "white"},
+  "_red": "a 2-star label: red sampled inside the red sector, clear of stars 1 and 2 (the template points fall on a star or its edge in this cut)",
+  "palette": {"red": [[0.1, 0.13], [0.3, 0.06]]}
+}
