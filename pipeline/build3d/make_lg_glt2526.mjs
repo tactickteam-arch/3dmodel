@@ -1,4 +1,6 @@
-// LG GLT2526XWPZ, 251 L double-door refrigerator, Shiny Steel.
+// LG GLT2526XW.., 251 L double-door refrigerator, in LG's two colours: Shiny Steel (GLT2526XWPZ, the default) and the
+// Scarlet Lotus print (GLT2526XWSL). One body (LG's page for each code gives the same size, 2 star, 233 kWh a year; the same
+// energy label, open-door and rear photos), so one GLB with the colours as KHR_materials_variants.
 // Built to LG's published size, 555 W x 1573 H x 637 D mm (LG's page and Sangeetha listing 21329), from LG's gallery photos
 // of this model (front, 3/4, sides, open, stocked, rear): freezer on top (59 L) with a dial and the Convertible print on its
 // back wall, one shelf and a manual ice maker (lever and two trays) hanging under it on the right; fridge below (192 L) with a
@@ -10,6 +12,8 @@
 // Stocked for a south Indian kitchen. usage: node make_lg_glt2526.mjs <products.json> <tex dir> <out.glb>
 import fs from "node:fs";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { NodeIO } from "@gltf-transform/core";
+import { ALL_EXTENSIONS, KHRMaterialsVariants, KHRMaterialsClearcoat } from "@gltf-transform/extensions";
 import { THREE, mat, mesh, box, faced, group, flipV, stateClips, exportGLB, productParts, saveZones } from "./lib.mjs";
 import { LGStock } from "./stock_lg.mjs";
 
@@ -48,6 +52,9 @@ const sideSteelL = mat("SideSteelL", 0xd2d2d2, { metal: 0.38, rough: 0.5 });
 const sideEmboss = mat("SideEmboss", 0x8c8c8d, { metal: 0.38, rough: 0.5 });
 const steelEdge = mat("SteelEdge", 0x9a9b9d, { metal: 0.2, rough: 0.6 });
 const topSteel = mat("TopSteel", 0x7e8083, { metal: 0.15, rough: 0.7 });
+// the doors' own edges and tops: the same values as the cabinet's (Shiny Steel), apart so a colour can change them
+const doorEdge = mat("DoorEdge", 0x9a9b9d, { metal: 0.2, rough: 0.6 });
+const doorTop = mat("DoorTop", 0x7e8083, { metal: 0.15, rough: 0.7 });
 const black = mat("GripBlack", 0x151516, { rough: 0.5 });
 const silverLip = mat("SilverLip", 0xb4b5b7, { metal: 0.8, rough: 0.3 });
 const labelM = mat("LabelBEE", 0xffffff, { rough: 0.5, opacity: 0.999 });
@@ -336,7 +343,7 @@ function rowAt(g, items, x0, x1, zm) {
 }
 const freezerDoor = doorShell("FreezerDoor", fzBot, (g) => {
   const h = H - fzBot;
-  g.add(mesh("FzPanel", flipV(new THREE.BoxGeometry(pw, h, doorT)), [steelEdge, steelEdge, topSteel, steelEdge, steelDoorF, liner], -pw / 2, h / 2, doorT / 2));
+  g.add(mesh("FzPanel", flipV(new THREE.BoxGeometry(pw, h, doorT)), [doorEdge, doorEdge, doorTop, doorEdge, steelDoorF, liner], -pw / 2, h / 2, doorT / 2));
   // print, measured on LG's front photo: the LG mark 36-81 mm from the left and 33-50 mm down; the energy label 19-84 mm
   // from the right and 28-150 mm down
   g.add(plane("LgMarkDecal", 0.047, 0.0216, logoM, -pw + 0.0585, h - 0.0415, doorT + 0.0006));
@@ -350,10 +357,10 @@ const freezerDoor = doorShell("FreezerDoor", fzBot, (g) => {
 });
 const fridgeDoor = doorShell("FridgeDoor", frLow, (g) => {
   const h = frTop - frLow, y = (v) => v - frLow;
-  g.add(mesh("FrPanelLow", flipV(new THREE.BoxGeometry(pw, y(bandBot), doorT)), [steelEdge, steelEdge, steelEdge, steelEdge, steelDoorR, liner], -pw / 2, y(bandBot) / 2, doorT / 2));
+  g.add(mesh("FrPanelLow", flipV(new THREE.BoxGeometry(pw, y(bandBot), doorT)), [doorEdge, doorEdge, doorEdge, doorEdge, steelDoorR, liner], -pw / 2, y(bandBot) / 2, doorT / 2));
   g.add(box("GripBand", pw, bandTop - bandBot, doorT - 0.016, black, -pw / 2, (y(bandBot) + y(bandTop)) / 2, (doorT - 0.016) / 2));
   for (const sx of [-1, 1]) g.add(box("GripEnd", 0.012, bandTop - bandBot - 0.0016, doorT - 0.001, black, -pw / 2 + sx * (pw / 2 - 0.006), (y(bandBot) + y(bandTop)) / 2, doorT / 2));
-  g.add(mesh("FrLip", new THREE.BoxGeometry(pw, frTop - bandTop, doorT), [steelEdge, steelEdge, topSteel, steelEdge, silverLip, liner], -pw / 2, (y(bandTop) + h) / 2, doorT / 2));
+  g.add(mesh("FrLip", new THREE.BoxGeometry(pw, frTop - bandTop, doorT), [doorEdge, doorEdge, doorTop, doorEdge, silverLip, liner], -pw / 2, (y(bandTop) + h) / 2, doorT / 2));
   gaskets(g, "Fr", h);
   // three baskets (LG's spec), floors on LG's open-door photo at 0.875, 0.355 and 0.075 m: eggs and a few jars at the top,
   // bottles in the tall one, cans at the foot, as in LG's stocked photo
@@ -392,3 +399,69 @@ await exportGLB(root, clips, OUT, textures, { dir: `${TEX}/grain`, materials: {
   DoorFridge: { type: "hairline", dir: "v", clearcoat: [0.6, 0.12] },
   SideSteel: { type: "peel_soft" }, SideSteelL: { type: "peel_soft" }, TopSteel: { type: "peel_soft" },
 } });
+
+// ── the colours as KHR_materials_variants (as the LG GLT2216): Shiny Steel is the GLB's own materials above; Scarlet Lotus
+// swaps the doors for LG's print (tex_lg_glt2526_lotus.py: the front photo, 0.69 px per mm), the sides and the louvres for
+// black paint (0.31 of the steel side's brightness on LG's 3/4 photos), the doors' edges and tops for maroon (59, 34, 37 on
+// LG's open-door photo DZ-06), the cabinet's top for black (no photo shows it: the same wrapped sheet as the sides, so
+// ESTIMATED) and the LG mark for light grey. Everything else (inside, back, grip, label) is the same on both codes.
+{
+  const FIN = [
+    { variant: "Shiny Steel" },
+    { variant: "Scarlet Lotus", slug: "scarlet_lotus", edge: 0x3b2225, top: 0x1d1d20, emboss: 0x2b2b2c,
+      door: { metal: 0, rough: 0.32 } },
+  ];
+  const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
+  const doc = await io.read(OUT);
+  const R = doc.getRoot();
+  const byName = (n) => R.listMaterials().find((m) => m.getName() === n);
+  const texCache = new Map();
+  const image = (file, name) => {
+    if (!texCache.has(file)) texCache.set(file, doc.createTexture(name).setImage(new Uint8Array(fs.readFileSync(file))).setMimeType(file.endsWith(".png") ? "image/png" : "image/jpeg"));
+    return texCache.get(file);
+  };
+  const coatExt = R.listExtensionsUsed().find((e) => e.extensionName === "KHR_materials_clearcoat") || doc.createExtension(KHRMaterialsClearcoat);
+  const varExt = doc.createExtension(KHRMaterialsVariants);
+  const hex = (c) => [((c >> 16) & 255) / 255, ((c >> 8) & 255) / 255, (c & 255) / 255].map((v) => Math.pow(v, 2.2));   // sRGB to linear, as three.js writes it
+  const VARY = ["DoorFreezer", "DoorFridge", "SideSteel", "SideSteelL", "SideEmboss", "DoorEdge", "DoorTop", "TopSteel", "LgMark"];
+  const base = Object.fromEntries(VARY.map((n) => [n, byName(n)]));
+  for (const n of VARY) if (!base[n]) throw new Error(`no material ${n}`);
+  const setDoor = (m, f, part) => {
+    m.setBaseColorTexture(image(`${T}/door_${part}_${f.slug}.jpg`, `Door${part === "freezer" ? "Freezer" : "Fridge"}_${f.slug}`)).setBaseColorFactor([1, 1, 1, 1]);
+    m.setMetallicFactor(f.door.metal).setRoughnessFactor(f.door.rough);
+    // a printed glossy door: no grain on the print (it would mottle it) and no clear film: with a film [0.9, 0.08] the
+    // dark print mirrored the viewer's bright top and read milky grey at the -28 degree view (as the 446 L's Ebony Sheen
+    // found); the bare print at r 0.32 keeps LG's dark door at that view and straight on (look pass, 17 Dec)
+    m.setNormalTexture(null); m.setMetallicRoughnessTexture(null);
+    m.setExtension("KHR_materials_clearcoat", f.door.coat ? coatExt.createClearcoat().setClearcoatFactor(f.door.coat[0]).setClearcoatRoughnessFactor(f.door.coat[1]) : null);
+  };
+  const mats = FIN.map((f, i) => {
+    const out = {};
+    for (const n of VARY) {
+      const m = i === 0 ? base[n] : base[n].clone().setName(`${n}_${f.slug}`);
+      if (i > 0) {
+        if (n === "DoorFreezer") setDoor(m, f, "freezer");
+        if (n === "DoorFridge") setDoor(m, f, "fridge");
+        if (n === "SideSteel" || n === "SideSteelL") m.setBaseColorTexture(image(`${T}/side_${f.slug}.jpg`, `Side_${f.slug}`));
+        if (n === "SideEmboss") m.setBaseColorFactor([...hex(f.emboss), 1]);
+        if (n === "DoorEdge" || n === "DoorTop") m.setBaseColorFactor([...hex(f.edge), 1]);
+        if (n === "TopSteel") m.setBaseColorFactor([...hex(f.top), 1]);
+        if (n === "LgMark") m.setBaseColorTexture(image(`${T}/lgmark_light.png`, "LgMark_light"));
+      }
+      out[n] = m;
+    }
+    return out;
+  });
+  const variants = FIN.map((f) => varExt.createVariant(f.variant));
+  let mapped = 0;
+  for (const me of R.listMeshes()) for (const p of me.listPrimitives()) {
+    const n = VARY.find((k) => p.getMaterial() === base[k]);
+    if (!n) continue;
+    const list = varExt.createMappingList();
+    FIN.forEach((f, i) => list.addMapping(varExt.createMapping().setMaterial(mats[i][n]).addVariant(variants[i])));
+    p.setExtension("KHR_materials_variants", list);
+    mapped++;
+  }
+  fs.writeFileSync(OUT, await io.writeBinary(doc));
+  console.log(`variants: ${FIN.map((f) => f.variant).join(", ")}; ${mapped} primitives mapped;`, (fs.statSync(OUT).size / 1048576).toFixed(2), "MB");
+}

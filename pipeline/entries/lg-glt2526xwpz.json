@@ -20,7 +20,20 @@
         {
           "name": "Shiny Steel",
           "swatchColor": "#b4b5b7",
-          "usdz": "/models/usdz/lg-glt2526xwpz-shiny-steel.usdz"
+          "usdz": "/models/usdz/lg-glt2526xwpz-shiny-steel.usdz",
+          "itemCode": "GLT2526XWPZ",
+          "code": "GLT2526XWPZ",
+          "altCodes": ["GLT2526XWPZ.DPZZEBN"],
+          "variant": "Shiny Steel"
+        },
+        {
+          "name": "Scarlet Lotus",
+          "swatchColor": "#4b3331",
+          "variant": "Scarlet Lotus",
+          "usdz": "/models/usdz/lg-glt2526xwpz-scarlet-lotus.usdz",
+          "itemCode": "GLT2526XWSL.ASLZEBN",
+          "code": "GLT2526XWSL",
+          "altCodes": ["GLT2526XWSL.DSLZEBN"]
         }
       ],
       "parts": [
