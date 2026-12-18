@@ -1,0 +1,180 @@
+{
+  "products": [
+    {
+      "id": "whirlpool-73736",
+      "brand": "Whirlpool",
+      "brandLogo": "/logos/whirlpool.png",
+      "category": "Refrigerator",
+      "model": "73736",
+      "name": "Whirlpool Icemagic Pro 207 L single-door refrigerator with base drawer, Wine Silk",
+      "shortName": "207 L Icemagic Pro refrigerator with base drawer",
+      "summary": "Open the door, the freezer box and the base drawer, slide out the trays, then stand it in your kitchen at its real size.",
+      "arTip": "Tap the door to open it",
+      "glb": "/models/whirlpool-73736.glb",
+      "thumb": "/photos/whirlpool-73736/0.jpg",
+      "photos": ["/photos/whirlpool-73736/0.jpg", "/photos/whirlpool-73736/1.jpg", "/photos/whirlpool-73736/2.jpg", "/photos/whirlpool-73736/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 118%",
+      "finishes": [
+        {
+          "name": "Wine Silk",
+          "swatchColor": "#5a0a1c",
+          "variant": "Wine Silk",
+          "usdz": "/models/usdz/whirlpool-73736-wine-silk.usdz",
+          "itemCode": "73736",
+          "code": "73736"
+        },
+        {
+          "name": "Sapphire Silk",
+          "swatchColor": "#0f1f6e",
+          "variant": "Sapphire Silk",
+          "usdz": "/models/usdz/whirlpool-73736-sapphire-silk.usdz",
+          "code": "73735"
+        },
+        {
+          "name": "Wine Infinity",
+          "swatchColor": "#7a0f30",
+          "variant": "Wine Infinity",
+          "usdz": "/models/usdz/whirlpool-73736-wine-infinity.usdz",
+          "code": "73734"
+        },
+        {
+          "name": "Sapphire Infinity",
+          "swatchColor": "#12305a",
+          "variant": "Sapphire Infinity",
+          "usdz": "/models/usdz/whirlpool-73736-sapphire-infinity.usdz",
+          "code": "73733"
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 120,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.266, 0.158, 0.121],
+              [0.268, 1.448, 0.328]
+            ],
+            "open": [
+              [0.197, 0.158, 0.207],
+              [0.592, 1.448, 0.707]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerFlap",
+          "axis": "y",
+          "angle": -90,
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [-0.195, 1.16, 0.047],
+              [0.15, 1.336, 0.06]
+            ],
+            "open": [
+              [-0.207, 1.16, 0.047],
+              [-0.195, 1.336, 0.392]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": ["Take out trays", "Put trays back"],
+          "node": "FridgeTrays",
+          "slide": [0, 0, 0.26],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [-0.225, 0.197, -0.28],
+              [0.225, 1.12, 0.114]
+            ],
+            "open": [
+              [-0.225, 0.197, -0.02],
+              [0.225, 1.12, 0.374]
+            ]
+          }
+        },
+        {
+          "key": "drawer",
+          "label": "base drawer",
+          "node": "BaseDrawer",
+          "slide": [0, 0, 0.25],
+          "zone": {
+            "closed": [
+              [-0.259, 0.006, -0.2],
+              [0.259, 0.141, 0.281]
+            ],
+            "open": [
+              [-0.259, 0.006, 0.05],
+              [0.259, 0.141, 0.531]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54.2 cm",
+        "h": "144.8 cm",
+        "d": "65.5 cm"
+      },
+      "sizeNote": "Whirlpool gives 54.2 × 144.8 × 65.5 cm (W × H × D) and publishes no door swing or clearances",
+      "specs": [
+        ["Total capacity", "207 L"],
+        ["Type", "Direct cool, single door, base drawer"],
+        ["Defrost", "Manual"],
+        ["Energy rating", "3 star, 152 units a year (BEE label 2026-28)"],
+        ["Compressor", "Non-inverter, auto-connects to a home inverter"],
+        ["Cooling", "Insulated Capillary Technology, laminar air flow"],
+        ["Controls", "Knob next to the freezer"],
+        ["Shelves", "Toughened glass: 3 in the fridge, 1 in the freezer"],
+        ["Door storage", "4 door pockets, egg tray"],
+        ["Storage", "Magic Chiller tray, large vegetable crisper, pedestal drawer"],
+        ["Light", "Bulb"],
+        ["Handle", "Breathe Arc handle, lock and key"],
+        ["Voltage", "130-300 V, no stabiliser needed"],
+        ["In the box", "1 egg tray, 2 ice trays, manual, key"],
+        ["Model on the energy label", "DAS20743ITAUC"],
+        ["Weight", "40 kg"],
+        ["Warranty", "1 year on the product, 10 years on the compressor"]
+      ],
+      "source": "https://india.whirlpool.in/icemagic-pro-207l-3-star-single-door-refrigerator-with-base-drawer-silk-y/p",
+      "hotspots": [
+        {
+          "title": "Crescent door design and Breathe Arc handle",
+          "text": "Built with utmost precision & craftsmanship, it is designed to be a timeless centrepiece in every household.",
+          "pos": [-0.193, 1.149, 0.3275],
+          "normal": [0, 0, 1],
+          "show": "!fridge"
+        },
+        {
+          "title": "Number 1 in ice-making",
+          "text": "The advanced Insulated Capillary Technology and powerful compressor in Whirlpool refrigerators makes ice faster than any other products in its class - so that you are never short of ice.",
+          "pos": [0.02, 1.29, 0.05],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "Magic Chiller",
+          "text": "The all new magic chiller with easy slide action, that chills your bottles quickly.",
+          "pos": [0, 1.065, 0.06],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "Pedestal storage",
+          "text": "For your storage needs, this refrigerator comes with an additional pedestal drawer. It's an ideal space for storing dry items like potatoes, onions etc.",
+          "pos": [0.12, 0.07, 0.2815],
+          "normal": [0, 0, 1],
+          "show": "!fridge"
+        }
+      ]
+    }
+  ]
+}
