@@ -1,0 +1,161 @@
+{
+  "products": [
+    {
+      "id": "haier-hrb-2872emga-p",
+      "brand": "Haier",
+      "brandLogo": "/logos/haier.png",
+      "category": "Refrigerator",
+      "model": "HRB-2872EMGA-P",
+      "name": "Haier 237 L bottom-mount refrigerator",
+      "shortName": "237 L bottom-mount refrigerator",
+      "summary": "Open the glass-door fridge on top and the freezer below, take out the trays and the freezer drawer, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/haier-hrb-2872emga-p.glb",
+      "thumb": "/photos/haier-hrb-2872emga-p/0.jpg",
+      "photos": ["/photos/haier-hrb-2872emga-p/0.jpg", "/photos/haier-hrb-2872emga-p/1.jpg", "/photos/haier-hrb-2872emga-p/2.jpg", "/photos/haier-hrb-2872emga-p/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 122%",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/haier-237-litres-frost-free-bottom-mount-refrigerator-or-mirror-glass-or-2-star-hrb-2872emga-p/21331",
+      "finishes": [
+        {
+          "name": "Mirror Glass",
+          "swatchColor": "#cdcdcd",
+          "variant": "Mirror Glass",
+          "code": "HRB-2872EMGA-P",
+          "usdz": "/models/usdz/haier-hrb-2872emga-p-mirror-glass.usdz",
+          "itemCode": "HRB-2872EMGA-P",
+          "sangeethaUrl": "https://www.sangeetha.com/product-details/haier-237-litres-frost-free-bottom-mount-refrigerator-or-mirror-glass-or-2-star-hrb-2872emga-p/21331"
+        },
+        {
+          "name": "Black Glass",
+          "swatchColor": "#0c0c0d",
+          "variant": "Black Glass",
+          "code": "HRB-2872EKGA-P",
+          "usdz": "/models/usdz/haier-hrb-2872emga-p-black-glass.usdz"
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 140,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.272, 0.646, 0.106],
+              [0.274, 1.56, 0.308]
+            ],
+            "open": [
+              [0.247, 0.646, 0.175],
+              [0.74, 1.56, 0.651]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": ["Take out trays", "Put trays back"],
+          "node": "FridgeTrays",
+          "slide": [0, 0, 0.4],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [-0.239, 0.682, -0.255],
+              [0.239, 1.455, 0.124]
+            ],
+            "open": [
+              [-0.239, 0.682, 0.145],
+              [0.239, 1.455, 0.524]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 140,
+          "zone": {
+            "closed": [
+              [-0.272, 0.042, 0.216],
+              [0.274, 0.646, 0.308]
+            ],
+            "open": [
+              [0.269, 0.042, 0.175],
+              [0.74, 0.646, 0.591]
+            ]
+          }
+        },
+        {
+          "key": "drawer",
+          "label": "freezer drawer",
+          "node": "FreezerDrawer",
+          "slide": [0, 0, 0.28],
+          "needs": "freezer",
+          "zone": {
+            "closed": [
+              [-0.239, 0.128, -0.248],
+              [0.239, 0.392, 0.201]
+            ],
+            "open": [
+              [-0.239, 0.128, 0.032],
+              [0.239, 0.392, 0.481]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54.8 cm",
+        "h": "156 cm",
+        "d": "61.5 cm"
+      },
+      "sizeNote": "Haier gives 54.8 × 61.5 × 156 cm (W × D × H) and publishes no door swing or clearances",
+      "specs": [
+        ["Total capacity", "237 L"],
+        ["Type", "Frost free, bottom-mount double door"],
+        ["Energy rating", "2 star, 230 units a year"],
+        ["Features", "Turbo Icing, Twin Energy Saving Mode, Jhukna Mat"],
+        ["Shelves", "Toughened glass"],
+        ["Storage", "Separate fruit box, 2X bigger vegetable box, egg tray"],
+        ["Light", "LED"],
+        ["Door", "Glass, Mirror Glass or Black Glass, recess handle"],
+        ["Refrigerant", "R600a"],
+        ["Weight", "62 kg"]
+      ],
+      "source": "https://www.haier.com/in/refrigerators/237-litres-frost-free-inverter-bottom-mounted-refrigerator-hrb-2872ekga-p.shtml",
+      "hotspots": [
+        {
+          "title": "Jhukna Mat",
+          "text": "The bottom-mounted freezer design helps reduce the need for frequent bending while accessing fresh food.",
+          "pos": [-0.12, 1.111, 0.3085],
+          "normal": [0, 0, 1],
+          "show": "!fridge"
+        },
+        {
+          "title": "Separate Fruit Box",
+          "text": "Keep fruits organised separately for convenient storage and easy access.",
+          "pos": [-0.15, 0.96, 0.0995],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "2X Bigger Vegetable Box",
+          "text": "Get extra space for storing a larger quantity of fresh vegetables in the dedicated vegetable compartment.",
+          "pos": [0.15, 0.7869, 0.0995],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "Turbo Icing",
+          "text": "Make ice faster whenever you need it with Haier’s Turbo Icing technology.",
+          "pos": [-0.1315, 0.5101, 0.1855],
+          "normal": [0, 0, 1],
+          "show": "freezer"
+        }
+      ]
+    }
+  ]
+}

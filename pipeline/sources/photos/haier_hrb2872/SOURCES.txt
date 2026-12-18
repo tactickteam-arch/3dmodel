@@ -1,0 +1,9 @@
+ekga_g01 https://image.haier.com/in/refrigerators/W020260211556815776786_1200.jpg
+ekga_g02 https://image.haier.com/in/refrigerators/W020260211556817385238_1200.jpg
+ekga_g03 https://image.haier.com/in/refrigerators/W020260211556818201590_1200.jpg
+ekga_g04 https://image.haier.com/in/refrigerators/W020260211556816280537_1200.jpg
+ekga_g05 https://image.haier.com/in/refrigerators/W020260211556816693478_1200.jpg
+ekga_g06 https://image.haier.com/in/refrigerators/W020260211556814132899_1200.jpg
+emga_s0 https://smpl-prod-app-v2.gumlet.io/product_img/6b056ec22441e.png
+emga_s1 https://smpl-prod-app-v2.gumlet.io/product_img/6b056ec2498e2.png
+emga_s2 https://smpl-prod-app-v2.gumlet.io/product_img/6b056ec265407.png
