@@ -21197,6 +21197,290 @@
       }
     },
     {
+      "id": "whirlpool-22411",
+      "brand": "Whirlpool",
+      "brandLogo": "/logos/whirlpool.png",
+      "category": "Refrigerator",
+      "model": "22411",
+      "name": "Whirlpool Intellifresh Pro 308 L convertible double-door refrigerator",
+      "shortName": "308 L Intellifresh Pro refrigerator",
+      "summary": "Open the freezer and the fridge one at a time, slide out the trays, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/whirlpool-22411.glb",
+      "thumb": "/photos/whirlpool-22411/0.jpg",
+      "photos": [
+        "/photos/whirlpool-22411/0.jpg",
+        "/photos/whirlpool-22411/1.jpg",
+        "/photos/whirlpool-22411/2.jpg",
+        "/photos/whirlpool-22411/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 122%",
+      "finishes": [
+        {
+          "name": "Illusia Steel",
+          "swatchColor": "#9a9ca0",
+          "variant": "Illusia Steel",
+          "usdz": "/models/usdz/whirlpool-22411-illusia-steel.usdz",
+          "itemCode": "22411",
+          "code": "22411"
+        },
+        {
+          "name": "Alpha Steel",
+          "swatchColor": "#a8aaad",
+          "variant": "Alpha Steel",
+          "usdz": "/models/usdz/whirlpool-22411-alpha-steel.usdz",
+          "code": "22409"
+        }
+      ],
+      "parts": [
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 120,
+          "zone": {
+            "closed": [
+              [
+                -0.306,
+                1.133,
+                0.216
+              ],
+              [
+                0.307,
+                1.676,
+                0.359
+              ]
+            ],
+            "open": [
+              [
+                0.254,
+                1.133,
+                0.283
+              ],
+              [
+                0.657,
+                1.676,
+                0.842
+              ]
+            ]
+          }
+        },
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 120,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.306,
+                0.035,
+                0.191
+              ],
+              [
+                0.307,
+                1.118,
+                0.358
+              ]
+            ],
+            "open": [
+              [
+                0.232,
+                0.035,
+                0.283
+              ],
+              [
+                0.657,
+                1.118,
+                0.854
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            0,
+            0,
+            0.3
+          ],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.261,
+                0.113,
+                -0.296
+              ],
+              [
+                0.261,
+                1.07,
+                0.184
+              ]
+            ],
+            "open": [
+              [
+                -0.261,
+                0.113,
+                0.004
+              ],
+              [
+                0.261,
+                1.07,
+                0.484
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "61.5 cm",
+        "h": "167.6 cm",
+        "d": "71.6 cm"
+      },
+      "sizeNote": "Whirlpool gives 61.5 × 167.6 × 71.6 cm (W × H × D) and publishes no door swing or clearances",
+      "specs": [
+        [
+          "Total capacity",
+          "308 L"
+        ],
+        [
+          "Type",
+          "Frost free, top-mount double door"
+        ],
+        [
+          "Convertible",
+          "10-in-1 modes; the freezer turns into a fridge in about 10 minutes"
+        ],
+        [
+          "Energy rating",
+          "2 star, 235 units a year (BEE label 2026-28)"
+        ],
+        [
+          "Compressor",
+          "IntelliSense inverter, auto-connects to a home inverter"
+        ],
+        [
+          "Controls",
+          "External touch panel on the freezer door"
+        ],
+        [
+          "Shelves",
+          "Toughened glass: 4 in the fridge, 1 in the freezer"
+        ],
+        [
+          "Door storage",
+          "4 fridge door pockets, 2 freezer door pockets, egg tray"
+        ],
+        [
+          "Storage",
+          "Vegetable and fruit drawer, ice bank"
+        ],
+        [
+          "Light",
+          "LED"
+        ],
+        [
+          "Handle",
+          "Side pocket handle"
+        ],
+        [
+          "Voltage",
+          "160-300 V"
+        ],
+        [
+          "Model on the energy label",
+          "NET30833IAQMC2PE"
+        ],
+        [
+          "Colour",
+          "Illusia Steel or Alpha Steel"
+        ],
+        [
+          "Weight",
+          "57 kg"
+        ],
+        [
+          "Warranty",
+          "1 year comprehensive, 10 years on the compressor"
+        ]
+      ],
+      "source": "https://india.whirlpool.in/intellifresh-pro-308l-2-star-convertible-frost-free-double-door-refrigerator/p",
+      "hotspots": [
+        {
+          "title": "Convertible 10-in-1 Modes",
+          "text": "Now convert your refrigerator at the touch of a button with 10-in-1 convertible modes.",
+          "pos": [
+            0,
+            1.55,
+            0.359
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!freezer"
+        },
+        {
+          "title": "Convert freezer to fridge in 10 min",
+          "text": "Now convert your freezer to fridge according to your needs in the fastest time of 10 mins.",
+          "pos": [
+            0,
+            1.28,
+            -0.281
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "freezer"
+        },
+        {
+          "title": "Up to 240 kg weight bearing capacity",
+          "text": "The toughened glass end to end shelves can bear up to 240kg of load, allowing you to keep large pots and utensils inside without any fear of breakage.",
+          "pos": [
+            0.15,
+            0.794,
+            0.18
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Up to 15 days of extended freshness in both fridge and freezer",
+          "text": "Get up to 15 days of extended freshness in the fridge and freezer both. Now store vegetables in your freezer as well, without worrying about spoilage.",
+          "pos": [
+            -0.12,
+            0.6,
+            0.359
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!fridge"
+        }
+      ]
+    },
+    {
       "id": "bluestar-ia318exu",
       "brand": "Blue Star",
       "brandLogo": "/logos/bluestar.png",

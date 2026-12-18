@@ -1,0 +1,8 @@
+{
+  "_about": "Whirlpool Intellifresh Pro 308 L (NET30833IAQMC2PE, shared by its two colours): Whirlpool's own 2026-28 label image on this product's page (the same file on the Alpha Steel page), cut out by tex_bee_label.py (bee_cut_bee_label.png).",
+  "template": "wp2026",
+  "src": "pipeline/sources/photos/whirlpool_22411/bee_cut_bee_label.png",
+  "out": "pipeline/tex/whirlpool_22411/bee_label.png",
+  "width_mm": 90,
+  "words": { "series": "2026 - 28", "value": "235", "type": "Frost Free", "brand": "Whirlpool", "volume": "308", "model": "NET30833IAQMC2PE", "country": "India" }
+}
