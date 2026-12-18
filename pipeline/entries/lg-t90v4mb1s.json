@@ -1,0 +1,130 @@
+{
+  "products": [
+    {
+      "id": "lg-t90v4mb1s",
+      "brand": "LG",
+      "brandLogo": "/logos/lg.png",
+      "category": "Washing machine",
+      "model": "T90V4MB1S",
+      "name": "LG 9 kg Smart Inverter top-load washing machine with in-built heater",
+      "shortName": "9 kg top-load washer, in-built heater with steam",
+      "summary": "Lift the tempered glass lid, pull out the detergent drawer and look into the TurboDrum, then place it in your home at its real size.",
+      "arTip": "Tap the lid to open it",
+      "glb": "/models/lg-t90v4mb1s.glb",
+      "thumb": "/photos/lg-t90v4mb1s/0.jpg",
+      "photos": ["/photos/lg-t90v4mb1s/0.jpg", "/photos/lg-t90v4mb1s/1.jpg", "/photos/lg-t90v4mb1s/2.jpg", "/photos/lg-t90v4mb1s/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Middle Black",
+          "swatchColor": "#323232",
+          "usdz": "/models/usdz/lg-t90v4mb1s-middle-black.usdz",
+          "itemCode": "T90V4MB1S.AMBQEIL",
+          "code": "T90V4MB1S"
+        }
+      ],
+      "parts": [
+        {
+          "key": "lid",
+          "label": "lid",
+          "node": "Lid",
+          "axis": "x",
+          "angle": -90,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.269, 0.884, -0.118],
+              [0.269, 0.925, 0.182]
+            ],
+            "open": [
+              [-0.269, 0.91, -0.133],
+              [0.269, 1.21, -0.092]
+            ]
+          }
+        },
+        {
+          "key": "detergent",
+          "label": "detergent drawer",
+          "node": "DetergentDrawer",
+          "slide": [0, 0, 0.08],
+          "needs": "lid",
+          "zone": {
+            "closed": [
+              [-0.075, 0.847, -0.221],
+              [0.075, 0.889, -0.095]
+            ],
+            "open": [
+              [-0.075, 0.847, -0.141],
+              [0.075, 0.889, -0.015]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54 cm",
+        "h": "92.5 cm",
+        "d": "56 cm"
+      },
+      "sizeNote": "92.5 cm tall with the lid shut, as LG's page and owner's manual give it; LG's page gives 122.5 cm with the lid open",
+      "specs": [
+        ["Capacity", "9 kg"],
+        ["Type", "Fully automatic top load"],
+        ["Energy rating", "5 star, 0.0074 kWh/kg/cycle"],
+        ["Motor", "Smart Inverter, 10 years on the motor"],
+        ["Heater", "In-built heater with Steam"],
+        ["Wash", "TurboDrum, Jet Spray+, Side Water Fall, Punch + 3"],
+        ["Drum", "Semi stainless steel, embossed"],
+        ["Programmes", "Normal, Stain Clean, TurboWash, Tub Clean, Gentle (Wool/Saree), Quick Wash, Hard Water, Downloaded"],
+        ["Water levels", "5, and Auto"],
+        ["Rinse and spin", "Up to 4 rinses, Spin Only, Rinse + Spin, Drain + Spin"],
+        ["Display", "LED with hard buttons, 88 display"],
+        ["Smart", "LG ThinQ with Wi-Fi: Remote Start, Download Cycle, Energy Monitoring, Smart Diagnosis"],
+        ["Lid", "Tempered glass, soft closing"],
+        ["Filter", "Lint filter"],
+        ["Extras", "Child Lock, Auto Restart, Foam detection, LoadSense, End of cycle signal"],
+        ["Water inlet", "Cold only"],
+        ["Colour", "Middle Black"],
+        ["Weight", "31.5 kg"]
+      ],
+      "source": "https://www.lg.com/in/laundry/top-loading-washing-machines/t90v4mb1s/",
+      "hotspots": [
+        {
+          "title": "Smart Inverter",
+          "text": "An energy-saving motor that cuts wasted operation. LG says its water-proof motor doesn't corrode, and the motor carries a 10-year warranty.",
+          "pos": [0.209, 0.8551, 0.2482],
+          "normal": [0, 0.921, 0.391],
+          "show": "always"
+        },
+        {
+          "title": "In-built heater with Steam",
+          "text": "The Steam option heats the wash with the in-built heater, for clean clothes free from allergens and bacteria.",
+          "pos": [0.0906, 0.857, 0.2438],
+          "normal": [0, 0.921, 0.391],
+          "show": "always"
+        },
+        {
+          "title": "Hard Water Wash",
+          "text": "A programme for hard water: it washes off detergent residue and stubborn stains, so clothes come out fresh and clean.",
+          "pos": [-0.0547, 0.8562, 0.2457],
+          "normal": [0, 0.921, 0.391],
+          "show": "always"
+        },
+        {
+          "title": "TurboDrum",
+          "text": "The drum and the pulsator turn in opposite directions, for a strong water stream that takes out the toughest dirt.",
+          "pos": [0, 0.371, 0.092],
+          "normal": [0, 1, 0],
+          "show": "lid"
+        }
+      ],
+      "fit": {
+        "sides": 2,
+        "back": 10,
+        "top": 30,
+        "note": "From LG's owner's manual: leave 10 cm behind the machine and 2 cm on the left and right. The lid swings up and back: LG's page gives the height with the lid open as 122.5 cm, so keep 30 cm free above it."
+      }
+    }
+  ]
+}
