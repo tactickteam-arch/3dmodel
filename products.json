@@ -31497,6 +31497,213 @@
       }
     },
     {
+      "id": "whirlpool-31631",
+      "brand": "Whirlpool",
+      "brandLogo": "/logos/whirlpool.png",
+      "category": "Washing machine",
+      "model": "31631",
+      "name": "Whirlpool Stainwash Pro H 7.5 kg top-load washing machine with in-built heater",
+      "shortName": "7.5 kg Stainwash Pro H top-load washer",
+      "summary": "Lift the toughened glass lid, look into the stainless steel drum, see the Hot Wash key of its in-built heater, then place it in your home at its real size.",
+      "arTip": "Tap the lid to open it",
+      "glb": "/models/whirlpool-31631.glb",
+      "thumb": "/photos/whirlpool-31631/0.jpg",
+      "photos": [
+        "/photos/whirlpool-31631/0.jpg",
+        "/photos/whirlpool-31631/1.jpg",
+        "/photos/whirlpool-31631/2.jpg",
+        "/photos/whirlpool-31631/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Grey",
+          "swatchColor": "#343537",
+          "usdz": "/models/usdz/whirlpool-31631-grey.usdz",
+          "itemCode": "31631",
+          "code": "31631"
+        }
+      ],
+      "parts": [
+        {
+          "key": "lid",
+          "label": "lid",
+          "node": "Lid",
+          "axis": "x",
+          "angle": -130,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.256,
+                0.821,
+                -0.143
+              ],
+              [
+                0.256,
+                0.958,
+                0.293
+              ]
+            ],
+            "open": [
+              [
+                -0.256,
+                0.958,
+                -0.413
+              ],
+              [
+                0.256,
+                1.376,
+                -0.039
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54 cm",
+        "h": "101.5 cm",
+        "d": "58 cm"
+      },
+      "sizeNote": "Body only, 101.5 cm tall; with the lid open it is about 138 cm",
+      "specs": [
+        [
+          "Capacity",
+          "7.5 kg"
+        ],
+        [
+          "Type",
+          "Fully automatic top load"
+        ],
+        [
+          "Energy rating",
+          "5 star, 0.0099 kWh/kg/cycle"
+        ],
+        [
+          "Heater",
+          "In-built heater: Warm, Hot and Allergen Free"
+        ],
+        [
+          "Programmes",
+          "12: Daily, Heavy, Delicates, Whites, Woolens, Eco Wash, Bed Sheets, Rinse+Dry, Dry Only, Wash Only, Stainwash, Anti-Bacterial"
+        ],
+        [
+          "Technology",
+          "Spiro Wash Action, 6 stage Stainwash, Zero Pressure Fill, 6th Sense smart sensors"
+        ],
+        [
+          "Stains",
+          "Removes up to 40 tough stains, even 48 hours old"
+        ],
+        [
+          "Spin speed",
+          "Up to 740 rpm"
+        ],
+        [
+          "Water levels",
+          "10"
+        ],
+        [
+          "Tub",
+          "Stainless steel"
+        ],
+        [
+          "Lid",
+          "Toughened glass"
+        ],
+        [
+          "Display",
+          "Digital"
+        ],
+        [
+          "Extras",
+          "Express Wash, Hard Water Wash, Child Lock, Magic Lint Filter, Auto Tub Clean, Rat Mesh"
+        ],
+        [
+          "Power",
+          "360 W, 220-240 V, 50 Hz"
+        ],
+        [
+          "Colour",
+          "Grey"
+        ],
+        [
+          "Weight",
+          "32 kg"
+        ],
+        [
+          "Warranty",
+          "2 years comprehensive, 10 years on the motor and prime mover"
+        ]
+      ],
+      "source": "https://india.whirlpool.in/stainwash-pro-7-5kg-5-star-fully-automatic-top-load-washing-machine-with-in-built-heater-t/p",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/whirlpool-stainwash-pro-h-7-5-kg-5-star-fully-automatic-top-load-washing-machine-grey-in-built-heater-31631/21188",
+      "hotspots": [
+        {
+          "title": "Spiro wash action",
+          "text": "Now get 20% better cleaning with the new Spiro Wash Action. This advanced wash motion washes clothes in a unique circular motion giving it a complete through wash.",
+          "pos": [
+            0.05,
+            0.3377,
+            0.13
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "show": "lid"
+        },
+        {
+          "title": "3 hot water modes",
+          "text": "At 3 different water temperature selections i.e. Warm, Hot and Allergen Free, the washer ensures a customized washing experience for different kinds of fabrics.",
+          "pos": [
+            0.1095,
+            0.9896,
+            -0.2137
+          ],
+          "normal": [
+            0,
+            0.93,
+            0.367
+          ],
+          "show": "always"
+        },
+        {
+          "title": "Express wash",
+          "text": "Express Wash reduces wash time for less soiled clothes, thereby saving energy and detergent.",
+          "pos": [
+            0.0318,
+            1.0027,
+            -0.2467
+          ],
+          "normal": [
+            0,
+            0.93,
+            0.367
+          ],
+          "show": "always"
+        },
+        {
+          "title": "Hard water wash",
+          "text": "Adapts the operations for washing in hard water, maintaining the softness and colour of your clothes.",
+          "pos": [
+            0.0664,
+            0.9896,
+            -0.2137
+          ],
+          "normal": [
+            0,
+            0.93,
+            0.367
+          ],
+          "show": "always"
+        }
+      ]
+    },
+    {
       "id": "lg-dfb532fp",
       "brand": "LG",
       "brandLogo": "/logos/lg.png",

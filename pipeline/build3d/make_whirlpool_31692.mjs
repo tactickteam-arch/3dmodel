@@ -339,7 +339,7 @@ export function buildStainwash(K) {
       pg.rotateX(-Math.PI / 2); pg.rotateY(b + Math.PI / 2 + 0.25); pg.translate(pr * Math.cos(b), 0, -pr * Math.sin(b));
       parts.push(["p", onDish(pg, 0.002)]);
       const ig = new THREE.ExtrudeGeometry(diamond(0.02, 0.0115), { depth: 0.0025, bevelEnabled: false, curveSegments: 3 });
-      ig.rotateX(-Math.PI / 2); ig.rotateY(b + Math.PI / 2 + 0.25); ig.translate(pr * Math.cos(b), 0.0085, -pr * Math.sin(b));
+      ig.rotateX(-Math.PI / 2); ig.rotateY(b + Math.PI / 2 + 0.25); ig.translate(pr * Math.cos(b), K.padInY ?? 0.0085, -pr * Math.sin(b));
       parts.push(["i", onDish(ig, 0.002)]);
     }
     const join = (list) => {
