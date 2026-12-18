@@ -1,0 +1,8 @@
+{
+  "_about": "Whirlpool Intellifresh Pro 327 L glass (NET32733IAQMC2PE, shared by its three colours): Whirlpool's own 2026-28 label image on this product's page (the same file on the Cavestone and Blue Opal pages), cut out by tex_bee_label.py (bee_cut_bee_label.png).",
+  "template": "wp2026",
+  "src": "pipeline/sources/photos/whirlpool_22429/bee_cut_bee_label.png",
+  "out": "pipeline/tex/whirlpool_22429/bee_label.png",
+  "width_mm": 90,
+  "words": { "series": "2026 - 28", "value": "237", "type": "Frost Free", "brand": "Whirlpool", "volume": "327", "model": "NET32733IAQMC2PE", "country": "India" }
+}

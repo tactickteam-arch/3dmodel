@@ -1,0 +1,156 @@
+{
+  "products": [
+    {
+      "id": "whirlpool-22429",
+      "brand": "Whirlpool",
+      "brandLogo": "/logos/whirlpool.png",
+      "category": "Refrigerator",
+      "model": "22429",
+      "name": "Whirlpool Intellifresh Pro 327 L glass-finish convertible double-door refrigerator",
+      "shortName": "327 L Intellifresh Pro glass-finish refrigerator",
+      "summary": "Open the freezer and the fridge one at a time, slide out the trays, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/whirlpool-22429.glb",
+      "thumb": "/photos/whirlpool-22429/0.jpg",
+      "photos": ["/photos/whirlpool-22429/0.jpg", "/photos/whirlpool-22429/1.jpg", "/photos/whirlpool-22429/2.jpg", "/photos/whirlpool-22429/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-21deg 78deg 122%",
+      "finishes": [
+        {
+          "name": "Jade Marble",
+          "swatchColor": "#1f3540",
+          "variant": "Jade Marble",
+          "usdz": "/models/usdz/whirlpool-22429-jade-marble.usdz",
+          "itemCode": "22429",
+          "code": "22429"
+        },
+        {
+          "name": "Cavestone",
+          "swatchColor": "#262b2f",
+          "variant": "Cavestone",
+          "usdz": "/models/usdz/whirlpool-22429-cavestone.usdz",
+          "code": "22426"
+        },
+        {
+          "name": "Blue Opal",
+          "swatchColor": "#1f4b60",
+          "variant": "Blue Opal",
+          "usdz": "/models/usdz/whirlpool-22429-blue-opal.usdz",
+          "code": "22430"
+        }
+      ],
+      "parts": [
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 120,
+          "zone": {
+            "closed": [
+              [-0.306, 1.206, 0.217],
+              [0.307, 1.751, 0.36]
+            ],
+            "open": [
+              [0.254, 1.206, 0.284],
+              [0.657, 1.751, 0.843]
+            ]
+          }
+        },
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 120,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.306, 0.039, 0.192],
+              [0.307, 1.195, 0.359]
+            ],
+            "open": [
+              [0.232, 0.039, 0.284],
+              [0.657, 1.195, 0.855]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": ["Take out trays", "Put trays back"],
+          "node": "FridgeTrays",
+          "slide": [0, 0, 0.3],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [-0.261, 0.113, -0.297],
+              [0.261, 1.143, 0.185]
+            ],
+            "open": [
+              [-0.261, 0.113, 0.003],
+              [0.261, 1.143, 0.485]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "61.5 cm",
+        "h": "175.1 cm",
+        "d": "71.8 cm"
+      },
+      "sizeNote": "Whirlpool gives 61.5 × 175.1 × 71.8 cm (W × H × D) and publishes no door swing or clearances",
+      "specs": [
+        ["Total capacity", "327 L"],
+        ["Type", "Frost free, top-mount double door"],
+        ["Doors", "Printed toughened glass"],
+        ["Convertible", "10-in-1 modes; the freezer turns into a fridge in about 10 minutes"],
+        ["Energy rating", "2 star, 237 units a year (BEE label 2026-28)"],
+        ["Compressor", "IntelliSense inverter, auto-connects to a home inverter"],
+        ["Controls", "Touch panel inside"],
+        ["Shelves", "Toughened glass: 5 in the fridge, 1 in the freezer"],
+        ["Door storage", "4 fridge door pockets, 2 freezer door pockets, egg tray"],
+        ["Storage", "Vegetable and fruit drawer, ice bank"],
+        ["Light", "LED"],
+        ["Handle", "Side pocket handle"],
+        ["Voltage", "160-300 V"],
+        ["Model on the energy label", "NET32733IAQMC2PE"],
+        ["Colour", "Jade Marble, Cavestone or Blue Opal"],
+        ["Weight", "59 kg"],
+        ["Warranty", "1 year comprehensive, 10 years on the compressor"]
+      ],
+      "source": "https://india.whirlpool.in/intellifresh-pro-327l-2-star-convertible-glass-finish-frost-free-double-door-refrigerator/p",
+      "hotspots": [
+        {
+          "title": "Convertible 10-in-1 Modes",
+          "text": "Now convert your refrigerator at the touch of a button with 10-in-1 convertible modes.",
+          "pos": [0, 1.62, 0.36],
+          "normal": [0, 0, 1],
+          "show": "!freezer"
+        },
+        {
+          "title": "Convert freezer to fridge in 10 min",
+          "text": "Now convert your freezer to fridge according to your needs in the fastest time of 10 mins.",
+          "pos": [0, 1.353, -0.282],
+          "normal": [0, 0, 1],
+          "show": "freezer"
+        },
+        {
+          "title": "Up to 240 kg weight bearing capacity",
+          "text": "The toughened glass end to end shelves can bear up to 240kg of load, allowing you to keep large pots and utensils inside without any fear of breakage.",
+          "pos": [0.15, 0.899, 0.18],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "Up to 15 days of extended freshness in both fridge and freezer",
+          "text": "Get up to 15 days of extended freshness in the fridge and freezer both. Now store vegetables in your freezer as well, without worrying about spoilage.",
+          "pos": [-0.12, 0.6, 0.36],
+          "normal": [0, 0, 1],
+          "show": "!fridge"
+        }
+      ]
+    }
+  ]
+}
