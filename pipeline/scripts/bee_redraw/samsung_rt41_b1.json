@@ -1,0 +1,19 @@
+{
+ "_about": "Samsung RT41HG6A42B1HL: Samsung India's picture of this code's own label (553821343), die-cut from its alpha into bee_cut_b1.png.",
+ "template": "samsung2026",
+ "src": "pipeline/sources/photos/samsung_rt41/bee_cut_b1.png",
+ "out": "pipeline/tex/samsung_rt41/label_black-doi.png",
+ "width_mm": 125,
+ "words": {
+  "series": "2026 - 28",
+  "head": "ANNUAL ENERGY CONSUMPTION",
+  "unit": "units/yr",
+  "kind": "Refrigerator",
+  "brand": "SAMSUNG",
+  "country": "INDIA",
+  "value": "249",
+  "type": "Frost Free",
+  "volume_line": "Total Volume : 396 (Ltr)",
+  "model": "RT41HG6A42B1HL"
+ }
+}
