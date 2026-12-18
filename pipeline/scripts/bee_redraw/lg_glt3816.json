@@ -1,0 +1,15 @@
+{
+ "_about": "LG GLT3816NFDS: LG's label image for this model (2010x1334-2-v.jpg on LG's GLT3816NFDS page; it prints LG's family name GLT381, 1 star, 288 units a year), cut out by tex_lg_glt3816.py.",
+ "template": "lg2026",
+ "src": "pipeline/sources/photos/lg_glt3816/bee_cut_label.png",
+ "out": "pipeline/tex/lg_glt3816/label.png",
+ "width_mm": 79,
+ "words": {
+  "series": "2026 - 28",
+  "value": "288",
+  "type": "Frost Free",
+  "volume": "380",
+  "model": "GLT381",
+  "country": "INDIA"
+ }
+}

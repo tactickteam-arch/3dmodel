@@ -1,0 +1,161 @@
+{
+  "products": [
+    {
+      "id": "lg-glt3816nfds",
+      "brand": "LG",
+      "brandLogo": "/logos/lg.png",
+      "category": "Refrigerator",
+      "model": "GLT3816NFDS",
+      "name": "LG 380 L double-door refrigerator with Smart Inverter Compressor",
+      "shortName": "380 L double-door refrigerator",
+      "summary": "Open the freezer, slide the ice tray out and open the fridge, take the trays out, look inside, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/lg-glt3816nfds.glb",
+      "thumb": "/photos/lg-glt3816nfds/0.jpg",
+      "photos": ["/photos/lg-glt3816nfds/0.jpg", "/photos/lg-glt3816nfds/1.jpg", "/photos/lg-glt3816nfds/2.jpg", "/photos/lg-glt3816nfds/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 135%",
+      "finishes": [
+        {
+          "name": "Dazzle Steel",
+          "swatchColor": "#7e7f85",
+          "usdz": "/models/usdz/lg-glt3816nfds-dazzle-steel.usdz",
+          "itemCode": "GLT3816NFDS.DDSZEBN",
+          "code": "GLT3816NFDS"
+        }
+      ],
+      "parts": [
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 135,
+          "zone": {
+            "closed": [
+              [-0.346, 1.179, 0.215],
+              [0.35, 1.72, 0.341]
+            ],
+            "open": [
+              [0.329, 1.179, 0.263],
+              [0.874, 1.72, 0.808]
+            ]
+          }
+        },
+        {
+          "key": "icemaker",
+          "label": "ice tray",
+          "node": "IceMaker",
+          "slide": [0, 0, 0.16],
+          "needs": "freezer",
+          "zone": {
+            "closed": [
+              [-0.285, 1.244, 0.003],
+              [-0.109, 1.388, 0.212]
+            ],
+            "open": [
+              [-0.285, 1.244, 0.163],
+              [-0.109, 1.388, 0.372]
+            ]
+          }
+        },
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 135,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.346, 0.027, 0.19],
+              [0.35, 1.175, 0.34]
+            ],
+            "open": [
+              [0.318, 0.027, 0.263],
+              [0.874, 1.175, 0.819]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": ["Take out trays", "Put trays back"],
+          "node": "FridgeTrays",
+          "slide": [0, 0, 0.59],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [-0.31, 0.09, -0.268],
+              [0.31, 1.111, 0.183]
+            ],
+            "open": [
+              [-0.31, 0.09, 0.322],
+              [0.31, 1.111, 0.773]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "70 cm",
+        "h": "172 cm",
+        "d": "68 cm"
+      },
+      "sizeNote": "LG's published size (product page and owner's manual). Both doors open to about 135 degrees",
+      "specs": [
+        ["Total capacity", "380 L (freezer 90 L, fridge 290 L)"],
+        ["Type", "Frost free, double door, top mount"],
+        ["Energy rating", "1 star, 288 units a year"],
+        ["Compressor", "Smart Inverter (BLDC), 10 years on the compressor (part only)"],
+        ["Cooling", "Multi Air Flow"],
+        ["Fresh zones", "Fresh 0 Zone tray and a vegetable box"],
+        ["Door baskets", "Fridge: 1 full, 2 half and 1 egg; freezer: 2; transparent"],
+        ["Freezer shelf", "1, tempered glass"],
+        ["Ice maker", "Manual, 1 lever and 2 trays, a moving ice tray"],
+        ["Control", "Manual, Express Freeze, door alarm"],
+        ["Display", "Inner dot display (internal LED)"],
+        ["Door", "Dazzle Steel, PET"],
+        ["Handle", "Pocket, black decor"],
+        ["Light", "Top LED in the fridge and the freezer"],
+        ["Smart", "Smart Diagnosis, Auto Smart Connect"],
+        ["Weight", "65 kg"]
+      ],
+      "source": "https://www.lg.com/in/refrigerators/double-door-refrigerators/glt3816nfds/",
+      "hotspots": [
+        {
+          "title": "Multi Air Flow",
+          "text": "Circulates cool air evenly through multiple vents, keeping food fresher for longer.",
+          "pos": [0.05, 1.495, -0.2665],
+          "normal": [0, 0, 1],
+          "show": "freezer"
+        },
+        {
+          "title": "Moving Ice Tray",
+          "text": "Shifts out of the way automatically, freeing up freezer space when you need it most.",
+          "pos": [-0.2, 1.358, 0.2035],
+          "normal": [0, 0, 1],
+          "show": "freezer"
+        },
+        {
+          "title": "Fresh 0 Zone",
+          "text": "Skip unnecessary defrosting with the optimum temperature for vegetables, fish, meat and dairy.",
+          "pos": [0, 1.07, 0.103],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "Smart Inverter Compressor",
+          "text": "Adjusts power based on cooling needs, cutting energy bills while running quieter.",
+          "pos": [0, 0.85, 0.3405],
+          "normal": [0, 0, 1],
+          "show": "!fridge"
+        }
+      ],
+      "fit": {
+        "back": 5,
+        "note": "From LG's owner's manual for this model: keep at least 5 cm between the back and the wall. The door swing is not published; the doors open about 135 degrees in this model."
+      }
+    }
+  ]
+}
