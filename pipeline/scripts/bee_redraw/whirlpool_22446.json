@@ -1,0 +1,8 @@
+{
+  "_about": "Whirlpool Intellifresh 467 L (NFT46727IRM1C1TE, shared by all its colours): Whirlpool's own 2026-28 label image on this product's page (the same file on every 467 L colour), cut out by tex_bee_label.py (bee_cut_bee_label.png).",
+  "template": "wp2026",
+  "src": "pipeline/sources/photos/whirlpool_22446/bee_cut_bee_label.png",
+  "out": "pipeline/tex/whirlpool_22446/bee_label.png",
+  "width_mm": 90,
+  "words": { "series": "2026 - 28", "value": "257", "type": "Frost Free", "brand": "Whirlpool", "volume": "467", "model": "NFT46727IRM1C1TE", "country": "India" }
+}

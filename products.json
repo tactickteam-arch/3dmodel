@@ -19898,6 +19898,318 @@
       }
     },
     {
+      "id": "whirlpool-22446",
+      "brand": "Whirlpool",
+      "brandLogo": "/logos/whirlpool.png",
+      "category": "Refrigerator",
+      "model": "22446",
+      "name": "Whirlpool Intellifresh 467 L convertible double-door refrigerator",
+      "shortName": "467 L Intellifresh refrigerator",
+      "summary": "Open the freezer and the fridge one at a time, slide out the trays, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/whirlpool-22446.glb",
+      "thumb": "/photos/whirlpool-22446/0.jpg",
+      "photos": [
+        "/photos/whirlpool-22446/0.jpg",
+        "/photos/whirlpool-22446/1.jpg",
+        "/photos/whirlpool-22446/2.jpg",
+        "/photos/whirlpool-22446/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 122%",
+      "finishes": [
+        {
+          "name": "Gravity Black",
+          "swatchColor": "#333437",
+          "variant": "Gravity Black",
+          "usdz": "/models/usdz/whirlpool-22446-gravity-black.usdz",
+          "itemCode": "22446",
+          "code": "22446"
+        },
+        {
+          "name": "Illusia Steel",
+          "swatchColor": "#989a9c",
+          "variant": "Illusia Steel",
+          "usdz": "/models/usdz/whirlpool-22446-illusia-steel.usdz",
+          "code": "22444"
+        },
+        {
+          "name": "Alpha Steel",
+          "swatchColor": "#a8aaad",
+          "variant": "Alpha Steel",
+          "usdz": "/models/usdz/whirlpool-22446-alpha-steel.usdz",
+          "code": "22445"
+        },
+        {
+          "name": "Pearl Black",
+          "swatchColor": "#1c1d1f",
+          "variant": "Pearl Black",
+          "usdz": "/models/usdz/whirlpool-22446-pearl-black.usdz",
+          "code": "22478"
+        },
+        {
+          "name": "Platina Gravity Black",
+          "swatchColor": "#333437",
+          "variant": "Platina Gravity Black",
+          "usdz": "/models/usdz/whirlpool-22446-platina-gravity-black.usdz",
+          "code": "22447"
+        },
+        {
+          "name": "Platina Pearl Black",
+          "swatchColor": "#1c1d1f",
+          "variant": "Platina Pearl Black",
+          "usdz": "/models/usdz/whirlpool-22446-platina-pearl-black.usdz",
+          "code": "22479"
+        }
+      ],
+      "parts": [
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 135,
+          "zone": {
+            "closed": [
+              [
+                -0.349,
+                1.333,
+                0.207
+              ],
+              [
+                0.35,
+                1.86,
+                0.384
+              ]
+            ],
+            "open": [
+              [
+                0.317,
+                1.333,
+                0.247
+              ],
+              [
+                0.9,
+                1.86,
+                0.83
+              ]
+            ]
+          }
+        },
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 135,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.349,
+                0.018,
+                0.187
+              ],
+              [
+                0.35,
+                1.324,
+                0.383
+              ]
+            ],
+            "open": [
+              [
+                0.303,
+                0.018,
+                0.247
+              ],
+              [
+                0.9,
+                1.324,
+                0.844
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            0,
+            0,
+            0.2
+          ],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.315,
+                0.05,
+                -0.331
+              ],
+              [
+                0.315,
+                1.255,
+                0.181
+              ]
+            ],
+            "open": [
+              [
+                -0.315,
+                0.05,
+                -0.131
+              ],
+              [
+                0.315,
+                1.255,
+                0.381
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "70 cm",
+        "h": "186 cm",
+        "d": "76.7 cm"
+      },
+      "sizeNote": "Whirlpool gives 70 × 186 × 76.7 cm (W × H × D) and publishes no door swing or clearances",
+      "specs": [
+        [
+          "Total capacity",
+          "467 L"
+        ],
+        [
+          "Type",
+          "Frost free, top-mount double door"
+        ],
+        [
+          "Convertible",
+          "Convertible freezer with 5-in-1 modes"
+        ],
+        [
+          "Energy rating",
+          "2 star, 257 units a year (BEE label 2026-28)"
+        ],
+        [
+          "Compressor",
+          "Inverter, auto-connects to a home inverter"
+        ],
+        [
+          "Controls",
+          "External touch panel on the freezer door"
+        ],
+        [
+          "Shelves",
+          "Toughened glass"
+        ],
+        [
+          "Storage",
+          "Twin Seal crispers, fruit crisper, egg tray, portable ice twister"
+        ],
+        [
+          "Light",
+          "LED"
+        ],
+        [
+          "Handle",
+          "Side pocket handle"
+        ],
+        [
+          "Voltage",
+          "160-300 V"
+        ],
+        [
+          "Power",
+          "180 W"
+        ],
+        [
+          "Model on the energy label",
+          "NFT46727IRM1C1TE"
+        ],
+        [
+          "Weight",
+          "85 kg"
+        ],
+        [
+          "Colour",
+          "Gravity Black, Illusia Steel, Alpha Steel, Pearl Black, Platina Gravity Black or Platina Pearl Black"
+        ],
+        [
+          "Warranty",
+          "1 year comprehensive, 9 more years on the compressor"
+        ]
+      ],
+      "source": "https://india.whirlpool.in/intellifresh-467l-2-star-inverter-convertible-frost-free-three-door-refrigerator-gravity-black/p",
+      "hotspots": [
+        {
+          "title": "5-in-1 Convertible Modes",
+          "text": "Now convert your refrigerator at the touch of a button with 5-in-1 convertible modes.",
+          "pos": [
+            0,
+            1.74,
+            0.3843
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!freezer"
+        },
+        {
+          "title": "Portable Ice Tray",
+          "text": "Quickly make and access ice with ease, a handy, portable solution right in your freezer for all your cooling needs.",
+          "pos": [
+            -0.127,
+            1.415,
+            0.186
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "freezer"
+        },
+        {
+          "title": "Freshflow Air Tower",
+          "text": "Scientifically designed air tower lets out cool and fresh air into different sections of the refrigerator providing uniform cooling for long-lasting freshness.",
+          "pos": [
+            0.007,
+            0.845,
+            -0.322
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Twin Seal Crispers",
+          "text": "A unique two-crisper design with an advanced humidity control system lets you store vegetables with different moisture needs in separate compartments.",
+          "pos": [
+            0.15,
+            0.172,
+            0.178
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        }
+      ]
+    },
+    {
       "id": "bluestar-ia318exu",
       "brand": "Blue Star",
       "brandLogo": "/logos/bluestar.png",
