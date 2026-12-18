@@ -1,0 +1,106 @@
+{
+  "products": [
+    {
+      "id": "whirlpool-31639",
+      "brand": "Whirlpool",
+      "brandLogo": "/logos/whirlpool.png",
+      "category": "Washing machine",
+      "model": "31639",
+      "name": "Whirlpool Stainwash Pro Plus H 8.5 kg top-load washing machine with in-built heater",
+      "shortName": "8.5 kg Stainwash Pro Plus H top-load washer",
+      "summary": "Lift the soft-close toughened glass lid, look into the stainless steel drum, see the Hot Wash key of its in-built heater, then place it in your home at its real size.",
+      "arTip": "Tap the lid to open it",
+      "glb": "/models/whirlpool-31639.glb",
+      "thumb": "/photos/whirlpool-31639/0.jpg",
+      "photos": ["/photos/whirlpool-31639/0.jpg", "/photos/whirlpool-31639/1.jpg", "/photos/whirlpool-31639/2.jpg", "/photos/whirlpool-31639/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Midnight Grey",
+          "swatchColor": "#464d56",
+          "usdz": "/models/usdz/whirlpool-31639-midnight-grey.usdz",
+          "itemCode": "31639",
+          "code": "31639"
+        }
+      ],
+      "parts": [
+        {
+          "key": "lid",
+          "label": "lid",
+          "node": "Lid",
+          "axis": "x",
+          "angle": -130,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.256, 0.817, -0.143],
+              [0.256, 0.953, 0.293]
+            ],
+            "open": [
+              [-0.256, 0.953, -0.413],
+              [0.256, 1.371, -0.04]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54 cm",
+        "h": "101 cm",
+        "d": "58 cm"
+      },
+      "sizeNote": "Body only, 101 cm tall; with the lid open it is about 137 cm",
+      "specs": [
+        ["Capacity", "8.5 kg"],
+        ["Type", "Fully automatic top load"],
+        ["Energy rating", "5 star, 0.0101 kWh/kg/cycle"],
+        ["Heater", "In-built heater: Warm, Hot and Allergen Free"],
+        ["Programmes", "12: Daily, Heavy, Delicates, Whites, Woolens, Eco Wash, Bed Sheets, Rinse+Dry, Dry Only, Wash Only, Stainwash, Anti-Bacterial"],
+        ["Technology", "Spiro Wash Action, 6 stage Stainwash, Zero Pressure Fill, 6th Sense smart sensors"],
+        ["Stains", "Removes up to 40 tough stains, even 48 hours old"],
+        ["Spin speed", "Up to 740 rpm"],
+        ["Tub", "Stainless steel"],
+        ["Lid", "Soft-close toughened glass"],
+        ["Display", "Digital"],
+        ["Extras", "Express Wash, Hard Water Wash, Child Lock, Magic Lint Filter, Auto Tub Clean, Rat Mesh"],
+        ["Power", "360 W, 220-240 V, 50 Hz"],
+        ["Colour", "Midnight Grey"],
+        ["Weight", "30 kg"],
+        ["Warranty", "2 years comprehensive, 10 years on the motor and prime mover"]
+      ],
+      "source": "https://india.whirlpool.in/stainwash-pro-plus-8-5kg-5-star-top-load-washing-machine-with-in-built-heater/p",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/whirlpool-stainwash-pro-plus-h-8-5-kg-5-star-fully-automatic-top-load-washing-machine-midnight-grey-in-built-heater-31639/21189",
+      "hotspots": [
+        {
+          "title": "Spiro wash action",
+          "text": "Now get 20% better cleaning with the new Spiro Wash Action. This advanced wash motion washes clothes in a unique circular motion giving it a complete through wash.",
+          "pos": [0.05, 0.336, 0.13],
+          "normal": [0, 1, 0],
+          "show": "lid"
+        },
+        {
+          "title": "Soft close lid",
+          "text": "The hydraulic mechanism of the soft closing lid gives you a premium experience and also protects the glass lid from any damage.",
+          "pos": [-0.15, 0.888, 0.1],
+          "normal": [0, 0.964, 0.266],
+          "show": "!lid"
+        },
+        {
+          "title": "3 hot water modes",
+          "text": "At 3 different water temperature selections i.e. Warm, Hot and Allergen Free, the washer ensures a customized washing experience for different kinds of fabrics.",
+          "pos": [0.1095, 0.9847, -0.2137],
+          "normal": [0, 0.93, 0.367],
+          "show": "always"
+        },
+        {
+          "title": "Hard water wash",
+          "text": "Adapts the operations for washing in hard water, maintaining the softness and colour of your clothes.",
+          "pos": [0.0664, 0.9847, -0.2137],
+          "normal": [0, 0.93, 0.367],
+          "show": "always"
+        }
+      ]
+    }
+  ]
+}
