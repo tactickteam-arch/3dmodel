@@ -22707,6 +22707,343 @@
       }
     },
     {
+      "id": "samsung-rr20h2823rznl",
+      "brand": "Samsung",
+      "brandLogo": "/logos/samsung.png",
+      "category": "Refrigerator",
+      "model": "RR20H2823RZ/NL",
+      "name": "Samsung 183 L single-door refrigerator with Stylish Grandé design and Base Stand Drawer, 3 star",
+      "shortName": "183 L single-door refrigerator",
+      "summary": "Open the door and the freezer box, slide out the trays and the base drawer, then stand it in your kitchen at its real size.",
+      "arTip": "Tap the door to open it",
+      "glb": "/models/samsung-rr20h2823rznl.glb",
+      "thumb": "/photos/samsung-rr20h2823rznl/0.jpg",
+      "photos": [
+        "/photos/samsung-rr20h2823rznl/0.jpg",
+        "/photos/samsung-rr20h2823rznl/1.jpg",
+        "/photos/samsung-rr20h2823rznl/2.jpg",
+        "/photos/samsung-rr20h2823rznl/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 118%",
+      "finishes": [
+        {
+          "name": "Midnight Blossom Red",
+          "swatchColor": "#702f35",
+          "variant": "Midnight Blossom Red",
+          "itemCode": "RR20H2823RZ/NL",
+          "code": "RR20H2823RZ/NL",
+          "usdz": "/models/usdz/samsung-rr20h2823rznl-midnight-blossom-red.usdz"
+        },
+        {
+          "name": "Midnight Blossom Blue",
+          "swatchColor": "#384478",
+          "variant": "Midnight Blossom Blue",
+          "code": "RR20H2823UZ/NL",
+          "usdz": "/models/usdz/samsung-rr20h2823rznl-midnight-blossom-blue.usdz"
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 127,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.267,
+                0.176,
+                0.104
+              ],
+              [
+                0.267,
+                1.33,
+                0.333
+              ]
+            ],
+            "open": [
+              [
+                0.21,
+                0.176,
+                0.172
+              ],
+              [
+                0.662,
+                1.33,
+                0.667
+              ]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerFlap",
+          "axis": "y",
+          "angle": 82,
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.206,
+                1.071,
+                0.084
+              ],
+              [
+                0.179,
+                1.232,
+                0.112
+              ]
+            ],
+            "open": [
+              [
+                0.108,
+                1.071,
+                0.102
+              ],
+              [
+                0.187,
+                1.232,
+                0.484
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            0,
+            0,
+            0.17
+          ],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.23,
+                0.225,
+                -0.275
+              ],
+              [
+                0.23,
+                1.021,
+                0.117
+              ]
+            ],
+            "open": [
+              [
+                -0.23,
+                0.225,
+                -0.105
+              ],
+              [
+                0.23,
+                1.021,
+                0.287
+              ]
+            ]
+          }
+        },
+        {
+          "key": "drawer",
+          "label": "base drawer",
+          "node": "BaseDrawer",
+          "slide": [
+            0,
+            0,
+            0.25
+          ],
+          "zone": {
+            "closed": [
+              [
+                -0.273,
+                0.013,
+                -0.299
+              ],
+              [
+                0.273,
+                0.17,
+                0.273
+              ]
+            ],
+            "open": [
+              [
+                -0.273,
+                0.013,
+                -0.049
+              ],
+              [
+                0.273,
+                0.17,
+                0.523
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "55 cm",
+        "h": "133 cm",
+        "d": "66.5 cm"
+      },
+      "sizeNote": "Samsung India gives 55 × 133 × 66.5 cm (W × H × D, with the base stand and the handle) and 54 cm deep without the door; Samsung's manual for this range: the door opens to 127°, and leave 100 mm behind",
+      "fit": {
+        "back": 10,
+        "note": "Samsung's manual for this range (RR19 to RR24): 100 mm between the back of the fridge and the wall; the door opens to 127°"
+      },
+      "specs": [
+        [
+          "Total capacity",
+          "183 L (fridge 165 L, freezer 18 L)"
+        ],
+        [
+          "Type",
+          "Direct cool, single door"
+        ],
+        [
+          "Energy rating",
+          "3 star, 148 units a year"
+        ],
+        [
+          "Compressor",
+          "Digital Inverter Compressor"
+        ],
+        [
+          "Power cuts",
+          "Stabiliser Free Operation"
+        ],
+        [
+          "Controls",
+          "Knob"
+        ],
+        [
+          "Shelves",
+          "2 toughened glass"
+        ],
+        [
+          "Door storage",
+          "5 transparent door pockets, Deep Door Guard, egg tray"
+        ],
+        [
+          "Vegetable box",
+          "1, transparent"
+        ],
+        [
+          "Freezer",
+          "Ice tray"
+        ],
+        [
+          "Base stand drawer",
+          "For food that needs no cooling, such as potatoes and onions"
+        ],
+        [
+          "Light",
+          "LED Lamp"
+        ],
+        [
+          "Handle",
+          "Bar, with lock and key"
+        ],
+        [
+          "Gasket",
+          "Anti Bacterial Gasket"
+        ],
+        [
+          "Back",
+          "Safe Clean Back"
+        ],
+        [
+          "Refrigerant",
+          "R-600a"
+        ],
+        [
+          "Colours",
+          "Midnight Blossom Red, Midnight Blossom Blue"
+        ],
+        [
+          "Weight",
+          "32 kg"
+        ],
+        [
+          "Warranty",
+          "1 year on the product, 10 years on the Digital Inverter Compressor"
+        ]
+      ],
+      "source": "https://www.samsung.com/in/refrigerators/one-door/rr1500mh-stylish-grande-design-single-door-refrigerator-183l-burgundy-red-rr20h2823rz-nl/",
+      "hotspots": [
+        {
+          "title": "Stylish design",
+          "text": "Has a truly distinctive Grandé door design available in a choice of various colours. It enhances the look of refrigerator with a fine line aesthetically placed towards the bottom to add a sleek and elegant look to your kitchen.",
+          "pos": [
+            0.1,
+            0.9208,
+            0.2885
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!fridge"
+        },
+        {
+          "title": "Base Stand Drawer",
+          "text": "There is a large Base Stand Drawer in the lower part of the refrigerator - a convenient place for food items that don't need cooling, such as potatoes and onions.",
+          "pos": [
+            0.17,
+            0.0716,
+            0.2735
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "always"
+        },
+        {
+          "title": "Toughened Glass",
+          "text": "The Toughened Glass shelves are designed and tested to withstand a huge weight of up to 175kg.",
+          "pos": [
+            0.17,
+            0.7929,
+            0.0775
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "LED Lamp",
+          "text": "It's slimmer, brighter and more energy efficient than conventional lighting. It brilliantly illuminates every corner with a softer, more comfortable light.",
+          "pos": [
+            0.007,
+            0.9136,
+            -0.25
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        }
+      ]
+    },
+    {
       "id": "bluestar-ia318exu",
       "brand": "Blue Star",
       "brandLogo": "/logos/bluestar.png",

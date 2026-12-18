@@ -1,0 +1,32 @@
+{
+ "fronts": {
+  "midnight_blossom_red": {
+   "edge": "#9a5d69"
+  },
+  "midnight_blossom_blue": {
+   "edge": "#373d54"
+  }
+ },
+ "labels": {
+  "midnight_blossom_red": {
+   "aspect": 0.5564
+  },
+  "midnight_blossom_blue": {
+   "aspect": 0.5587
+  }
+ },
+ "mark": {
+  "ink": {
+   "light": [
+    216,
+    203,
+    204
+   ]
+  },
+  "aspect": 6.5197,
+  "padded": [
+   848,
+   147
+  ]
+ }
+}

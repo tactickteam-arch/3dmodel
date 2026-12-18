@@ -1,0 +1,19 @@
+{
+ "_about": "Samsung RR20H2823RZ/NL: Samsung India's picture of this code's own label (rz_label_553851598.png), cut out by tex_samsung_rr20h.py.",
+ "template": "samsung2026b",
+ "src": "pipeline/sources/photos/samsung_rr20h/bee_cut_label_midnight_blossom_red.png",
+ "out": "pipeline/tex/samsung_rr20h/label_midnight_blossom_red.png",
+ "width_mm": 113,
+ "words": {
+  "series": "2026 - 28",
+  "head": "ANNUAL ENERGY CONSUMPTION",
+  "unit": "units/yr",
+  "kind": "Refrigerator",
+  "brand": "SAMSUNG",
+  "country": "INDIA",
+  "value": "148",
+  "type": "Direct Cool",
+  "volume_line": "Total Volume : 183 (Ltr)",
+  "model": "RR20H2823RZ/NL"
+ }
+}

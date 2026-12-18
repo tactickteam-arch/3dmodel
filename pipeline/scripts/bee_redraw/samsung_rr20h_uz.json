@@ -1,0 +1,58 @@
+{
+ "_about": "Samsung RR20H2823UZ/NL: Samsung India's picture of this code's own label (uz_label_553851654.png), cut out by tex_samsung_rr20h.py.",
+ "template": "samsung2026b",
+ "src": "pipeline/sources/photos/samsung_rr20h/bee_cut_label_midnight_blossom_blue.png",
+ "out": "pipeline/tex/samsung_rr20h/label_midnight_blossom_blue.png",
+ "width_mm": 113,
+ "words": {
+  "series": "2026 - 28",
+  "head": "ANNUAL ENERGY CONSUMPTION",
+  "unit": "units/yr",
+  "kind": "Refrigerator",
+  "brand": "SAMSUNG",
+  "country": "INDIA",
+  "value": "148",
+  "type": "Direct Cool",
+  "volume_line": "Total Volume : 183 (Ltr)",
+  "model": "RR20H2823UZ/NL"
+ },
+ "_footer": "The green footer's rows on this picture break in two (its finder took only the upper part), so its band is given: the RZ label's own band (rows 1061-1136 of 1171), the same layout.",
+ "items": [
+  {
+   "key": "foot1",
+   "band": [
+    0.3,
+    0.906,
+    0.8,
+    0.97
+   ]
+  },
+  {
+   "key": "foot2",
+   "band": [
+    0.3,
+    0.906,
+    0.8,
+    0.97
+   ]
+  },
+  {
+   "key": "foot3",
+   "band": [
+    0.3,
+    0.906,
+    0.8,
+    0.97
+   ]
+  },
+  {
+   "key": "foot4",
+   "band": [
+    0.3,
+    0.906,
+    0.8,
+    0.97
+   ]
+  }
+ ]
+}
