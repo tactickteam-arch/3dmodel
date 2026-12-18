@@ -1,0 +1,93 @@
+{
+ "finishes": {
+  "alpha_steel": {
+   "side": [
+    47,
+    47,
+    47
+   ],
+   "cap": [
+    53,
+    54,
+    54
+   ],
+   "capB": [
+    149,
+    150,
+    150
+   ],
+   "edge": [
+    129,
+    129,
+    129
+   ],
+   "stand": [
+    52,
+    52,
+    52
+   ]
+  },
+  "gravity_black": {
+   "side": [
+    26,
+    26,
+    26
+   ],
+   "cap": [
+    23,
+    23,
+    23
+   ],
+   "capB": [
+    37,
+    37,
+    37
+   ],
+   "edge": [
+    24,
+    24,
+    24
+   ],
+   "stand": [
+    24,
+    24,
+    24
+   ]
+  }
+ },
+ "prints": {
+  "print_autodefrost": 14.614,
+  "print_magicchill": 12.35,
+  "print_gardenfresh": 14.389,
+  "print_easyrack": 10.368,
+  "print_bigbottlerack": 17.0,
+  "print_bottlerack": 12.821,
+  "print_masalabin": 11.453
+ },
+ "decals": {
+  "mark": [
+   65.0,
+   21.67,
+   65.05,
+   36.35
+  ],
+  "keys": [
+   124.0,
+   25.0,
+   222.0,
+   35.5
+  ],
+  "sense": [
+   52.0,
+   38.0,
+   386.0,
+   34.0
+  ],
+  "bartext": [
+   78.0,
+   22.0,
+   61.0,
+   15.0
+  ]
+ }
+}

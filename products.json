@@ -20549,6 +20549,331 @@
       ]
     },
     {
+      "id": "whirlpool-73698",
+      "brand": "Whirlpool",
+      "brandLogo": "/logos/whirlpool.png",
+      "category": "Refrigerator",
+      "model": "73698",
+      "name": "Whirlpool Vitamagic Pro 192 L single-door refrigerator with base drawer, Alpha Steel",
+      "shortName": "192 L Vitamagic Pro refrigerator with base drawer",
+      "summary": "Open the door, the freezer flap and the base drawer, slide out the trays, then stand it in your kitchen at its real size.",
+      "arTip": "Tap the door to open it",
+      "glb": "/models/whirlpool-73698.glb",
+      "thumb": "/photos/whirlpool-73698/0.jpg",
+      "photos": [
+        "/photos/whirlpool-73698/0.jpg",
+        "/photos/whirlpool-73698/1.jpg",
+        "/photos/whirlpool-73698/2.jpg",
+        "/photos/whirlpool-73698/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 118%",
+      "finishes": [
+        {
+          "name": "Alpha Steel",
+          "swatchColor": "#a4a8ac",
+          "variant": "Alpha Steel",
+          "usdz": "/models/usdz/whirlpool-73698-alpha-steel.usdz",
+          "itemCode": "73698",
+          "code": "73698"
+        },
+        {
+          "name": "Gravity Black",
+          "swatchColor": "#26272a",
+          "variant": "Gravity Black",
+          "usdz": "/models/usdz/whirlpool-73698-gravity-black.usdz",
+          "code": "73845"
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 115,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.272,
+                0.149,
+                0.136
+              ],
+              [
+                0.27,
+                1.362,
+                0.309
+              ]
+            ],
+            "open": [
+              [
+                0.185,
+                0.149,
+                0.231
+              ],
+              [
+                0.544,
+                1.362,
+                0.745
+              ]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerFlap",
+          "axis": "y",
+          "angle": -90,
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.202,
+                1.088,
+                0.026
+              ],
+              [
+                0.17,
+                1.274,
+                0.033
+              ]
+            ],
+            "open": [
+              [
+                -0.209,
+                1.088,
+                0.026
+              ],
+              [
+                -0.201,
+                1.274,
+                0.398
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            0,
+            0,
+            0.25
+          ],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.233,
+                0.201,
+                -0.262
+              ],
+              [
+                0.233,
+                1.054,
+                0.132
+              ]
+            ],
+            "open": [
+              [
+                -0.233,
+                0.201,
+                -0.012
+              ],
+              [
+                0.233,
+                1.054,
+                0.382
+              ]
+            ]
+          }
+        },
+        {
+          "key": "drawer",
+          "label": "base drawer",
+          "node": "BaseDrawer",
+          "slide": [
+            0,
+            0,
+            0.25
+          ],
+          "zone": {
+            "closed": [
+              [
+                -0.212,
+                0.019,
+                -0.183
+              ],
+              [
+                0.212,
+                0.142,
+                0.298
+              ]
+            ],
+            "open": [
+              [
+                -0.212,
+                0.019,
+                0.067
+              ],
+              [
+                0.212,
+                0.142,
+                0.548
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54.3 cm",
+        "h": "136.2 cm",
+        "d": "61.8 cm"
+      },
+      "sizeNote": "Whirlpool gives 54.3 × 136.2 × 61.8 cm (W × H × D) and publishes no door swing or clearances",
+      "specs": [
+        [
+          "Total capacity",
+          "192 L"
+        ],
+        [
+          "Type",
+          "Direct cool, single door, base drawer"
+        ],
+        [
+          "Defrost",
+          "Automatic (IntelliFrost, temperature sensor)"
+        ],
+        [
+          "Energy rating",
+          "3 star, 151 units a year (BEE label 2026-28)"
+        ],
+        [
+          "Compressor",
+          "Non-inverter, auto-connects to a home inverter"
+        ],
+        [
+          "Cooling",
+          "Intellisensor with a microprocessor, 6th Sense VitaMagic with Zeolite, MicroBlock"
+        ],
+        [
+          "Controls",
+          "External touch panel: Flexicool (Eco, Medium, High), Fast Forward Ice"
+        ],
+        [
+          "Shelves",
+          "Toughened glass: 2 in the fridge, 1 in the freezer"
+        ],
+        [
+          "Door storage",
+          "5 door pockets, egg tray"
+        ],
+        [
+          "Storage",
+          "Magic Chill tray, Garden Fresh crisper, base drawer"
+        ],
+        [
+          "Light",
+          "Bulb"
+        ],
+        [
+          "Handle",
+          "External handle, lock and key"
+        ],
+        [
+          "Voltage",
+          "95-300 V, no stabiliser needed"
+        ],
+        [
+          "In the box",
+          "1 egg tray, 2 ice trays, manual, key"
+        ],
+        [
+          "Model on the energy label",
+          "DAS19236FAGVMC"
+        ],
+        [
+          "Weight",
+          "39.4 kg"
+        ],
+        [
+          "Warranty",
+          "1 year on the product, 10 years on the compressor"
+        ]
+      ],
+      "source": "https://india.whirlpool.in/vitamagic-pro-192l-3-star-single-door-refrigerator-with-base-drawer-alpha-steel-y/p",
+      "hotspots": [
+        {
+          "title": "4X precise cooling",
+          "text": "Powered by Intellisensor, advanced microprocessor and in-built temperature sensor, the all new Pro series gives a more precise and uniform cooling with only (+/-) 0.5 deg temperature variation.",
+          "pos": [
+            0,
+            1.312,
+            0.3009
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!fridge"
+        },
+        {
+          "title": "Auto defrost technology",
+          "text": "Powered by IntelliFrost Technology, it cools intuitively and defrosts intelligently with the help of a temperature sensor to give a better refrigeration experience.",
+          "pos": [
+            0.204,
+            1.217,
+            0.0307
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "12 hours of milk preservation even during power cut",
+          "text": "The magic chiller and laminar air flow ensure that your milk does not spoil even after 12 hours of power cut.",
+          "pos": [
+            0.12,
+            1.043,
+            0.0417
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "40% longer vitamin preservation",
+          "text": "Powered by 6TH SENSE VitaMagic Technology and patented Zeolite Technology, it prevents over ripening and ensures up to 40% longer vitamin preservation in vegetables.",
+          "pos": [
+            -0.16,
+            0.3,
+            0.1304
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        }
+      ]
+    },
+    {
       "id": "bluestar-ia318exu",
       "brand": "Blue Star",
       "brandLogo": "/logos/bluestar.png",
