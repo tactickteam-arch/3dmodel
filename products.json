@@ -41107,6 +41107,268 @@
       ]
     },
     {
+      "id": "bosch-wna2740sin",
+      "brand": "Bosch",
+      "brandLogo": "/logos/bosch.png",
+      "category": "Washing machine",
+      "model": "WNA2740SIN",
+      "name": "Bosch Series 6 front-load washer dryer, 12 kg wash and 7 kg dry",
+      "shortName": "12/7 kg Series 6 washer dryer",
+      "summary": "Open the door to see the drum, pull out the detergent drawer and open the pump filter, then place this washer dryer in your home at its real size.",
+      "arTip": "Tap the door, the drawer or the round flap to open it",
+      "glb": "/models/bosch-wna2740sin.glb",
+      "thumb": "/photos/bosch-wna2740sin/0.jpg",
+      "photos": [
+        "/photos/bosch-wna2740sin/0.jpg",
+        "/photos/bosch-wna2740sin/1.jpg",
+        "/photos/bosch-wna2740sin/2.jpg",
+        "/photos/bosch-wna2740sin/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-26deg 76deg 118%",
+      "finishes": [
+        {
+          "name": "Silver",
+          "swatchColor": "#8c8c8c",
+          "usdz": "/models/usdz/bosch-wna2740sin-silver.usdz",
+          "code": "WNA2740SIN"
+        }
+      ],
+      "parts": [
+        {
+          "key": "drawer",
+          "label": "drawer",
+          "node": "Drawer",
+          "slide": [
+            0,
+            0,
+            0.19
+          ],
+          "zone": {
+            "closed": [
+              [
+                -0.263,
+                0.746,
+                0.085
+              ],
+              [
+                -0.092,
+                0.823,
+                0.301
+              ]
+            ],
+            "open": [
+              [
+                -0.263,
+                0.746,
+                0.275
+              ],
+              [
+                -0.092,
+                0.823,
+                0.491
+              ]
+            ]
+          }
+        },
+        {
+          "key": "door",
+          "label": "door",
+          "node": "Door",
+          "axis": "y",
+          "angle": -100,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.247,
+                0.215,
+                0.205
+              ],
+              [
+                0.247,
+                0.709,
+                0.341
+              ]
+            ],
+            "open": [
+              [
+                -0.383,
+                0.215,
+                0.277
+              ],
+              [
+                -0.183,
+                0.709,
+                0.769
+              ]
+            ]
+          }
+        },
+        {
+          "key": "filter",
+          "label": "pump filter",
+          "node": "FilterFlap",
+          "axis": "x",
+          "angle": 90,
+          "zone": {
+            "closed": [
+              [
+                0.117,
+                0.027,
+                0.295
+              ],
+              [
+                0.27,
+                0.179,
+                0.303
+              ]
+            ],
+            "open": [
+              [
+                0.117,
+                0.019,
+                0.295
+              ],
+              [
+                0.27,
+                0.027,
+                0.448
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "59.8 cm",
+        "h": "84.8 cm",
+        "d": "59 cm"
+      },
+      "sizeNote": "63.6 cm deep with the door, 107.2 cm with the door open at 90 degrees",
+      "specs": [
+        [
+          "Capacity",
+          "12 kg wash, 7 kg wash and dry, 65 L drum"
+        ],
+        [
+          "Type",
+          "Front-load washer dryer, freestanding"
+        ],
+        [
+          "Max spin",
+          "1400 rpm"
+        ],
+        [
+          "Motor",
+          "SilentPowerDrive"
+        ],
+        [
+          "Drying",
+          "AutoDry, Refresher, Wash & Dry in 60 min."
+        ],
+        [
+          "Programmes",
+          "Cottons, Cottons 60° Label, Mix Load, Outdoor, Wool, Rinse, Spin, Iron Assist, Hygiene, Wash & Dry 60', Anti-Allergen, Bedsheets, My Time, Drum Descale"
+        ],
+        [
+          "Options",
+          "Wash + Dry, Temp. °C, Spin Speed, Anti Stain, Anti Tangle, Hygiene Care, Ready In, Speed Perfect, child lock"
+        ],
+        [
+          "Display",
+          "LED display with countdown"
+        ],
+        [
+          "Smart",
+          "Reload function, automatic stain removal, multiple water protection"
+        ],
+        [
+          "Door",
+          "Hinged on the left"
+        ],
+        [
+          "Hoses",
+          "Inlet 100 cm, outlet 150 cm"
+        ],
+        [
+          "Supply",
+          "220-240 V, 50 Hz, 2300 W, 10 A, 160 cm cord"
+        ],
+        [
+          "Weight",
+          "77.4 kg"
+        ]
+      ],
+      "source": "https://www.bosch-home.in/en/product/washer-dryer/washer-dryer/WNA2740SIN",
+      "hotspots": [
+        {
+          "title": "Anti Stain",
+          "text": "Select the type of stain: the temperature, drum movement and soaking time are all adjusted to suit it.",
+          "pos": [
+            0.1657,
+            0.755,
+            0.298
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!door"
+        },
+        {
+          "title": "Hygiene Care",
+          "text": "Gentle pretreatment of dry laundry with hot air up to 65 °C for increased hygiene demands, then a wash at low temperatures.",
+          "pos": [
+            0.2083,
+            0.755,
+            0.298
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!door"
+        },
+        {
+          "title": "12 kg wash, 7 kg dry",
+          "text": "The 65 litre drum washes up to 12 kg, and washes and dries up to 7 kg in one cycle.",
+          "pos": [
+            0.08,
+            0.4,
+            -0.095
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "door"
+        },
+        {
+          "title": "Wash & Dry 60'",
+          "text": "Washes and dries in one programme, in 60 minutes, with AutoDry.",
+          "pos": [
+            -0.0571,
+            0.7958,
+            0.2965
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "always"
+        }
+      ],
+      "fit": {
+        "front": 48,
+        "note": "From Bosch: 63.6 cm deep with the door closed and 107.2 cm with the door open at 90 degrees. Bosch's page and manual publish no side or back gaps; leave room for the hoses and the plug."
+      }
+    },
+    {
       "id": "lg-dfb532fp",
       "brand": "LG",
       "brandLogo": "/logos/lg.png",
