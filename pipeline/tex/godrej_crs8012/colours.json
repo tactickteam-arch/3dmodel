@@ -1,0 +1,26 @@
+{
+ "mtbk": {
+  "front": "#414141",
+  "drawer": "#5f5f5f",
+  "panel": "#777777",
+  "ring": "#393939",
+  "handle": "#323232",
+  "ink": "#f0f0f0"
+ },
+ "cngr": {
+  "front": "#59524b",
+  "drawer": "#6a625b",
+  "panel": "#756d67",
+  "ring": "#2d2c2c",
+  "handle": "#242323",
+  "ink": "#f2f0ef"
+ },
+ "glwh": {
+  "front": "#d0d0d0",
+  "drawer": "#d9d9d9",
+  "panel": "#dadada",
+  "ring": "#d1d1d1",
+  "handle": "#cfcece",
+  "ink": "#464648"
+ }
+}

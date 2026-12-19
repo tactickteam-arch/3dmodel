@@ -1,0 +1,135 @@
+{
+  "products": [
+    {
+      "id": "godrej-wfeon-crs-8012-5-0-fkedm-mtbk",
+      "brand": "Godrej",
+      "brandLogo": "/logos/godrej.png",
+      "category": "Washing machine",
+      "model": "WFEON CRS 8012 5.0 FKEDM MTBK",
+      "name": "Godrej Eon Cresta 8 kg front-load washer with AI-powered turbidity sensing and steam wash",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/godrej-929-series-front-load-washing-machine-7-kg-5-star-wfeon-crs-8012-5-0/21714",
+      "shortName": "Eon Cresta 8 kg front-load washer",
+      "summary": "Open the door to see the FabriSafe drum, pull out the detergent drawer, then place it in your home at its real size.",
+      "arTip": "Tap the door or the drawer to open it",
+      "glb": "/models/godrej-wfeon-crs-8012-5-0-fkedm-mtbk.glb",
+      "thumb": "/photos/godrej-wfeon-crs-8012-5-0-fkedm-mtbk/0.jpg",
+      "photos": ["/photos/godrej-wfeon-crs-8012-5-0-fkedm-mtbk/0.jpg", "/photos/godrej-wfeon-crs-8012-5-0-fkedm-mtbk/1.jpg", "/photos/godrej-wfeon-crs-8012-5-0-fkedm-mtbk/2.jpg", "/photos/godrej-wfeon-crs-8012-5-0-fkedm-mtbk/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-26deg 76deg 118%",
+      "finishes": [
+        {
+          "name": "Metallic Black",
+          "swatchColor": "#414141",
+          "usdz": "/models/usdz/godrej-wfeon-crs-8012-5-0-fkedm-mtbk-metallic-black.usdz",
+          "variant": "Metallic Black",
+          "itemCode": "WFEON CRS 8012 5.0",
+          "code": "WFEON CRS 8012 5.0 FKEDM MTBK"
+        },
+        {
+          "name": "Candy Grey",
+          "swatchColor": "#6c645c",
+          "usdz": "/models/usdz/godrej-wfeon-crs-8012-5-0-fkedm-mtbk-candy-grey.usdz",
+          "variant": "Candy Grey",
+          "code": "WFEON CRS 8012 5.0 FKEDM CNGR"
+        },
+        {
+          "name": "Glacier White",
+          "swatchColor": "#e0e0e0",
+          "usdz": "/models/usdz/godrej-wfeon-crs-8012-5-0-fkedm-mtbk-glacier-white.usdz",
+          "variant": "Glacier White",
+          "code": "WFEON CRS 8012 5.0 FKEDM GLWH"
+        }
+      ],
+      "parts": [
+        {
+          "key": "drawer",
+          "label": "drawer",
+          "node": "Drawer",
+          "slide": [0, 0, 0.2],
+          "zone": {
+            "closed": [
+              [-0.295, 0.724, 0.007],
+              [-0.093, 0.837, 0.278]
+            ],
+            "open": [
+              [-0.295, 0.724, 0.207],
+              [-0.093, 0.837, 0.478]
+            ]
+          }
+        },
+        {
+          "key": "door",
+          "label": "door",
+          "node": "Door",
+          "axis": "y",
+          "angle": -105,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.249, 0.204, 0.197],
+              [0.252, 0.706, 0.314]
+            ],
+            "open": [
+              [-0.369, 0.204, 0.27],
+              [-0.154, 0.706, 0.762]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "59.6 cm",
+        "h": "84 cm",
+        "d": "55.4 cm"
+      },
+      "sizeNote": "The door and the knob stand a few centimetres in front of the 55.4 cm cabinet",
+      "specs": [
+        ["Capacity", "8 kg"],
+        ["Type", "Front load, fully automatic"],
+        ["Max spin", "1200 rpm"],
+        ["Motor", "Universal motor"],
+        ["Energy", "5 star"],
+        ["Drum", "FabriSafe drum"],
+        ["Heater", "In-built, heats water up to 90 °C"],
+        ["Programmes", "Quick 15', Bulky, Woollens, Sports Shoe, Refresh, Rinse + Spin, Mix Fabric, Cotton, Eco Wash, Whites, Gentle Wash, Baby Care"],
+        ["Options", "Steam Wash, Extra Rinse, Stain Wash, Soak, Pre Wash, Delay start, Drum Clean, Spin Only, Rinse Hold, child lock"],
+        ["Features", "AI-powered turbidity sensing, Steam wash, Refresh cycle, Hygiene wash, Sports shoes wash, Pre wash, Rinse hold"],
+        ["Colours", "Metallic Black, Candy Grey, Glacier White"],
+        ["Weight", "64.6 kg"],
+        ["Door", "Hinged on the left"],
+        ["Warranty", "5 years comprehensive, on registering on Godrej's site within 15 days of purchase"]
+      ],
+      "source": "https://www.godrejenterprises.com/home-appliances/washing-machines/front-load/p/wfeon-crs-8012-5-0-fkedm-mtbk",
+      "hotspots": [
+        {
+          "title": "AI Powered turbidity sensing",
+          "text": "The AI Powered Turbidity Sensing, intelligently detects detergent residue during the wash cycle and removes up to 50%* more of it. This ensures a cleaner wash while keeping fabrics soft and gentle on the skin—so you enjoy truly clean clothes.",
+          "pos": [0.2735, 0.8307, 0.2775],
+          "normal": [0, 0, 1],
+          "show": "always"
+        },
+        {
+          "title": "Steam wash",
+          "text": "Keep your clothes looking spotless and feeling fresh and hygienic with our steam wash!",
+          "pos": [0.2, 0.8206, 0.2785],
+          "normal": [0, 0, 1],
+          "show": "always"
+        },
+        {
+          "title": "Up to 30 mins faster drying*",
+          "text": "Get up to 30 minutes faster drying, thanks to higher RPM spin speeds. The powerful spin removes more water, so clothes dry quicker in ambient air, saving time and making laundry more efficient.",
+          "pos": [-0.141, 0.7637, 0.2775],
+          "normal": [0, 0, 1],
+          "show": "always"
+        },
+        {
+          "title": "FabriSafe™ drum",
+          "text": "Multiple coin sized grooves reduce friction while scrubbing. Cleans clothes while taking care of fabric quality.",
+          "pos": [0.06, 0.3, 0.1],
+          "normal": [0, 0, 1],
+          "show": "door"
+        }
+      ]
+    }
+  ]
+}
