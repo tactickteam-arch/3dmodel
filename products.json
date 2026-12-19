@@ -37219,6 +37219,272 @@
       ]
     },
     {
+      "id": "samsung-wa80f10b3ntl",
+      "brand": "Samsung",
+      "brandLogo": "/logos/samsung.png",
+      "category": "Washing machine",
+      "model": "WA80F10B3NTL",
+      "name": "Samsung 10 kg top-load washing machine with AI Wash and Heater",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/samsung-10-0-kg-top-load-washing-machine-with-ai-wash-and-heater-or-super-speed-or-brushed-navy-or-wa80f10b3n-wa80f10b3ntl/21246",
+      "shortName": "10 kg AI Wash heater top-load washer",
+      "summary": "Lift the soft-closing glass lid with its chrome trim, pull out the detergent box and look into the diamond drum and steel pulsator, then place it in your home at its real size.",
+      "arTip": "Tap the lid to open it",
+      "glb": "/models/samsung-wa80f10b3ntl.glb",
+      "thumb": "/photos/samsung-wa80f10b3ntl/0.jpg",
+      "photos": [
+        "/photos/samsung-wa80f10b3ntl/0.jpg",
+        "/photos/samsung-wa80f10b3ntl/1.jpg",
+        "/photos/samsung-wa80f10b3ntl/2.jpg",
+        "/photos/samsung-wa80f10b3ntl/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Brushed Navy",
+          "swatchColor": "#212834",
+          "usdz": "/models/usdz/samsung-wa80f10b3ntl-brushed-navy.usdz",
+          "variant": "Brushed Navy",
+          "itemCode": "WA80F10B3NTL",
+          "code": "WA80F10B3NTL"
+        },
+        {
+          "name": "Black Caviar",
+          "swatchColor": "#242325",
+          "usdz": "/models/usdz/samsung-wa80f10b3ntl-black-caviar.usdz",
+          "variant": "Black Caviar",
+          "code": "WA80F10B3BTL"
+        }
+      ],
+      "parts": [
+        {
+          "key": "lid",
+          "label": "lid",
+          "node": "Lid",
+          "axis": "x",
+          "angle": -100,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.258,
+                0.882,
+                -0.125
+              ],
+              [
+                0.258,
+                0.954,
+                0.276
+              ]
+            ],
+            "open": [
+              [
+                -0.258,
+                0.953,
+                -0.195
+              ],
+              [
+                0.258,
+                1.36,
+                -0.054
+              ]
+            ]
+          }
+        },
+        {
+          "key": "detergent",
+          "label": "detergent box",
+          "node": "DetergentBox",
+          "slide": [
+            0,
+            0,
+            0.06
+          ],
+          "needs": "lid",
+          "zone": {
+            "closed": [
+              [
+                -0.09,
+                0.859,
+                -0.131
+              ],
+              [
+                0.09,
+                0.924,
+                -0.048
+              ]
+            ],
+            "open": [
+              [
+                -0.09,
+                0.859,
+                -0.071
+              ],
+              [
+                0.09,
+                0.924,
+                0.012
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54 cm",
+        "h": "100.8 cm",
+        "d": "56.8 cm"
+      },
+      "sizeNote": "Body only, 100.8 cm tall; with the lid open it is about 136 cm",
+      "specs": [
+        [
+          "Capacity",
+          "10 kg"
+        ],
+        [
+          "Type",
+          "Fully automatic top load"
+        ],
+        [
+          "Energy rating",
+          "5 star, 0.0082 kWh/kg/cycle"
+        ],
+        [
+          "Motor",
+          "Digital Inverter, 10 years on the motor"
+        ],
+        [
+          "Spin speed",
+          "700 rpm"
+        ],
+        [
+          "Heater",
+          "Built in: Hygiene Steam washes at 60°C, Stain Wash with warm or hot water"
+        ],
+        [
+          "Technology",
+          "AI Wash, Super Speed, Hygiene Steam, Ecobubble, BubbleStorm, Dual Storm, AI VRT+"
+        ],
+        [
+          "Drum",
+          "2nd Diamond drum"
+        ],
+        [
+          "Pulsator",
+          "STS (stainless steel) Dual Storm"
+        ],
+        [
+          "Programmes",
+          "AI Wash, Normal, Quick Wash, Hygiene Steam, Stain Wash, Bedding, Energy Saving, Rinse + Spin, Tub Clean, Downloaded"
+        ],
+        [
+          "Water levels",
+          "10"
+        ],
+        [
+          "Display",
+          "Red LED, rear control panel"
+        ],
+        [
+          "Lid",
+          "Soft closing, tempered glass with chrome deco, door lock"
+        ],
+        [
+          "Filter",
+          "Magic Filter"
+        ],
+        [
+          "Smart",
+          "Wi-Fi, SmartThings, AI Energy Mode, Smart Check"
+        ],
+        [
+          "Extras",
+          "Delay End, Child Lock, Auto Restart, Monsoon, Intensive Wash, AirTurbo, Power Tub Clean"
+        ],
+        [
+          "Colours",
+          "Brushed Navy, Black Caviar"
+        ],
+        [
+          "Weight",
+          "30 kg"
+        ],
+        [
+          "Warranty",
+          "2 years on the machine, 10 years on the motor"
+        ]
+      ],
+      "source": "https://www.samsung.com/in/support/model/WA80F10B3NTL/",
+      "hotspots": [
+        {
+          "title": "AI Wash",
+          "text": "Senses the weight and softness of the load, then suggests the water level, the agitation and the wash and rinse times.",
+          "pos": [
+            0.03,
+            0.9868,
+            -0.1847
+          ],
+          "normal": [
+            0,
+            0.881,
+            0.474
+          ],
+          "show": "always"
+        },
+        {
+          "title": "Super Speed",
+          "text": "Washes a normal load in as little as 29 minutes, up to 40% quicker, with strong rinse jets and a faster spin, and uses 22% less water (Samsung's tests, 2 kg load).",
+          "pos": [
+            0.222,
+            0.9852,
+            -0.1812
+          ],
+          "normal": [
+            0,
+            0.881,
+            0.474
+          ],
+          "show": "always"
+        },
+        {
+          "title": "Hygiene Steam",
+          "text": "The built-in heater washes at 60°C with hot water and steam to remove 99.9% of certain bacteria and loosen stubborn, oily stains (loads up to 2 kg).",
+          "pos": [
+            0,
+            0.412,
+            0.059
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "show": "lid"
+        },
+        {
+          "title": "Magic Filter",
+          "text": "A dual mesh at the front and back gathers lint, fluff and particles from the wash, and it opens 180 degrees to empty.",
+          "pos": [
+            0.17,
+            0.68,
+            0.059
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ],
+          "show": "lid"
+        }
+      ],
+      "fit": {
+        "sides": 10,
+        "back": 10,
+        "top": 36,
+        "note": "From Samsung's user manual: keep the machine 10 cm from each adjacent wall. The lid swings up and back: with it open, this model is about 136 cm tall (the opening angle is estimated), so keep 36 cm free above it."
+      }
+    },
+    {
       "id": "lg-dfb532fp",
       "brand": "LG",
       "brandLogo": "/logos/lg.png",

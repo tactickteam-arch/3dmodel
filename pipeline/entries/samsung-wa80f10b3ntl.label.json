@@ -1,0 +1,11 @@
+{
+ "node": "Cabinet",
+ "file": "samsung_wa80b3_10/label.png",
+ "width": 0.092,
+ "cx": 0.8075,
+ "top": 0.034,
+ "finishes": {
+  "Black Caviar": "samsung_wa80b3_10/label_bc.png"
+ },
+ "note": "Samsung's own label images for WA80F10B3NTL and, for Black Caviar, WA80F10B3BTL (gallery, 2024-26 series, 0.0082 kWh/kg/cycle, 10.0 kg), redrawn at 12 px/mm. Placed where Samsung's picture of this model with its label shows it (as on the 8 kg WA80F08B3BTL): front, right, its centre 164 mm right of the middle and 34 mm below the cabinet's top edge (705 mm above the floor on this 20 mm taller body), 92 mm wide."
+}
