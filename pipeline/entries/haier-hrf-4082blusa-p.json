@@ -1,0 +1,164 @@
+{
+  "products": [
+    {
+      "id": "haier-hrf-4082blusa-p",
+      "brand": "Haier",
+      "brandLogo": "/logos/haier.png",
+      "category": "Refrigerator",
+      "model": "HRF-4082BLUSA-P",
+      "name": "Haier 358 L double-door refrigerator with digital display, Ultramarine Steel",
+      "shortName": "358 L Ultramarine Steel refrigerator",
+      "summary": "Open the freezer and the fridge one at a time, look inside, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/haier-hrf-4082blusa-p.glb",
+      "thumb": "/photos/haier-hrf-4082blusa-p/0.jpg",
+      "photos": ["/photos/haier-hrf-4082blusa-p/0.jpg", "/photos/haier-hrf-4082blusa-p/1.jpg", "/photos/haier-hrf-4082blusa-p/2.jpg", "/photos/haier-hrf-4082blusa-p/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 124%",
+      "finishes": [
+        {
+          "name": "Ultramarine Steel",
+          "swatchColor": "#2c3347",
+          "usdz": "/models/usdz/haier-hrf-4082blusa-p-ultramarine-steel.usdz",
+          "variant": "Ultramarine Steel",
+          "code": "HRF-4082BLUSA-P",
+          "itemCode": "HRF-4082BLUSA-P"
+        },
+        {
+          "name": "Graphite Black",
+          "swatchColor": "#40475a",
+          "usdz": "/models/usdz/haier-hrf-4082blusa-p-graphite-black.usdz",
+          "variant": "Graphite Black",
+          "code": "HRF-4082BLGKA-P",
+          "itemCode": "HRF-4082BLGKA-P"
+        }
+      ],
+      "parts": [
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 140,
+          "zone": {
+            "closed": [
+              [-0.309, 1.21, 0.176],
+              [0.311, 1.73, 0.334]
+            ],
+            "open": [
+              [0.291, 1.21, 0.218],
+              [0.829, 1.73, 0.704]
+            ]
+          }
+        },
+        {
+          "key": "icemaker",
+          "label": "ice maker",
+          "node": "IceMaker",
+          "slide": [0, 0, 0.12],
+          "needs": "freezer",
+          "zone": {
+            "closed": [
+              [-0.241, 1.24, -0.049],
+              [-0.09, 1.35, 0.16]
+            ],
+            "open": [
+              [-0.241, 1.24, 0.071],
+              [-0.09, 1.35, 0.28]
+            ]
+          }
+        },
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 140,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.309, 0.034, 0.151],
+              [0.311, 1.206, 0.333]
+            ],
+            "open": [
+              [0.275, 0.034, 0.218],
+              [0.829, 1.206, 0.723]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": ["Take out trays", "Put trays back"],
+          "node": "FridgeTrays",
+          "slide": [0, 0, 0.5],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [-0.271, 0.086, -0.28],
+              [0.271, 1.055, 0.145]
+            ],
+            "open": [
+              [-0.271, 0.086, 0.22],
+              [0.271, 1.055, 0.645]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "62.3 cm",
+        "h": "173 cm",
+        "d": "66.5 cm"
+      },
+      "sizeNote": "Haier gives 62.3 × 66.5 × 173 cm (W × D × H) and publishes no door swing or clearances",
+      "specs": [
+        ["Total capacity", "358 L"],
+        ["Freezer", "74 L"],
+        ["Type", "Frost free, top-mount double door"],
+        ["Convertible", "10 in 1 (Magic Convertible series)"],
+        ["Energy rating", "2 star, 254 units a year"],
+        ["Compressor", "Inverter (Triple Inverter and Dual Fan Tech)"],
+        ["Controls", "External digital display on the freezer door"],
+        ["Features", "Magic Cooling, 1 Hour Icing, twist ice maker"],
+        ["Shelves", "Toughened glass"],
+        ["Storage", "Vegetable case, egg tray, 2 door racks in the freezer and 3 in the fridge"],
+        ["Light", "LED"],
+        ["Door", "Steel finish, recess handle"],
+        ["Refrigerant", "R600a"],
+        ["Weight", "64 kg"]
+      ],
+      "source": "https://www.haier.com/in/refrigerators/358-litres-top-mount-refrigerator-hrf-4082blusa-p.shtml",
+      "hotspots": [
+        {
+          "title": "10 in 1 Convertible",
+          "text": "Convert your fridge to 10 different modes as per your requirement and keep your food fresh for long.",
+          "pos": [0.2335, 1.232, 0.334],
+          "normal": [0, 0, 1],
+          "show": "!freezer"
+        },
+        {
+          "title": "1 Hour Icing",
+          "text": "Make ice quickly whenever required with Haier’s fast ice-making technology.",
+          "pos": [-0.1655, 1.336, 0.153],
+          "normal": [0, 0, 1],
+          "show": "freezer"
+        },
+        {
+          "title": "Magic Cooling",
+          "text": "Enjoy efficient cooling designed to help maintain a consistent temperature throughout the refrigerator.",
+          "pos": [-0.125, 1.148, -0.2695],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "Triple Inverter Technology",
+          "text": "Experience efficient and reliable performance with advanced inverter technology for the refrigerator, freezer and cooling system.",
+          "pos": [0.12, 0.1, -0.3245],
+          "normal": [0, 0, -1],
+          "show": "always"
+        }
+      ]
+    }
+  ]
+}
