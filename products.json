@@ -40257,6 +40257,260 @@
       ]
     },
     {
+      "id": "ifb-tl701cb1id",
+      "brand": "IFB",
+      "brandLogo": "/logos/ifb.png",
+      "category": "Washing machine",
+      "model": "TL701CB1ID",
+      "name": "IFB 7 kg DeepClean top-load washing machine with Ai and Eco Inverter Motor",
+      "shortName": "7 kg DeepClean top-load washer",
+      "summary": "Lift the tinted glass lid, pull out the ActivMix tray and look into the drum with its triadic pulsator, then place it in your home at its real size.",
+      "arTip": "Tap the lid to open it",
+      "glb": "/models/ifb-tl701cb1id.glb",
+      "thumb": "/photos/ifb-tl701cb1id/0.jpg",
+      "photos": [
+        "/photos/ifb-tl701cb1id/0.jpg",
+        "/photos/ifb-tl701cb1id/1.jpg",
+        "/photos/ifb-tl701cb1id/2.jpg",
+        "/photos/ifb-tl701cb1id/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Cobalt Blue",
+          "swatchColor": "#2a313b",
+          "usdz": "/models/usdz/ifb-tl701cb1id-cobalt-blue.usdz",
+          "variant": "Cobalt Blue",
+          "itemCode": "TL701CB1ID",
+          "code": "TL701CB1ID"
+        },
+        {
+          "name": "Anthracite Grey",
+          "swatchColor": "#737373",
+          "usdz": "/models/usdz/ifb-tl701cb1id-anthracite-grey.usdz",
+          "variant": "Anthracite Grey",
+          "code": "TL701AG1ID"
+        },
+        {
+          "name": "Espresso",
+          "swatchColor": "#463f3a",
+          "usdz": "/models/usdz/ifb-tl701cb1id-espresso.usdz",
+          "variant": "Espresso",
+          "code": "TL701EP1ID"
+        }
+      ],
+      "parts": [
+        {
+          "key": "lid",
+          "label": "lid",
+          "node": "Lid",
+          "axis": "x",
+          "angle": -95,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.271,
+                0.861,
+                -0.152
+              ],
+              [
+                0.271,
+                0.914,
+                0.283
+              ]
+            ],
+            "open": [
+              [
+                -0.271,
+                0.914,
+                -0.19
+              ],
+              [
+                0.271,
+                1.352,
+                -0.1
+              ]
+            ]
+          }
+        },
+        {
+          "key": "detergent",
+          "label": "ActivMix tray",
+          "node": "DetergentDrawer",
+          "slide": [
+            0,
+            0,
+            0.1
+          ],
+          "needs": "lid",
+          "zone": {
+            "closed": [
+              [
+                -0.1,
+                0.837,
+                -0.248
+              ],
+              [
+                0.1,
+                0.877,
+                -0.141
+              ]
+            ],
+            "open": [
+              [
+                -0.1,
+                0.837,
+                -0.148
+              ],
+              [
+                0.1,
+                0.877,
+                -0.041
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54.3 cm",
+        "h": "94.6 cm",
+        "d": "57.5 cm"
+      },
+      "sizeNote": "94.6 cm tall with the lid shut; IFB gives no height with the lid open",
+      "specs": [
+        [
+          "Capacity",
+          "7 kg"
+        ],
+        [
+          "Type",
+          "Fully automatic top load"
+        ],
+        [
+          "Motor",
+          "Eco Inverter Motor, 10 years motor warranty"
+        ],
+        [
+          "Energy",
+          "5 star (BEE), 0.0065 kWh/kg/cycle (IFB)"
+        ],
+        [
+          "Water",
+          "20 L/kg/cycle (IFB)"
+        ],
+        [
+          "Programmes",
+          "9: Mix/Daily, Cotton, Express 30 min, Synthetic, Delicates, Baby Wear, Uniform, Bulky and Tub Clean"
+        ],
+        [
+          "Features",
+          "Ai, Aqua Energie, ActivMix, 360° bi-axial rotation, Pre Clean, Shower Rinse, Air Dry, Delay Start, Auto Tub Clean, fills at 0.1 bar"
+        ],
+        [
+          "Wash",
+          "Triadic pulsator, lint tower filter; cold water; 10 water levels"
+        ],
+        [
+          "Controls",
+          "Membrane keys with tactile switches, amber LED display, panel at the back"
+        ],
+        [
+          "Lid",
+          "Tinted glass, soft close"
+        ],
+        [
+          "Safety",
+          "Child lock, auto imbalance system, programme memory backup, high and low voltage protection"
+        ],
+        [
+          "Moving",
+          "In-built wheels"
+        ],
+        [
+          "Colour",
+          "Cobalt Blue, Anthracite Grey or Espresso"
+        ],
+        [
+          "Supply",
+          "220-240 V, single phase, 50 Hz"
+        ],
+        [
+          "Weight",
+          "31 kg"
+        ],
+        [
+          "Warranty",
+          "4 years on the machine, 10 years on the motor, 10 years spare parts support"
+        ]
+      ],
+      "source": "https://www.ifbappliances.com/tl701cb1id",
+      "hotspots": [
+        {
+          "title": "Powered by Ai",
+          "text": "Ai detects the weight and type of the fabric, then tailors the wash cycle to suit the load.",
+          "pos": [
+            0,
+            0.934,
+            -0.214
+          ],
+          "normal": [
+            0,
+            0.938,
+            0.346
+          ],
+          "show": "always"
+        },
+        {
+          "title": "ActivMix",
+          "text": "The detergent is premixed with water in a special chamber before it is released onto the wash load.",
+          "pos": [
+            0.06,
+            0.862,
+            -0.141
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "lid"
+        },
+        {
+          "title": "Triadic pulsator",
+          "text": "A 3-step wash action: scrub, swirl and punch.",
+          "pos": [
+            0,
+            0.45,
+            0.045
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "show": "lid"
+        },
+        {
+          "title": "Eco Inverter Motor",
+          "text": "Energy-efficient performance with low power consumption, backed by a 10-year motor warranty.",
+          "pos": [
+            0.2716,
+            0.3,
+            0.1
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "show": "always"
+        }
+      ]
+    },
+    {
       "id": "lg-dfb532fp",
       "brand": "LG",
       "brandLogo": "/logos/lg.png",
