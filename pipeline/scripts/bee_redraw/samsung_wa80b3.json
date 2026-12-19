@@ -1,0 +1,8 @@
+{
+  "_about": "Samsung WA80F08B3BTL: Samsung India's own 2024-26 label image for this code (gallery energylabel 552915368), cut out by tex_bee_label.py (bee_cut_label.png).",
+  "template": "sw2024",
+  "src": "pipeline/sources/photos/samsung_wa80b3/bee_cut_label.png",
+  "out": "pipeline/tex/samsung_wa80b3/label.png",
+  "width_mm": 92,
+  "words": { "series": "2024 - 26", "value": "0.0083", "type": "Top Load", "cap": "8.0", "model": "WA80F08B3BTL", "country": "India" }
+}
