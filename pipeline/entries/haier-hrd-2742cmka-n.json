@@ -1,0 +1,150 @@
+{
+  "products": [
+    {
+      "id": "haier-hrd-2742cmka-n",
+      "brand": "Haier",
+      "brandLogo": "/logos/haier.png",
+      "category": "Refrigerator",
+      "model": "HRD-2742CMKA-N",
+      "name": "Haier 253 L direct-cool single-door refrigerator, Karen flower print",
+      "shortName": "253 L single-door refrigerator",
+      "summary": "Open the door and the freezer flap, slide out the shelves and the vegetable case, then stand it in your kitchen at its real size.",
+      "arTip": "Tap the door to open it",
+      "glb": "/models/haier-hrd-2742cmka-n.glb",
+      "thumb": "/photos/haier-hrd-2742cmka-n/0.jpg",
+      "photos": ["/photos/haier-hrd-2742cmka-n/0.jpg", "/photos/haier-hrd-2742cmka-n/1.jpg", "/photos/haier-hrd-2742cmka-n/2.jpg", "/photos/haier-hrd-2742cmka-n/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 118%",
+      "finishes": [
+        {
+          "name": "Marine Karen",
+          "swatchColor": "#2a2a6e",
+          "variant": "Marine Karen",
+          "code": "HRD-2742CMKA-N",
+          "usdz": "/models/usdz/haier-hrd-2742cmka-n-marine-karen.usdz",
+          "itemCode": "HRD-2742CMKA-N",
+          "altCodes": ["HRD-2742CMKA-N D"]
+        },
+        {
+          "name": "Red Karen",
+          "swatchColor": "#7a1a3c",
+          "variant": "Red Karen",
+          "code": "HRD-2742CRKA-N",
+          "usdz": "/models/usdz/haier-hrd-2742cmka-n-red-karen.usdz"
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 140,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.279, 0.048, 0.107],
+              [0.281, 1.54, 0.31]
+            ],
+            "open": [
+              [0.257, 0.048, 0.188],
+              [0.741, 1.54, 0.641]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerFlap",
+          "axis": "y",
+          "angle": 90,
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [-0.222, 1.212, 0.093],
+              [0.166, 1.414, 0.105]
+            ],
+            "open": [
+              [0.16, 1.212, 0.099],
+              [0.172, 1.414, 0.487]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": ["Take out trays", "Put trays back"],
+          "node": "FridgeTrays",
+          "slide": [0, 0, 0.3],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [-0.24, 0.082, -0.248],
+              [0.24, 1.16, 0.116]
+            ],
+            "open": [
+              [-0.24, 0.082, 0.052],
+              [0.24, 1.16, 0.416]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "56 cm",
+        "h": "154 cm",
+        "d": "62 cm"
+      },
+      "sizeNote": "Haier gives 560 × 620 × 1540 mm (W × D × H) for both colours; packed, 595 × 690 × 1580 mm",
+      "specs": [
+        ["Total capacity", "253 L"],
+        ["Type", "Direct cool, single door"],
+        ["Energy rating", "2 star"],
+        ["Energy consumption", "176 (as Haier lists it)"],
+        ["Compressor", "Inverter (as Haier's page title says)"],
+        ["Freezing", "DEFT, Diamond Edge Freezing Technology"],
+        ["Power cuts", "Auto Connect Home Inverter, Stabilizer Free Operation"],
+        ["Shelves", "Toughened glass"],
+        ["Vegetable case", "Yes"],
+        ["Egg tray", "Yes"],
+        ["Light", "LED"],
+        ["Door", "Flower print"],
+        ["Handle", "External"],
+        ["Lock", "Yes"],
+        ["Refrigerant", "R600a"],
+        ["Colours", "Marine Karen, Red Karen"],
+        ["Weight", "44 kg"],
+        ["Warranty", "10 Year Warranty, as Haier's page headlines it"]
+      ],
+      "source": "https://www.haier.com/in/refrigerators/haier-235l-2star-marine-karen-hrd-2742cmka-n-finish-direct-cool-single-door-refrigerator.shtml",
+      "hotspots": [
+        {
+          "title": "Diamond Edge Freezing Technology",
+          "text": "Ensures faster and more efficient freezing.",
+          "pos": [-0.12, 1.37, 0.1],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "Toughened Glass Shelves",
+          "text": "Sturdy, spill-resistant shelves that offer reliable support and easy cleaning.",
+          "pos": [0.15, 0.717, 0.0965],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "Auto Connect Home Inverter",
+          "text": "Automatically connects to the home inverter during power outages to ensure continuous operation.",
+          "pos": [-0.08, 0.2, -0.1905],
+          "normal": [0, 0, -1]
+        },
+        {
+          "title": "Clean Back",
+          "text": "Smooth, easy-to-clean back panel that prevents dust and debris buildup.",
+          "pos": [0, 0.9, -0.3105],
+          "normal": [0, 0, -1]
+        }
+      ]
+    }
+  ]
+}

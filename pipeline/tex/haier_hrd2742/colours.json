@@ -1,0 +1,79 @@
+{
+ "marine_karen_painted_px": 10015,
+ "marine_karen_door_mean": [
+  63.1,
+  63.7,
+  107.8
+ ],
+ "red_karen_painted_px": 10594,
+ "red_karen_door_mean": [
+  116.5,
+  52.4,
+  76.0
+ ],
+ "logo": {
+  "ink": [
+   244,
+   244,
+   234
+  ],
+  "padded": [
+   992,
+   320
+  ],
+  "inner": [
+   972,
+   300
+  ]
+ },
+ "bottleguard.png": {
+  "cap_mm": 16.0,
+  "px_per_mm": 12,
+  "mm": [
+   211.3,
+   35.2
+  ],
+  "size": [
+   2536,
+   422
+  ]
+ },
+ "freshbox.png": {
+  "cap_mm": 10.5,
+  "px_per_mm": 12,
+  "mm": [
+   97.2,
+   23.1
+  ],
+  "size": [
+   1166,
+   277
+  ]
+ },
+ "colours": {
+  "marine_karen": {
+   "side": [
+    29,
+    21,
+    47
+   ],
+   "edge": [
+    28,
+    21,
+    46
+   ]
+  },
+  "red_karen": {
+   "side": [
+    55,
+    22,
+    36
+   ],
+   "edge": [
+    96,
+    44,
+    59
+   ]
+  }
+ }
+}
