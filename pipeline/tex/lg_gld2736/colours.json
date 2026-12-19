@@ -1,0 +1,74 @@
+{
+ "edge_highlight_taken_out": [
+  [
+   3.1,
+   5.3
+  ],
+  [
+   3.0,
+   1.6
+  ],
+  [
+   22.4,
+   50.2
+  ]
+ ],
+ "door_photo_median": {
+  "blue_waterlily": [
+   29,
+   53,
+   88
+  ],
+  "red_waterlily": [
+   74,
+   21,
+   28
+  ],
+  "shiny_steel": [
+   165,
+   165,
+   164
+  ]
+ },
+ "mark_photo": {
+  "blue_waterlily": [
+   87,
+   100,
+   122
+  ],
+  "red_waterlily": [
+   96,
+   74,
+   79
+  ],
+  "shiny_steel": [
+   126,
+   126,
+   126
+  ]
+ },
+ "label_white_photo": {
+  "blue_waterlily": [
+   265,
+   265,
+   257
+  ],
+  "red_waterlily": [
+   266,
+   266,
+   257
+  ],
+  "shiny_steel": [
+   265,
+   265,
+   257
+  ]
+ },
+ "streak_contrast": 2.62,
+ "panel_px": [
+  1230,
+  245,
+  1355,
+  600
+ ]
+}

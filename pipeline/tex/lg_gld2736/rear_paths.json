@@ -1,0 +1,39 @@
+{
+ "note": "u from the crop's left edge (the fridge's right side, +x, seen from behind), v from the top; the plate spans the crop",
+ "crop_px": [
+  772,
+  85,
+  1235,
+  1247
+ ],
+ "cord": [
+  [
+   0.1728,
+   0.8959
+  ],
+  [
+   0.1598,
+   0.889
+  ],
+  [
+   0.1382,
+   0.8838
+  ],
+  [
+   0.108,
+   0.8804
+  ],
+  [
+   0.0778,
+   0.8778
+  ],
+  [
+   0.0518,
+   0.8752
+  ],
+  [
+   0.0302,
+   0.8735
+  ]
+ ]
+}
