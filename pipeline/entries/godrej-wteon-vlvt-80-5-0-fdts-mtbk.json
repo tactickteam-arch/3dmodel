@@ -1,0 +1,123 @@
+{
+  "products": [
+    {
+      "id": "godrej-wteon-vlvt-80-5-0-fdts-mtbk",
+      "brand": "Godrej",
+      "brandLogo": "/logos/godrej.png",
+      "category": "Washing machine",
+      "model": "WTEON VLVT 80 5.0 FDTS MTBK",
+      "name": "Godrej Eon Velvet 8 kg top-load washer with an inbuilt heater",
+      "shortName": "Eon Velvet 8 kg top-load washer",
+      "summary": "Lift the curved tinted glass lid and the detergent drawer's flip lid to see the stainless steel drum, then place it in your home at its real size.",
+      "arTip": "Tap the lid, then the detergent drawer lid, to open them",
+      "glb": "/models/godrej-wteon-vlvt-80-5-0-fdts-mtbk.glb",
+      "thumb": "/photos/godrej-wteon-vlvt-80-5-0-fdts-mtbk/0.jpg",
+      "photos": ["/photos/godrej-wteon-vlvt-80-5-0-fdts-mtbk/0.jpg", "/photos/godrej-wteon-vlvt-80-5-0-fdts-mtbk/1.jpg", "/photos/godrej-wteon-vlvt-80-5-0-fdts-mtbk/2.jpg", "/photos/godrej-wteon-vlvt-80-5-0-fdts-mtbk/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Metallic Black",
+          "swatchColor": "#4e4c4d",
+          "usdz": "/models/usdz/godrej-wteon-vlvt-80-5-0-fdts-mtbk-metallic-black.usdz",
+          "itemCode": "WTEON VLVT 80 5.0",
+          "code": "WTEON VLVT 80 5.0 FDTS MTBK"
+        }
+      ],
+      "parts": [
+        {
+          "key": "lid",
+          "label": "lid",
+          "node": "Lid",
+          "axis": "x",
+          "angle": -95,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.244, 0.874, -0.162],
+              [0.244, 0.953, 0.262]
+            ],
+            "open": [
+              [-0.244, 0.953, -0.2],
+              [0.244, 1.383, -0.084]
+            ]
+          }
+        },
+        {
+          "key": "detergent",
+          "label": "detergent drawer lid",
+          "node": "DetergentFlap",
+          "axis": "x",
+          "angle": -75,
+          "needs": "lid",
+          "zone": {
+            "closed": [
+              [-0.142, 0.904, -0.139],
+              [0.142, 0.907, -0.059]
+            ],
+            "open": [
+              [-0.142, 0.905, -0.14],
+              [0.142, 0.982, -0.117]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54 cm",
+        "h": "102 cm",
+        "d": "56.5 cm"
+      },
+      "sizeNote": "Body 102 cm tall; with the lid open it is about 140 cm",
+      "specs": [
+        ["Capacity", "8 kg"],
+        ["Type", "Fully automatic top load"],
+        ["Energy rating", "5 star"],
+        ["Programmes", "10: Auto / Mix Fabric, Whites, Rapid 30, Bulky, Delicate / Baby Care, Woollens, Deep Cleanse, Germ Shield, Steam Wash, Tub Clean"],
+        ["Heater", "Inbuilt heater: Hot 55°C, Warm 45°C, Regular"],
+        ["Technology", "Germ Shield Technology (Patented), Roller Coaster Wash Technology, Cascade Waterfall Effect"],
+        ["Drum", "Stainless Steel Gravity Drum"],
+        ["Pulsator", "Aquajet Pulsator"],
+        ["Water pressure", "Washes at low water pressure of 0.02 MPa at the inlet valve (Zero Pressure Technology)"],
+        ["Lid", "Curved tinted toughened glass, soft shut, intuitive hidden handle"],
+        ["Controls", "Water protected rear control panel, child lock, memory backup, cloth load sensor"],
+        ["Filter", "Magic Lint Filter"],
+        ["Warranty", "5 years comprehensive, 10 years on the motor"],
+        ["Weight", "32.4 kg"],
+        ["Size (W x D x H)", "54 x 56.5 x 102 cm"]
+      ],
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/godrej-top-load-8-kg-5-star-eon-velvet-metallic-black-wteon-vlvt-80-5-0/21364",
+      "source": "https://www.godrejenterprises.com/home-appliances/washing-machines/top-load/p/wteon-vlvt-80-5-0-fdts-mtbk",
+      "hotspots": [
+        {
+          "title": "Curved Tinted Toughened glass",
+          "text": "Scratch, heat and impact-resistant toughened glass with stylish automotive-inspired curved design.",
+          "pos": [-0.12, 0.94, 0.08],
+          "normal": [0, 1, 0],
+          "show": "!lid"
+        },
+        {
+          "title": "Water Protected Rear Control Panel",
+          "text": "Controls at the back enable easy removal of wet clothes without the panel getting wet.",
+          "pos": [-0.15, 0.99, -0.21],
+          "normal": [0, 0.86, 0.51],
+          "show": "always"
+        },
+        {
+          "title": "Stainless Steel Gravity Drum",
+          "text": "Stainless steel resists bacterial growth on the drum and ensures a hygienic wash.",
+          "pos": [0.17, 0.68, 0.04],
+          "normal": [-1, 0, 0],
+          "show": "lid"
+        },
+        {
+          "title": "Magic Lint Filter",
+          "text": "Traps lint, fluff, and debris with anti reverse flow casing.",
+          "pos": [0.03, 0.66, -0.17],
+          "normal": [0, 0, 1],
+          "show": "lid"
+        }
+      ]
+    }
+  ]
+}
