@@ -1,0 +1,85 @@
+{
+  "_about": "LG FX1412A5ED: LG India's own 2024-26 label image for this model (gallery 2; its Model No. line names FX1412A5ED, 12.0 kg, 0.05 kWh/kg/cycle), cut out by tex_bee_label.py (bee_cut_label.png): the same LG layout as the FHP1410Z5M's.",
+  "template": "sw2024",
+  "src": "pipeline/sources/photos/lg_fx1412a5ed/bee_cut_label.png",
+  "out": "pipeline/tex/lg_fx1412a5ed/bee_label.png",
+  "width_mm": 64,
+  "words": {
+    "series": "2024 - 26",
+    "value": "0.05",
+    "type": "Front Load",
+    "cap": "12.0",
+    "model": "FX1412A5ED",
+    "country": "INDIA"
+  },
+  "items": [
+    {
+      "key": "brand",
+      "t": "LG"
+    },
+    {
+      "key": "foot1",
+      "t": "*Under test conditions, when tested in accordance with relevant standards.",
+      "win": [
+        0.17,
+        0,
+        0.97,
+        0
+      ]
+    },
+    {
+      "key": "foot2",
+      "win": [
+        0.17,
+        0,
+        0.97,
+        0
+      ]
+    },
+    {
+      "key": "foot3",
+      "win": [
+        0.22,
+        0,
+        0.92,
+        0
+      ]
+    },
+    {
+      "key": "ast",
+      "win": [
+        0.49,
+        0.54,
+        0.56,
+        0.585
+      ]
+    },
+    {
+      "key": "value",
+      "win": [
+        0.06,
+        0.555,
+        0.49,
+        0.63
+      ]
+    },
+    {
+      "key": "unit",
+      "win": [
+        0.55,
+        0.59,
+        0.94,
+        0.628
+      ]
+    }
+  ],
+  "pictures": [
+    {
+      "circle": [
+        0.1,
+        0.955,
+        0.066
+      ]
+    }
+  ]
+}
