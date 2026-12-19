@@ -1,0 +1,160 @@
+{
+  "products": [
+    {
+      "id": "ifb-executive-oxn-9014k",
+      "brand": "IFB",
+      "brandLogo": "/logos/ifb.png",
+      "category": "Washing machine",
+      "model": "EXECUTIVE OXN 9014K CMS",
+      "name": "IFB Executive 9 kg front-load washing machine with Ai, Power Steam, Wi-Fi and Eco Inverter Motor",
+      "shortName": "9 kg Executive front-load washer",
+      "summary": "Open the door to see the drum, pull out the detergent drawer and open the pump-filter door, then place it in your home at its real size.",
+      "arTip": "Tap the door, the drawer or the round flap to open it",
+      "glb": "/models/ifb-executive-oxn-9014k.glb",
+      "thumb": "/photos/ifb-executive-oxn-9014k/0.jpg",
+      "photos": ["/photos/ifb-executive-oxn-9014k/0.jpg", "/photos/ifb-executive-oxn-9014k/1.jpg", "/photos/ifb-executive-oxn-9014k/2.jpg", "/photos/ifb-executive-oxn-9014k/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-26deg 76deg 118%",
+      "finishes": [
+        {
+          "name": "Onyx Grey",
+          "swatchColor": "#4d4a47",
+          "usdz": "/models/usdz/ifb-executive-oxn-9014k-onyx-grey.usdz",
+          "variant": "Onyx Grey",
+          "itemCode": "EXECUTIVE OXN 9014K",
+          "code": "EXECUTIVE OXN 9014K CMS"
+        },
+        {
+          "name": "Metallic Silver",
+          "swatchColor": "#a7a9ac",
+          "usdz": "/models/usdz/ifb-executive-oxn-9014k-metallic-silver.usdz",
+          "variant": "Metallic Silver",
+          "itemCode": "Executive MSN 9014K",
+          "code": "EXECUTIVE MSN 9014K CMS"
+        },
+        {
+          "name": "Black",
+          "swatchColor": "#2e2e2f",
+          "usdz": "/models/usdz/ifb-executive-oxn-9014k-black.usdz",
+          "variant": "Black",
+          "code": "EXECUTIVE BXN 9014K CMS"
+        }
+      ],
+      "parts": [
+        {
+          "key": "drawer",
+          "label": "drawer",
+          "node": "Drawer",
+          "slide": [0, 0, 0.19],
+          "zone": {
+            "closed": [
+              [-0.299, 0.752, 0.063],
+              [-0.1, 0.875, 0.311]
+            ],
+            "open": [
+              [-0.299, 0.752, 0.253],
+              [-0.1, 0.875, 0.501]
+            ]
+          }
+        },
+        {
+          "key": "door",
+          "label": "door",
+          "node": "Door",
+          "axis": "y",
+          "angle": -130,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.256, 0.221, 0.214],
+              [0.255, 0.731, 0.356]
+            ],
+            "open": [
+              [-0.564, 0.221, 0.301],
+              [-0.205, 0.731, 0.715]
+            ]
+          }
+        },
+        {
+          "key": "filter",
+          "label": "pump filter",
+          "node": "FilterFlap",
+          "axis": "y",
+          "angle": 100,
+          "zone": {
+            "closed": [
+              [0.086, 0.039, 0.297],
+              [0.229, 0.182, 0.302]
+            ],
+            "open": [
+              [0.227, 0.039, 0.302],
+              [0.256, 0.182, 0.443]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "59.8 cm",
+        "h": "87.5 cm",
+        "d": "62.1 cm"
+      },
+      "sizeNote": "IFB gives 62.1 cm deep and does not say if that includes the door; here the door stands about 5 cm in front of it",
+      "specs": [
+        ["Capacity", "9 kg"],
+        ["Type", "Front load"],
+        ["Max spin", "1400 rpm (No Spin, 400, 600, 800, 1000, 1200, 1400)"],
+        ["Motor", "Eco Inverter Motor, 10 years motor warranty"],
+        ["Energy", "5 star (BEE), 0.057 kWh/kg/cycle on its energy label"],
+        ["Water", "8.3 L/kg/cycle on its energy label"],
+        ["Programmes", "9 on the dial (Mix/Daily, Cotton, Synthetic, Baby Wear, Refresh, Express 15', Bulky, CradleWash, Spin Dry/Rinse) plus 12 in the My IFB app"],
+        ["Features", "Ai, Power Steam, Steam Refresh, 9 Swirl Wash, Warm Soak, Time Saver, Aqua Energie, Laundry Add"],
+        ["Smart", "Wi-Fi and voice through the My IFB app"],
+        ["Temperatures", "Cold, 30, 40, 60 and 95 °C"],
+        ["Controls", "Touch keys and a dial, LED display"],
+        ["Detergent drawer", "3 compartments"],
+        ["Door", "Black, hinged on the left, 320 mm opening"],
+        ["Colours", "Onyx Grey, Metallic Silver or Black"],
+        ["Supply", "220-240 V, single phase, 50 Hz; 2000 W heater"],
+        ["Weight", "75 kg"],
+        ["Warranty", "4 years on the machine, 10 years on the motor, 10 years spare parts support"]
+      ],
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/ifb-executive-9-kg-front-load-washing-machine-executive-oxn-9014k/21363",
+      "source": "https://www.ifbappliances.com/executive-oxn-9014k",
+      "hotspots": [
+        {
+          "title": "Powered by Ai",
+          "text": "Ai detects the weight and type of the fabric, then tailors the water level, wash motions and time to suit the load.",
+          "pos": [0, 0.84, 0.311],
+          "normal": [0, 0, 1],
+          "show": "always"
+        },
+        {
+          "title": "Power Steam",
+          "text": "Steam twice in the wash: at the start to dislodge dirt and kill 99.99% germs, and at the end to reduce wrinkles and keep clothes soft.",
+          "pos": [-0.052, 0.766, 0.311],
+          "normal": [0, 0, 1],
+          "show": "always"
+        },
+        {
+          "title": "9 Swirl Wash",
+          "text": "Mimics hand wash motions to give your clothes the care they deserve.",
+          "pos": [0.08, 0.45, -0.08],
+          "normal": [0, 0, 1],
+          "show": "door"
+        },
+        {
+          "title": "Eco Inverter Motor",
+          "text": "Consumes up to 40% less energy, and the washer operates quietly with minimal vibration.",
+          "pos": [0.299, 0.45, -0.05],
+          "normal": [1, 0, 0],
+          "show": "always"
+        }
+      ],
+      "fit": {
+        "back": 10,
+        "note": "IFB's manual asks for at least 10 cm between the back and the wall. IFB publishes no gap for the sides, and no depth with the door open: leave room in front to open the door and to pull out the drawer."
+      }
+    }
+  ]
+}
