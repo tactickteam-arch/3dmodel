@@ -20,7 +20,9 @@
         {
           "name": "Wine Silk",
           "swatchColor": "#5a0a1c",
-          "usdz": "/models/usdz/whirlpool-73723-wine-silk.usdz"
+          "usdz": "/models/usdz/whirlpool-73723-wine-silk.usdz",
+          "code": "73723",
+          "itemCode": "73723"
         }
       ],
       "parts": [
@@ -47,7 +49,7 @@
           "label": "freezer",
           "node": "FreezerFlap",
           "axis": "y",
-          "angle": -100,
+          "angle": -90,
           "needs": "fridge",
           "zone": {
             "closed": [
@@ -55,8 +57,8 @@
               [0.15, 1.221, 0.06]
             ],
             "open": [
-              [-0.266, 1.045, 0.046],
-              [-0.195, 1.221, 0.387]
+              [-0.207, 1.045, 0.047],
+              [-0.195, 1.221, 0.392]
             ]
           }
         },
