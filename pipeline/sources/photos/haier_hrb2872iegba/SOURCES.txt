@@ -1,0 +1,6 @@
+iegba_g01 https://image.haier.com/in/refrigerators/W020260212753547105861_1200.jpg
+iegba_g02 https://image.haier.com/in/refrigerators/W020260212753547347600_1200.jpg
+iegba_g03 https://image.haier.com/in/refrigerators/W020260212753547817450_1200.jpg
+iegba_g04 https://image.haier.com/in/refrigerators/W020260211578010209514_1200.jpg
+iegba_g05 https://image.haier.com/in/refrigerators/W020260211578015309587_1200.jpg
+iegba_g06 https://image.haier.com/in/refrigerators/W020260211578010676359_1200.jpg
