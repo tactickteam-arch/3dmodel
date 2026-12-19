@@ -26384,6 +26384,343 @@
       ]
     },
     {
+      "id": "haier-hrd-2103pria",
+      "brand": "Haier",
+      "brandLogo": "/logos/haier.png",
+      "category": "Refrigerator",
+      "model": "HRD-2103PRIA-P",
+      "name": "Haier 190 L single-door refrigerator with base drawer, Red Ivy",
+      "shortName": "190 L single-door refrigerator",
+      "summary": "Pick one of its three colours, open the door and the freezer flap, slide out the trays and the base drawer, then stand it in your kitchen at its real size.",
+      "arTip": "Tap the door to open it",
+      "glb": "/models/haier-hrd-2103pria.glb",
+      "thumb": "/photos/haier-hrd-2103pria/0.jpg",
+      "photos": [
+        "/photos/haier-hrd-2103pria/0.jpg",
+        "/photos/haier-hrd-2103pria/1.jpg",
+        "/photos/haier-hrd-2103pria/2.jpg",
+        "/photos/haier-hrd-2103pria/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 118%",
+      "finishes": [
+        {
+          "name": "Red Ivy",
+          "swatchColor": "#5a1a2a",
+          "variant": "Red Ivy",
+          "code": "HRD-2103PRIA-P",
+          "usdz": "/models/usdz/haier-hrd-2103pria-red-ivy.usdz",
+          "itemCode": "HRD-2103PRIA"
+        },
+        {
+          "name": "Red Hilton",
+          "swatchColor": "#8a2236",
+          "variant": "Red Hilton",
+          "code": "HRD-2103PRHA-P",
+          "usdz": "/models/usdz/haier-hrd-2103pria-red-hilton.usdz",
+          "itemCode": "HRD-2103PRHA"
+        },
+        {
+          "name": "Marine Hilton",
+          "swatchColor": "#1e2a5a",
+          "variant": "Marine Hilton",
+          "code": "HRD-2103PMHA-P",
+          "usdz": "/models/usdz/haier-hrd-2103pria-marine-hilton.usdz",
+          "itemCode": "HRD-2103PMHA-P"
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 135,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.263,
+                0.14,
+                0.064
+              ],
+              [
+                0.265,
+                1.313,
+                0.314
+              ]
+            ],
+            "open": [
+              [
+                0.228,
+                0.14,
+                0.137
+              ],
+              [
+                0.709,
+                1.313,
+                0.597
+              ]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerFlap",
+          "axis": "x",
+          "angle": -90,
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.191,
+                1.104,
+                0.044
+              ],
+              [
+                0.171,
+                1.24,
+                0.058
+              ]
+            ],
+            "open": [
+              [
+                -0.191,
+                1.234,
+                0.05
+              ],
+              [
+                0.171,
+                1.248,
+                0.186
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            0,
+            0,
+            0.24
+          ],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.232,
+                0.202,
+                -0.252
+              ],
+              [
+                0.232,
+                1.078,
+                0.076
+              ]
+            ],
+            "open": [
+              [
+                -0.232,
+                0.202,
+                -0.012
+              ],
+              [
+                0.232,
+                1.078,
+                0.316
+              ]
+            ]
+          }
+        },
+        {
+          "key": "drawer",
+          "label": "base drawer",
+          "node": "BaseDrawer",
+          "slide": [
+            0,
+            0,
+            0.25
+          ],
+          "zone": {
+            "closed": [
+              [
+                -0.263,
+                0.006,
+                -0.174
+              ],
+              [
+                0.263,
+                0.13,
+                0.24
+              ]
+            ],
+            "open": [
+              [
+                -0.263,
+                0.006,
+                0.076
+              ],
+              [
+                0.263,
+                0.13,
+                0.49
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "53 cm",
+        "h": "131.3 cm",
+        "d": "62.8 cm"
+      },
+      "sizeNote": "Haier gives 530 × 628 × 1313 mm (W × D × H) for all three colours, the handle included",
+      "specs": [
+        [
+          "Total capacity",
+          "190 L"
+        ],
+        [
+          "Type",
+          "Direct cool, single door"
+        ],
+        [
+          "Energy rating",
+          "3 star"
+        ],
+        [
+          "Energy consumption",
+          "155 (as Haier lists it)"
+        ],
+        [
+          "Freezing",
+          "One Hour Icing Technology"
+        ],
+        [
+          "Power cuts",
+          "Auto Connect Home Inverter, Stabilizer Free Operation"
+        ],
+        [
+          "Shelves",
+          "3 toughened glass"
+        ],
+        [
+          "Vegetable case",
+          "Yes"
+        ],
+        [
+          "Egg tray",
+          "Yes"
+        ],
+        [
+          "Base drawer",
+          "Yes"
+        ],
+        [
+          "Light",
+          "LED"
+        ],
+        [
+          "Door",
+          "Printed steel (Flower)"
+        ],
+        [
+          "Handle",
+          "External"
+        ],
+        [
+          "Lock",
+          "Yes"
+        ],
+        [
+          "Refrigerant",
+          "R600a"
+        ],
+        [
+          "Colours",
+          "Red Ivy, Red Hilton, Marine Hilton"
+        ],
+        [
+          "Weight",
+          "38 kg"
+        ],
+        [
+          "Warranty",
+          "10 Year Warranty, as Haier's page headlines it"
+        ]
+      ],
+      "source": "https://www.haier.com/in/refrigerators/190-litres-direct-cool-refrigerator-hrd-2103pria-p.shtml",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/haier-190l-3-star-red-ivy-single-door-refrigerator-with-base-drawer-hrd-2103pria/20343",
+      "hotspots": [
+        {
+          "title": "1 Hour Icing Technology",
+          "text": "Rapidly freezes items in just one hour, ensuring quick and efficient ice production.",
+          "pos": [
+            -0.1,
+            1.17,
+            0.0525
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "3 Toughened Glass Shelves",
+          "text": "Sturdy, spill-resistant shelves that offer reliable support and easy cleaning.",
+          "pos": [
+            0.15,
+            0.728,
+            0.0525
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Auto Connect Home Inverter",
+          "text": "Automatically connects to the home inverter during power outages to ensure continuous operation.",
+          "pos": [
+            -0.08,
+            0.25,
+            -0.195
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "title": "Clean Back",
+          "text": "Smooth, easy-to-clean back panel that prevents dust and debris buildup.",
+          "pos": [
+            0,
+            0.85,
+            -0.3145
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    {
       "id": "bluestar-ia318exu",
       "brand": "Blue Star",
       "brandLogo": "/logos/bluestar.png",

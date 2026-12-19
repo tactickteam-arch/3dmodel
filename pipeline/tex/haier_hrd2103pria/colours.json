@@ -1,0 +1,137 @@
+{
+ "red_ivy_mark_mm": {
+  "x_from_middle": -4.2,
+  "below_top": 73.8,
+  "width": 59.3
+ },
+ "red_ivy_door_mean": [
+  79.3,
+  35.4,
+  42.7
+ ],
+ "red_hilton_mark_mm": {
+  "x_from_middle": -1.8,
+  "below_top": 81.4,
+  "width": 60.0
+ },
+ "red_hilton_door_mean": [
+  134.8,
+  40.2,
+  56.9
+ ],
+ "marine_hilton_mark_mm": {
+  "x_from_middle": 0.0,
+  "below_top": 84.5,
+  "width": 61.9
+ },
+ "marine_hilton_door_mean": [
+  44.1,
+  60.3,
+  103.5
+ ],
+ "colours": {
+  "red_ivy": {
+   "side": [
+    57,
+    14,
+    26
+   ],
+   "edge": [
+    57,
+    14,
+    26
+   ],
+   "stand": [
+    84,
+    32,
+    40
+   ],
+   "drawer": [
+    84,
+    32,
+    40
+   ]
+  },
+  "red_hilton": {
+   "side": [
+    99,
+    31,
+    37
+   ],
+   "edge": [
+    99,
+    31,
+    37
+   ],
+   "stand": [
+    93,
+    29,
+    40
+   ],
+   "drawer": [
+    93,
+    29,
+    40
+   ]
+  },
+  "marine_hilton": {
+   "side": [
+    24,
+    32,
+    57
+   ],
+   "edge": [
+    24,
+    32,
+    57
+   ],
+   "stand": [
+    15,
+    19,
+    38
+   ],
+   "drawer": [
+    15,
+    19,
+    38
+   ]
+  }
+ },
+ "drawer_mark": {
+  "padded": [
+   992,
+   320
+  ],
+  "inner": [
+   972,
+   300
+  ]
+ },
+ "logo": {
+  "ink": [
+   245,
+   244,
+   245
+  ],
+  "padded": [
+   992,
+   320
+  ],
+  "inner": [
+   972,
+   300
+  ]
+ },
+ "flap": {
+  "mm": [
+   135.4,
+   23.1
+  ],
+  "padded": [
+   1644,
+   296
+  ],
+  "pad": 10,
+  "px_per_mm": 12
+ }
+}
