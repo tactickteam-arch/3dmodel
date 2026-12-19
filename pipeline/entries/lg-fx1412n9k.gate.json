@@ -1,0 +1,5 @@
+{
+  "sticksOut": {
+    "Door[A-Z]\\w*|Dial[A-Z]\\w*|\\w*Button(Ring|Cap|Face)|TouchPanel|Flap[A-Z]\\w*|LockSlot|HingePlate": "LG India gives D 565 mm for the cabinet and D' 615 mm to the door (spec table for FX1412N9K). The door, its hinge and lock, the Digital Dial, the two buttons, the touch panel and the filter flap stand in front of the cabinet."
+  }
+}

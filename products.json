@@ -40825,6 +40825,288 @@
       ]
     },
     {
+      "id": "lg-fx1412n9k",
+      "brand": "LG",
+      "brandLogo": "/logos/lg.png",
+      "category": "Washing machine",
+      "model": "FX1412N9K",
+      "name": "LG 12 kg front-load washing machine with AI Direct Drive, Digital Dial and Steam+",
+      "shortName": "12 kg front-load washer with Digital Dial",
+      "summary": "Open the door to see the drum, slide out the detergent drawer and open the pump-filter cover, then place it in your home at its real size.",
+      "arTip": "Tap the door, the drawer or the small cover at the bottom right to open it",
+      "glb": "/models/lg-fx1412n9k.glb",
+      "thumb": "/photos/lg-fx1412n9k/0.jpg",
+      "photos": [
+        "/photos/lg-fx1412n9k/0.jpg",
+        "/photos/lg-fx1412n9k/1.jpg",
+        "/photos/lg-fx1412n9k/2.jpg",
+        "/photos/lg-fx1412n9k/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-26deg 76deg 114%",
+      "finishes": [
+        {
+          "name": "Essence Black",
+          "swatchColor": "#47474b",
+          "usdz": "/models/usdz/lg-fx1412n9k-essence-black.usdz",
+          "itemCode": "FX1412N9K.AEBQEIL D",
+          "code": "FX1412N9K"
+        }
+      ],
+      "parts": [
+        {
+          "key": "drawer",
+          "label": "drawer",
+          "node": "Drawer",
+          "slide": [
+            0,
+            0,
+            0.2
+          ],
+          "zone": {
+            "closed": [
+              [
+                -0.282,
+                0.734,
+                0.011
+              ],
+              [
+                -0.086,
+                0.829,
+                0.281
+              ]
+            ],
+            "open": [
+              [
+                -0.282,
+                0.734,
+                0.211
+              ],
+              [
+                -0.086,
+                0.829,
+                0.481
+              ]
+            ]
+          }
+        },
+        {
+          "key": "door",
+          "label": "door",
+          "node": "Door",
+          "axis": "y",
+          "angle": -135,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.261,
+                0.206,
+                0.232
+              ],
+              [
+                0.261,
+                0.728,
+                0.333
+              ]
+            ],
+            "open": [
+              [
+                -0.629,
+                0.206,
+                0.284
+              ],
+              [
+                -0.231,
+                0.728,
+                0.681
+              ]
+            ]
+          }
+        },
+        {
+          "key": "filter",
+          "label": "pump filter cover",
+          "node": "FilterFlap",
+          "axis": "x",
+          "angle": 95,
+          "zone": {
+            "closed": [
+              [
+                0.123,
+                0.035,
+                0.279
+              ],
+              [
+                0.269,
+                0.136,
+                0.283
+              ]
+            ],
+            "open": [
+              [
+                0.123,
+                0.022,
+                0.279
+              ],
+              [
+                0.269,
+                0.035,
+                0.38
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "60 cm",
+        "h": "85 cm",
+        "d": "56.5 cm"
+      },
+      "sizeNote": "61.5 cm deep with the door, 110 cm with the door open at 90 degrees",
+      "fit": {
+        "front": 54,
+        "sides": 2,
+        "back": 10,
+        "top": 0.5,
+        "note": "From LG's owner's manual: at least 2 cm at each side, 10 cm behind for the hoses and air, 0.5 cm above, and 110 cm of depth in total with the door open at 90 degrees."
+      },
+      "specs": [
+        [
+          "Capacity",
+          "12 kg"
+        ],
+        [
+          "Type",
+          "Front load, freestanding"
+        ],
+        [
+          "Max spin",
+          "1400 rpm (1400 / 1200 / 1000 / 800 / 400 / no spin)"
+        ],
+        [
+          "Motor",
+          "AI Direct Drive with soil level sensing, 6 Motion Direct Drive"
+        ],
+        [
+          "Controls",
+          "Digital Dial: a round touch display in a turning ring, touch buttons, LCD and LED display"
+        ],
+        [
+          "Drum",
+          "Stainless steel, embossed, stainless steel slim lifters, drum light"
+        ],
+        [
+          "Door",
+          "Black tinted tempered glass cover"
+        ],
+        [
+          "Energy",
+          "5 star, 0.05 kWh/kg/cycle"
+        ],
+        [
+          "Wash",
+          "TurboWash 360 (TurboWash 39), Steam+, Add Item"
+        ],
+        [
+          "Programmes",
+          "Cotton, Cotton+, Mixed Fabric, Easy Care, Allergy Care, Baby Steam Care, Duvet, Bed Sheets, Cold Wash, Delicates, Down Jacket, Quick 14, Silent Wash, Sleeve Hems and Collars, Sportswear, TurboWash 39, Wool, Tub Clean, Rinse+Spin, Spin Only"
+        ],
+        [
+          "Options",
+          "Pre Wash, Delay End, Rinse (up to 5), Steam, Add Item, Remote Start; Drum Light, Beep On/Off, Child Lock"
+        ],
+        [
+          "Temperatures",
+          "Cold, 20, 30, 40, 60, 95 °C"
+        ],
+        [
+          "Delay timer",
+          "3 to 19 hours"
+        ],
+        [
+          "Smart",
+          "LG ThinQ over Wi-Fi: Remote Start, Download Cycle; Smart Diagnosis"
+        ],
+        [
+          "Water",
+          "Cold fill, automatic water level"
+        ],
+        [
+          "Supply",
+          "220-240 V, 50 Hz"
+        ],
+        [
+          "Weight",
+          "69 kg"
+        ]
+      ],
+      "source": "https://www.lg.com/in/laundry/front-loading-washing-machines/fx1412n9k/",
+      "hotspots": [
+        {
+          "title": "AI Direct Drive",
+          "text": "Senses the weight, the softness of the fabric and how soiled it is, and picks the best wash motions for every load.",
+          "pos": [
+            -0.12,
+            0.62,
+            0.33
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!door"
+        },
+        {
+          "title": "Digital Dial",
+          "text": "Smart, intuitive and stylish: turn the ring to pick a programme and see it, with real-time updates, on the round display.",
+          "pos": [
+            0.0035,
+            0.7887,
+            0.2985
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "always"
+        },
+        {
+          "title": "TurboWash 360 and Steam+",
+          "text": "TurboWash 39 washes a load in just 39 minutes; Steam+ cycles reduce allergens and wrinkles.",
+          "pos": [
+            0.19,
+            0.7855,
+            0.2842
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "always"
+        },
+        {
+          "title": "LG ThinQ",
+          "text": "Over Wi-Fi, start the wash from your phone and download more washing programmes.",
+          "pos": [
+            -0.0616,
+            0.7868,
+            0.286
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "always"
+        }
+      ]
+    },
+    {
       "id": "lg-dfb532fp",
       "brand": "LG",
       "brandLogo": "/logos/lg.png",
