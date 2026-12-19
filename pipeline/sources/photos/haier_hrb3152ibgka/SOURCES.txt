@@ -1,0 +1,15 @@
+Haier India gallery photos, 1200 x 1200, fetched 18 Dec 2026 (image.haier.com/in/refrigerators/<file>).
+HRB-3152IBGKA-P (Graphite Black), page https://www.haier.com/in/refrigerators/265-litres-frost-free-bottom-mounted-refrigerator-hrb-3152ibgka-p.shtml:
+  ibgka_g01.jpg  https://image.haier.com/in/refrigerators/W020260218689856740574_1200.jpg
+  ibgka_g02.jpg  https://image.haier.com/in/refrigerators/W020260218689857839571_1200.jpg
+  ibgka_g03.jpg  https://image.haier.com/in/refrigerators/W020260218689858671370_1200.jpg
+  ibgka_g04.jpg  https://image.haier.com/in/refrigerators/W020260218689859221033_1200.jpg
+  ibgka_g05.jpg  https://image.haier.com/in/refrigerators/W020260218689859667096_1200.jpg
+  ibgka_g06.jpg  https://image.haier.com/in/refrigerators/W020260218689855397484_1200.jpg
+HRB-3152IBNSA-P (Nickel Steel):
+  ibnsa_g01.jpg  https://image.haier.com/in/refrigerators/W020260218692329974706_1200.jpg
+  ibnsa_g02.jpg  https://image.haier.com/in/refrigerators/W020260218692331113938_1200.jpg
+  ibnsa_g03.jpg  https://image.haier.com/in/refrigerators/W020260218692331829694_1200.jpg
+  ibnsa_g05.jpg  https://image.haier.com/in/refrigerators/W020260218692333108669_1200.jpg
+Used: ibgka_g01 (front, every door height), ibgka_g02 (3/4: grooves), ibgka_g06 (back: rear plate),
+ibgka_g01 and ibnsa_g01 (door colours). ibgka_g04, ibgka_g05, ibnsa_g04 (open) are not this body's inside (NOTES).

@@ -1,0 +1,303 @@
+{
+  "products": [
+    {
+      "id": "haier-hrb-3152ibgka-p",
+      "brand": "Haier",
+      "brandLogo": "/logos/haier.png",
+      "category": "Refrigerator",
+      "model": "HRB-3152IBGKA-P",
+      "name": "Haier 265 L flat-door bottom-mount refrigerator",
+      "shortName": "265 L flat-door bottom-mount refrigerator",
+      "summary": "Open the fridge on top and the freezer below, take out the trays and the freezer drawer, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/haier-hrb-3152ibgka-p.glb",
+      "thumb": "/photos/haier-hrb-3152ibgka-p/0.jpg",
+      "photos": [
+        "/photos/haier-hrb-3152ibgka-p/0.jpg",
+        "/photos/haier-hrb-3152ibgka-p/1.jpg",
+        "/photos/haier-hrb-3152ibgka-p/2.jpg",
+        "/photos/haier-hrb-3152ibgka-p/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 122%",
+      "finishes": [
+        {
+          "name": "Graphite Black",
+          "swatchColor": "#424959",
+          "code": "HRB-3152IBGKA-P",
+          "usdz": "/models/usdz/haier-hrb-3152ibgka-p-graphite-black.usdz",
+          "variant": "Graphite Black",
+          "itemCode": "HRB-3152IBGKA-P"
+        },
+        {
+          "name": "Nickel Steel",
+          "swatchColor": "#969798",
+          "code": "HRB-3152IBNSA-P",
+          "usdz": "/models/usdz/haier-hrb-3152ibgka-p-nickel-steel.usdz",
+          "variant": "Nickel Steel",
+          "itemCode": "HRB-3152IBNSA-P",
+          "sangeethaUrl": "https://www.sangeetha.com/product-details/haier-265l-flat-door-bottom-mount-refrigerator-or-nickel-steel-or-2-star-hrb-3152ibnsa-p/21322"
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 140,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.272,
+                0.638,
+                0.106
+              ],
+              [
+                0.274,
+                1.685,
+                0.308
+              ]
+            ],
+            "open": [
+              [
+                0.247,
+                0.638,
+                0.175
+              ],
+              [
+                0.74,
+                1.685,
+                0.651
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            0,
+            0,
+            0.4
+          ],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.239,
+                0.682,
+                -0.255
+              ],
+              [
+                0.239,
+                1.535,
+                0.116
+              ]
+            ],
+            "open": [
+              [
+                -0.239,
+                0.682,
+                0.145
+              ],
+              [
+                0.239,
+                1.535,
+                0.516
+              ]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 140,
+          "zone": {
+            "closed": [
+              [
+                -0.272,
+                0.04,
+                0.216
+              ],
+              [
+                0.274,
+                0.639,
+                0.308
+              ]
+            ],
+            "open": [
+              [
+                0.269,
+                0.04,
+                0.175
+              ],
+              [
+                0.74,
+                0.639,
+                0.591
+              ]
+            ]
+          }
+        },
+        {
+          "key": "drawer",
+          "label": "freezer drawer",
+          "node": "FreezerDrawer",
+          "slide": [
+            0,
+            0,
+            0.28
+          ],
+          "needs": "freezer",
+          "zone": {
+            "closed": [
+              [
+                -0.239,
+                0.128,
+                -0.248
+              ],
+              [
+                0.239,
+                0.392,
+                0.201
+              ]
+            ],
+            "open": [
+              [
+                -0.239,
+                0.128,
+                0.032
+              ],
+              [
+                0.239,
+                0.392,
+                0.481
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54.8 cm",
+        "h": "168.5 cm",
+        "d": "61.5 cm"
+      },
+      "sizeNote": "Haier gives 54.8 × 61.5 × 168.5 cm (W × D × H) and publishes no door swing or clearances",
+      "specs": [
+        [
+          "Total capacity",
+          "265 L"
+        ],
+        [
+          "Type",
+          "Frost free, bottom-mount double door"
+        ],
+        [
+          "Energy rating",
+          "2 star, 266 units a year"
+        ],
+        [
+          "Features",
+          "8 in 1 Convertible, Jhukna Mat, Turbo Icing, Twin Energy Saving Mode"
+        ],
+        [
+          "Shelves",
+          "Toughened glass"
+        ],
+        [
+          "Storage",
+          "Separate fruit box, 2X bigger vegetable box, egg tray"
+        ],
+        [
+          "Light",
+          "LED"
+        ],
+        [
+          "Door",
+          "Flat steel door, recess handle"
+        ],
+        [
+          "Refrigerant",
+          "R600a"
+        ],
+        [
+          "Weight",
+          "58 kg"
+        ]
+      ],
+      "source": "https://www.haier.com/in/refrigerators/265-litres-frost-free-bottom-mounted-refrigerator-hrb-3152ibgka-p.shtml",
+      "hotspots": [
+        {
+          "title": "Jhukna Mat",
+          "text": "The bottom-mounted design reduces bending of the back by up to 90% compared with a conventional refrigerator.",
+          "pos": [
+            -0.12,
+            1.2,
+            0.3085
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!fridge"
+        },
+        {
+          "title": "8 in 1 Convertible",
+          "text": "Eight convertible modes help you store and organise your food the way you use the refrigerator.",
+          "pos": [
+            0.2155,
+            0.576,
+            0.3085
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!freezer"
+        },
+        {
+          "title": "Separate Fruit Box",
+          "text": "Keep fruit apart from vegetables in its own box.",
+          "pos": [
+            -0.15,
+            0.96,
+            0.0995
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Turbo Icing",
+          "text": "Turbo Icing makes ice faster when you need it.",
+          "pos": [
+            -0.1315,
+            0.51,
+            0.1855
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "freezer"
+        }
+      ]
+    }
+  ]
+}
