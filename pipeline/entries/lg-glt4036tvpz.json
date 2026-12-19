@@ -1,0 +1,160 @@
+{
+  "products": [
+    {
+      "id": "lg-glt4036tvpz",
+      "brand": "LG",
+      "brandLogo": "/logos/lg.png",
+      "category": "Refrigerator",
+      "model": "GLT4036TVPZ",
+      "name": "LG 398 L convertible double-door refrigerator with Door Cooling+",
+      "shortName": "398 L double-door refrigerator",
+      "summary": "Open the freezer, slide the ice tray out and open the fridge, take the trays out, look inside, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/lg-glt4036tvpz.glb",
+      "thumb": "/photos/lg-glt4036tvpz/0.jpg",
+      "photos": ["/photos/lg-glt4036tvpz/0.jpg", "/photos/lg-glt4036tvpz/1.jpg", "/photos/lg-glt4036tvpz/2.jpg", "/photos/lg-glt4036tvpz/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 140%",
+      "finishes": [
+        {
+          "name": "Shiny Steel",
+          "swatchColor": "#b4b5b7",
+          "usdz": "/models/usdz/lg-glt4036tvpz-shiny-steel.usdz",
+          "itemCode": "GLT4036TVPZ.DPZZEBN",
+          "code": "GLT4036TVPZ"
+        }
+      ],
+      "parts": [
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 135,
+          "zone": {
+            "closed": [
+              [-0.346, 1.205, 0.215],
+              [0.35, 1.76, 0.341]
+            ],
+            "open": [
+              [0.329, 1.205, 0.263],
+              [0.874, 1.76, 0.808]
+            ]
+          }
+        },
+        {
+          "key": "icemaker",
+          "label": "ice tray",
+          "node": "IceMaker",
+          "slide": [0, 0, 0.16],
+          "needs": "freezer",
+          "zone": {
+            "closed": [
+              [-0.285, 1.284, 0.003],
+              [-0.109, 1.428, 0.212]
+            ],
+            "open": [
+              [-0.285, 1.284, 0.163],
+              [-0.109, 1.428, 0.372]
+            ]
+          }
+        },
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 135,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.346, 0.026, 0.19],
+              [0.35, 1.2, 0.34]
+            ],
+            "open": [
+              [0.318, 0.026, 0.263],
+              [0.874, 1.2, 0.819]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": ["Take out trays", "Put trays back"],
+          "node": "FridgeTrays",
+          "slide": [0, 0, 0.59],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [-0.31, 0.093, -0.268],
+              [0.31, 1.146, 0.183]
+            ],
+            "open": [
+              [-0.31, 0.093, 0.322],
+              [0.31, 1.146, 0.773]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "70 cm",
+        "h": "176 cm",
+        "d": "68 cm"
+      },
+      "sizeNote": "LG's published size (product page and owner's manual). Both doors open to about 135 degrees",
+      "specs": [
+        ["Total capacity", "398 L (freezer 90 L, fridge 308 L)"],
+        ["Type", "Frost free, double door, top mount"],
+        ["Energy rating", "3 star, 219 units a year"],
+        ["Compressor", "Smart Inverter (BLDC), 10 years on the compressor (part only)"],
+        ["Convertible", "Converts a section of the freezer to more fridge space"],
+        ["Cooling", "Door Cooling+, Multi Air Flow"],
+        ["Freshness", "Hygiene Fresh and a vegetable box"],
+        ["Fridge door baskets", "2 full and 2 half, transparent"],
+        ["Ice maker", "Manual, 1 lever and 2 trays, a moving ice tray"],
+        ["Control", "Touch display outside on the freezer door, Express Freeze, door alarm"],
+        ["Smart", "AI ThinQ (Wi-Fi), Smart Learner, Smart Diagnosis, Auto Smart Connect"],
+        ["Door", "Shiny Steel, PET"],
+        ["Handle", "Horizontal pocket"],
+        ["Light", "Top LED in the fridge and the freezer"],
+        ["Weight", "71 kg"]
+      ],
+      "source": "https://www.lg.com/in/refrigerators/double-door-refrigerators/glt4036tvpz/",
+      "hotspots": [
+        {
+          "title": "AI ThinQ (Wi-Fi)",
+          "text": "Control your LG refrigerator settings anywhere through any Wi-Fi-enabled device with LG ThinQ.",
+          "pos": [0, 1.505, 0.3406],
+          "normal": [0, 0, 1],
+          "show": "!freezer"
+        },
+        {
+          "title": "Convertible",
+          "text": "Convert a section of the freezer to more refrigeration as needed to keep foods fresher for longer.",
+          "pos": [0.05, 1.532, -0.2665],
+          "normal": [0, 0, 1],
+          "show": "freezer"
+        },
+        {
+          "title": "Door Cooling+",
+          "text": "Food stays fresh and drinks get ice cold on any shelf with even and faster cooling performance.",
+          "pos": [-0.3105, 0.85, 0.165],
+          "normal": [1, 0, 0],
+          "show": "fridge"
+        },
+        {
+          "title": "Hygiene Fresh",
+          "text": "Up to 99.99% reduction in activity of bacteria (TÜV Rheinland test): keep your food items fresher in a cleaner environment.",
+          "pos": [0.065, 0.902, -0.2665],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        }
+      ],
+      "fit": {
+        "back": 5,
+        "note": "From LG's owner's manual for this model: keep at least 5 cm between the back and the wall. The door swing is not published; the doors open about 135 degrees in this model."
+      }
+    }
+  ]
+}

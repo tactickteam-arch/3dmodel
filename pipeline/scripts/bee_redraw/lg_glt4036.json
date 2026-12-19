@@ -1,0 +1,492 @@
+{
+ "_about": "LG GLT4036TVPZ: LG's picture of this model's own label on its page (DZ-02): the BEE 'Power Savings Guide' edition, label period 1 Jan 2026 to 31 Dec 2028, Model/Year GLT403/2026, 3 stars, 219 units a year, 398 liters; cut out by tex_lg_glt4036.py. Windows measured on that picture.",
+ "src": "pipeline/sources/photos/lg_glt4036/bee_cut_label.png",
+ "out": "pipeline/tex/lg_glt4036/label.png",
+ "width_mm": 90,
+ "palette": {
+  "red": [
+   [
+    0.3443,
+    0.0642
+   ],
+   [
+    0.1732,
+    0.1705
+   ]
+  ],
+  "white": {
+   "rgb": [
+    254,
+    254,
+    254
+   ]
+  },
+  "yellow": [
+   [
+    0.4969,
+    0.2636
+   ],
+   [
+    0.3278,
+    0.2591
+   ]
+  ],
+  "black": [
+   [
+    0.0495,
+    0.3012
+   ],
+   [
+    0.9464,
+    0.3012
+   ]
+  ],
+  "cream": [
+   [
+    0.0907,
+    0.6002
+   ],
+   [
+    0.8948,
+    0.7575
+   ]
+  ],
+  "green": [
+   [
+    0.2433,
+    0.5748
+   ],
+   [
+    0.7505,
+    0.5748
+   ]
+  ]
+ },
+ "stars": {
+  "at": [
+   [
+    0.1629,
+    0.2148,
+    0.077
+   ],
+   [
+    0.2928,
+    0.124,
+    0.077
+   ],
+   [
+    0.4928,
+    0.0875,
+    0.077
+   ],
+   [
+    0.7031,
+    0.1229,
+    0.077
+   ],
+   [
+    0.8289,
+    0.2126,
+    0.077
+   ]
+  ],
+  "not_sector": [
+   "black",
+   "yellow",
+   "cream"
+  ],
+  "not_star": [
+   "yellow",
+   "black"
+  ],
+  "outline": {
+   "white": "auto"
+  },
+  "outline_w": 0.55,
+  "edge": 2.5
+ },
+ "pictures": [
+  {
+   "circle": [
+    0.4969,
+    0.4496,
+    0.13
+   ]
+  },
+  {
+   "circle": [
+    0.4969,
+    0.8859,
+    0.092
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "a": [
+    0.1691,
+    0.6578
+   ],
+   "b": [
+    0.8289,
+    0.6578
+   ],
+   "width": 0.35,
+   "color": "black",
+   "bg": "cream"
+  },
+  {
+   "a": [
+    0.1691,
+    0.6833
+   ],
+   "b": [
+    0.8289,
+    0.6833
+   ],
+   "width": 0.35,
+   "color": "black",
+   "bg": "cream"
+  },
+  {
+   "a": [
+    0.1691,
+    0.7082
+   ],
+   "b": [
+    0.8289,
+    0.7082
+   ],
+   "width": 0.35,
+   "color": "black",
+   "bg": "cream"
+  },
+  {
+   "a": [
+    0.1691,
+    0.7331
+   ],
+   "b": [
+    0.8289,
+    0.7331
+   ],
+   "width": 0.35,
+   "color": "black",
+   "bg": "cream"
+  },
+  {
+   "a": [
+    0.1691,
+    0.7586
+   ],
+   "b": [
+    0.8289,
+    0.7586
+   ],
+   "width": 0.35,
+   "color": "black",
+   "bg": "cream"
+  },
+  {
+   "a": [
+    0.1691,
+    0.7835
+   ],
+   "b": [
+    0.8289,
+    0.7835
+   ],
+   "width": 0.35,
+   "color": "black",
+   "bg": "cream"
+  }
+ ],
+ "items": [
+  {
+   "key": "more1",
+   "t": "MORE STARS",
+   "font": "black",
+   "win": [
+    0.3278,
+    0.206,
+    0.6784,
+    0.2315
+   ]
+  },
+  {
+   "key": "more2",
+   "t": "MORE SAVINGS",
+   "font": "black",
+   "win": [
+    0.3175,
+    0.2326,
+    0.6887,
+    0.2569
+   ]
+  },
+  {
+   "key": "psg1",
+   "t": "POWER SAVINGS",
+   "font": "black",
+   "win": [
+    0.0907,
+    0.2813,
+    0.9052,
+    0.3322
+   ]
+  },
+  {
+   "key": "psg2",
+   "t": "GUIDE",
+   "font": "black",
+   "win": [
+    0.2969,
+    0.3344,
+    0.699,
+    0.381
+   ]
+  },
+  {
+   "key": "head",
+   "t": "ANNUAL ENERGY CONSUMPTION",
+   "font": "bold",
+   "win": [
+    0.1938,
+    0.5338,
+    0.8021,
+    0.557
+   ]
+  },
+  {
+   "key": "value",
+   "t": "219*",
+   "font": "bold",
+   "win": [
+    0.3588,
+    0.5581,
+    0.6371,
+    0.5914
+   ]
+  },
+  {
+   "key": "unit",
+   "t": "UNITS PER YEAR",
+   "font": "bold",
+   "win": [
+    0.2969,
+    0.5914,
+    0.7402,
+    0.6146
+   ]
+  },
+  {
+   "key": "lp",
+   "t": "Label Period : 1st Jan 2026 to 31st Dec 2028",
+   "font": "bold",
+   "win": [
+    0.1773,
+    0.6168,
+    0.8165,
+    0.6412
+   ]
+  },
+  {
+   "key": "t0a",
+   "t": "Appliance",
+   "font": "bold",
+   "win": [
+    0.1608,
+    0.6617,
+    0.4742,
+    0.68
+   ]
+  },
+  {
+   "key": "t0c",
+   "t": ":",
+   "font": "bold",
+   "win": [
+    0.4825,
+    0.6617,
+    0.5072,
+    0.68
+   ]
+  },
+  {
+   "key": "t0b",
+   "t": "Refrigerator",
+   "font": "bold",
+   "win": [
+    0.5072,
+    0.6617,
+    0.8227,
+    0.68
+   ]
+  },
+  {
+   "key": "t1a",
+   "t": "Brand",
+   "font": "bold",
+   "win": [
+    0.1608,
+    0.6855,
+    0.4742,
+    0.7065
+   ]
+  },
+  {
+   "key": "t1c",
+   "t": ":",
+   "font": "bold",
+   "win": [
+    0.4825,
+    0.6855,
+    0.5072,
+    0.7065
+   ]
+  },
+  {
+   "key": "t1b",
+   "t": "LG",
+   "font": "bold",
+   "win": [
+    0.5072,
+    0.6855,
+    0.8227,
+    0.7065
+   ]
+  },
+  {
+   "key": "t2a",
+   "t": "Model/Year",
+   "font": "bold",
+   "win": [
+    0.1608,
+    0.711,
+    0.4742,
+    0.732
+   ]
+  },
+  {
+   "key": "t2c",
+   "t": ":",
+   "font": "bold",
+   "win": [
+    0.4825,
+    0.711,
+    0.5072,
+    0.732
+   ]
+  },
+  {
+   "key": "t2b",
+   "t": "GLT403/2026",
+   "font": "bold",
+   "win": [
+    0.5072,
+    0.711,
+    0.8227,
+    0.732
+   ]
+  },
+  {
+   "key": "t3a",
+   "t": "Type",
+   "font": "bold",
+   "win": [
+    0.1608,
+    0.737,
+    0.4742,
+    0.7553
+   ]
+  },
+  {
+   "key": "t3c",
+   "t": ":",
+   "font": "bold",
+   "win": [
+    0.4825,
+    0.737,
+    0.5072,
+    0.7553
+   ]
+  },
+  {
+   "key": "t3b",
+   "t": "Frost Free",
+   "font": "bold",
+   "win": [
+    0.5072,
+    0.737,
+    0.8227,
+    0.7553
+   ]
+  },
+  {
+   "key": "t4a",
+   "t": "Total Volume",
+   "font": "bold",
+   "win": [
+    0.1608,
+    0.7619,
+    0.4742,
+    0.7818
+   ]
+  },
+  {
+   "key": "t4c",
+   "t": ":",
+   "font": "bold",
+   "win": [
+    0.4825,
+    0.7619,
+    0.5072,
+    0.7818
+   ]
+  },
+  {
+   "key": "t4b",
+   "t": "398 liters",
+   "font": "bold",
+   "win": [
+    0.5072,
+    0.7619,
+    0.8227,
+    0.7818
+   ]
+  },
+  {
+   "key": "reg",
+   "t": "BEE/LGE/04/009/10",
+   "font": "bold",
+   "win": [
+    0.3918,
+    0.9363,
+    0.6186,
+    0.9457
+   ]
+  },
+  {
+   "key": "foot1",
+   "t": "*Under test conditions, when tested in accordance with relevant standards.",
+   "font": "bold",
+   "win": [
+    0.1113,
+    0.9513,
+    0.9258,
+    0.9679
+   ]
+  },
+  {
+   "key": "foot2",
+   "t": "Actual electricity consumption will depend on how the appliance being used.",
+   "font": "bold",
+   "win": [
+    0.101,
+    0.9679,
+    0.9361,
+    0.9834
+   ]
+  }
+ ]
+}
