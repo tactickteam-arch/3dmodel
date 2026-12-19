@@ -1,0 +1,49 @@
+{
+ "_about": "Samsung RT40H30W2KHL: Samsung India's picture of this code's own label (k_label_553538744.png), cut out by tex_samsung_rt40h30.py.",
+ "template": "samsung2026b",
+ "src": "pipeline/sources/photos/samsung_rt40h30/bee_cut_label_luxe_black.png",
+ "out": "pipeline/tex/samsung_rt40h30/label_luxe_black.png",
+ "width_mm": 118,
+ "words": {
+  "series": "2026 - 28",
+  "head": "ANNUAL ENERGY CONSUMPTION",
+  "unit": "units/yr",
+  "kind": "Refrigerator",
+  "brand": "SAMSUNG",
+  "country": "INDIA",
+  "value": "231",
+  "type": "Frost Free",
+  "volume_line": "Total Volume : 256 (Ltr)",
+  "model": "RT40H30W2KHL"
+ },
+ "_items": "the figure 231 is narrower than the template label figure, so the asterisk and units/yr sit further left: their windows set here",
+ "items": [
+  {
+   "key": "value",
+   "win": [
+    0.15,
+    0.553,
+    0.525,
+    0.625
+   ]
+  },
+  {
+   "key": "ast",
+   "win": [
+    0.525,
+    0.548,
+    0.56,
+    0.585
+   ]
+  },
+  {
+   "key": "unit",
+   "win": [
+    0.558,
+    0.585,
+    0.9,
+    0.626
+   ]
+  }
+ ]
+}
