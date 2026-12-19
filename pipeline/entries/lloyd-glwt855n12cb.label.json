@@ -1,0 +1,11 @@
+{
+ "node": "Cabinet",
+ "file": "lloyd_glwt855/label_cb.png",
+ "width": 0.064,
+ "cx": 0.8,
+ "top": 0.262,
+ "finishes": {
+  "Satin Steel": "lloyd_glwt855/label_ss.png"
+ },
+ "note": "Lloyd's own label graphics for GLWT855N12CB and, for Satin Steel, GLWT855N12SS (2024-26, 0.0107 kWh/kg/cycle, 8.5 kg), cut out at their own 10.3 px/mm. No picture shows where the sticker sits on this model: the washer default, the front's top right just under the top cover (STANDARD 5a)."
+}

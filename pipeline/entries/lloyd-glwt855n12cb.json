@@ -1,0 +1,115 @@
+{
+  "products": [
+    {
+      "id": "lloyd-glwt855n12cb",
+      "brand": "Lloyd",
+      "brandLogo": "/logos/lloyd.png",
+      "category": "Washing machine",
+      "model": "GLWT855N12CB",
+      "name": "Lloyd Novante IOT 8.5 kg top-load washing machine",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/lloyd-novante-iot-fully-automatic-top-load-8-5-kg-washing-machine-or-copper-blush-glwt855n12cb/21242",
+      "shortName": "8.5 kg Novante IOT top-load washer",
+      "summary": "Lift the soft-closing glass lid, look into the Hexamax drum at the pulsator, read the glass control panel, then place it in your home at its real size.",
+      "arTip": "Tap the lid to open it",
+      "glb": "/models/lloyd-glwt855n12cb.glb",
+      "thumb": "/photos/lloyd-glwt855n12cb/0.jpg",
+      "photos": ["/photos/lloyd-glwt855n12cb/0.jpg", "/photos/lloyd-glwt855n12cb/1.jpg", "/photos/lloyd-glwt855n12cb/2.jpg", "/photos/lloyd-glwt855n12cb/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Copper Blush",
+          "swatchColor": "#93776f",
+          "usdz": "/models/usdz/lloyd-glwt855n12cb-copper-blush.usdz",
+          "variant": "Copper Blush",
+          "itemCode": "GLWT855N12CB",
+          "code": "GLWT855N12CB"
+        },
+        {
+          "name": "Satin Steel",
+          "swatchColor": "#a9a9a6",
+          "usdz": "/models/usdz/lloyd-glwt855n12cb-satin-steel.usdz",
+          "variant": "Satin Steel",
+          "itemCode": "GLWT855N12SS De",
+          "code": "GLWT855N12SS"
+        }
+      ],
+      "parts": [
+        {
+          "key": "lid",
+          "label": "lid",
+          "node": "Lid",
+          "axis": "x",
+          "angle": -95,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.264, 0.882, -0.16],
+              [0.264, 0.924, 0.276]
+            ],
+            "open": [
+              [-0.264, 0.908, -0.204],
+              [0.264, 1.345, -0.125]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "55 cm",
+        "h": "102.7 cm",
+        "d": "57.2 cm"
+      },
+      "sizeNote": "Body only, 102.7 cm tall",
+      "specs": [
+        ["Capacity", "8.5 kg"],
+        ["Type", "Fully automatic top load"],
+        ["Energy rating", "5 star, 0.0107 kWh/kg/cycle"],
+        ["Motor", "Intelli Inverter Motor with 8 Hi Wave Technology, 450 W"],
+        ["Heater", "In-built, 1450 W, washes at up to 60 °C"],
+        ["Spin speed", "700 rpm"],
+        ["Programmes", "10: Normal, Mix Wash, Jeans, Eco Wash, Stain Wash, Anti Bacterial, Quick, Delicate, Tub Clean, Downloaded"],
+        ["Water levels", "8"],
+        ["Technology", "12 i-Sense, 5D Ultra Wash, Insta Wash, Shower Rinse, Near Zero Pressure Wash, WeatherWise Intelligence"],
+        ["Smart", "Wi-Fi, IoT with Wash Genie"],
+        ["Drum", "Steel drum (Hexamax)"],
+        ["Lid", "Soft closing toughened glass, tinted black"],
+        ["Body", "Metal"],
+        ["Water use", "18.0 L/kg/cycle"],
+        ["Power", "230 V, 50 Hz"],
+        ["Warranty", "12 years on the motor, 3 years comprehensive"]
+      ],
+      "source": "https://havells.com/novante-iot-fully-automatic-top-load-85-kg-glwt855n12cb.html",
+      "hotspots": [
+        {
+          "title": "In-built heater",
+          "text": "Anti-bacterial washing with the in-built heater: it washes and sanitises clothes at up to 60 °C, getting rid of harmful bacteria, germs and allergens.",
+          "pos": [0.1485, 0.9518, -0.1795],
+          "normal": [0, 0.574, 0.819],
+          "show": "always"
+        },
+        {
+          "title": "12 i-Sense Technology",
+          "text": "In-built sensors work through the whole wash cycle, for the best washing performance, safety and durability.",
+          "pos": [-0.0185, 0.9755, -0.1963],
+          "normal": [0, 0.574, 0.819],
+          "show": "always"
+        },
+        {
+          "title": "IoT with Wash Genie",
+          "text": "Control and monitor your wash anytime from your phone over Wi-Fi.",
+          "pos": [-0.193, 0.9731, -0.1946],
+          "normal": [0, 0.574, 0.819],
+          "show": "always"
+        },
+        {
+          "title": "Soft closing glass lid",
+          "text": "The toughened premium glass lid closes softly and silently: stylish, durable and safe to use.",
+          "pos": [-0.17, 0.908, 0.2],
+          "normal": [0, 0.998, 0.05],
+          "show": "!lid"
+        }
+      ]
+    }
+  ]
+}
