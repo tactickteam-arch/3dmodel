@@ -1,0 +1,13 @@
+Haier India gallery photos, 1200 x 1200, fetched Dec 2026 (image.haier.com/in/refrigerators/<file>).
+HRB-4952BIS-P (the same files on the HRB-4951BISA-P page): https://www.haier.com/in/refrigerators/445-litres-magic-convertible-inverter-bottom-mounted-refrigerator-hrb-4952bis-p.shtml
+  bis_g01.jpg  https://image.haier.com/in/refrigerators/W020250508549658598943_1200.jpg
+  bis_g02.jpg  https://image.haier.com/in/refrigerators/W020230310825653139644_1200.jpg
+  bis_g03.jpg  https://image.haier.com/in/refrigerators/W020230310825653637881_1200.jpg
+  bis_g04.jpg  https://image.haier.com/in/refrigerators/W020230310825653928592_1200.jpg
+HRB-4952BGK-P: https://www.haier.com/in/refrigerators/445-litres-magic-convertible-inverter-bottom-mounted-refrigerator-hrb-4952bgk-p.shtml
+  bgk_g01.jpg  https://image.haier.com/in/refrigerators/W020250508548625158287_1200.jpg
+  bgk_g06.jpg  https://image.haier.com/in/refrigerators/W020240502693964512376_1200.jpg
+  bgk_g08.jpg  https://image.haier.com/in/refrigerators/W020240502693965873099_1200.jpg
+HRB-4951BLBA-P: https://www.haier.com/in/refrigerators/445-litres-magic-convertible-inverter-bottom-mounted-refrigerator-hrb-4951blba-p.shtml
+  blba_g01.jpg  https://image.haier.com/in/refrigerators/W020260402767426276508_1200.jpg
+Used: bis_g01 (every front height, Inox colour), bis_g03 (grip), bis_g04 (back, stretched), bgk_g01 and blba_g01 (colours), bgk_g06 and bgk_g08 (inside parts).
