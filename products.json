@@ -28718,6 +28718,326 @@
       }
     },
     {
+      "id": "ifb-ifbff-383aibst",
+      "brand": "IFB",
+      "brandLogo": "/logos/ifb.png",
+      "category": "Refrigerator",
+      "model": "IFBFF-383AIBST",
+      "name": "IFB Eco-Cool 331 L 1 star frost-free double-door refrigerator with 10-in-1 Convertible",
+      "shortName": "331 L Eco-Cool refrigerator",
+      "summary": "Open the freezer and the fridge one at a time, slide out the trays and the ice twister, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/ifb-ifbff-383aibst.glb",
+      "thumb": "/photos/ifb-ifbff-383aibst/0.jpg",
+      "photos": [
+        "/photos/ifb-ifbff-383aibst/0.jpg",
+        "/photos/ifb-ifbff-383aibst/1.jpg",
+        "/photos/ifb-ifbff-383aibst/2.jpg",
+        "/photos/ifb-ifbff-383aibst/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 125%",
+      "finishes": [
+        {
+          "name": "Grey Hairline",
+          "swatchColor": "#8e8f92",
+          "usdz": "/models/usdz/ifb-ifbff-383aibst-grey-hairline.usdz",
+          "code": "IFBFF-383AIBST",
+          "itemCode": "IFBFF-383AIBST"
+        }
+      ],
+      "parts": [
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 135,
+          "zone": {
+            "closed": [
+              [
+                -0.295,
+                1.24,
+                0.224
+              ],
+              [
+                0.297,
+                1.78,
+                0.366
+              ]
+            ],
+            "open": [
+              [
+                0.258,
+                1.24,
+                0.28
+              ],
+              [
+                0.751,
+                1.78,
+                0.773
+              ]
+            ]
+          }
+        },
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 135,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.295,
+                0.03,
+                0.198
+              ],
+              [
+                0.297,
+                1.239,
+                0.365
+              ]
+            ],
+            "open": [
+              [
+                0.228,
+                0.03,
+                0.28
+              ],
+              [
+                0.751,
+                1.239,
+                0.803
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            0,
+            0,
+            0.3
+          ],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.252,
+                0.111,
+                -0.296
+              ],
+              [
+                0.252,
+                1.194,
+                0.191
+              ]
+            ],
+            "open": [
+              [
+                -0.252,
+                0.111,
+                0.004
+              ],
+              [
+                0.252,
+                1.194,
+                0.491
+              ]
+            ]
+          }
+        },
+        {
+          "key": "ice",
+          "label": "ice twister",
+          "text": [
+            "Take out ice twister",
+            "Put ice twister back"
+          ],
+          "node": "IceTwister",
+          "slide": [
+            0,
+            0,
+            0.2
+          ],
+          "needs": "freezer",
+          "zone": {
+            "closed": [
+              [
+                -0.191,
+                1.292,
+                0.002
+              ],
+              [
+                -0.035,
+                1.41,
+                0.197
+              ]
+            ],
+            "open": [
+              [
+                -0.191,
+                1.292,
+                0.202
+              ],
+              [
+                -0.035,
+                1.41,
+                0.397
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "59.4 cm",
+        "h": "178.0 cm",
+        "d": "73.0 cm"
+      },
+      "sizeNote": "IFB gives 594 x 730 x 1780 mm (W x D x H); its manual gives the door opening to 135 degrees",
+      "fit": {
+        "front": 53,
+        "sides": 10,
+        "top": 25,
+        "back": 10,
+        "note": "IFB's 10-in-1 Convertible user manual: at least 100 mm from the left, right and back and 250 mm from the top. The door opens to 135 degrees; the manual's plan gives 1260 mm of depth with the door open, against 730 mm closed."
+      },
+      "specs": [
+        [
+          "Total capacity",
+          "331 L (gross 353 L)"
+        ],
+        [
+          "Type",
+          "Frost free, top-mount double door"
+        ],
+        [
+          "Refrigerator and freezer",
+          "Net 257 L fridge, net 74 L freezer"
+        ],
+        [
+          "Energy rating",
+          "1 star, 274 units a year (BEE label 2026-28)"
+        ],
+        [
+          "Compressor",
+          "Inverter"
+        ],
+        [
+          "Convertible",
+          "10-in-1 modes"
+        ],
+        [
+          "Shelves",
+          "1+3 toughened glass"
+        ],
+        [
+          "Handle",
+          "End cap pocket handle"
+        ],
+        [
+          "Colour",
+          "Grey Hairline (Brush Grey)"
+        ],
+        [
+          "Weight",
+          "63 kg"
+        ],
+        [
+          "Extras",
+          "Active deodorizer, XL bottle bin, easy slide tray, ice twister"
+        ],
+        [
+          "Refrigerant",
+          "R600A"
+        ],
+        [
+          "Light",
+          "White LED bulb"
+        ],
+        [
+          "Operating voltage",
+          "100 V to 300 V, no stabilizer needed"
+        ],
+        [
+          "Warranty",
+          "4 year machine warranty and 10 year compressor warranty"
+        ]
+      ],
+      "source": "https://www.ifbappliances.com/ifbff-383aibst",
+      "hotspots": [
+        {
+          "title": "Surround Cool",
+          "text": "Additional air vents, one on either side of the refrigerator, along with the conventional rear vent, eliminate hotspots. Together, they deliver an even and powerful airflow to every corner of the refrigerator, keeping its contents perfectly cool, optimally fresh, and well preserved.",
+          "pos": [
+            0,
+            1.046,
+            -0.286
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Toughened glass shelves",
+          "text": "Can withstand accidental bumps and impacts without breaking or cracking. Each shelf can hold up to 250 kg, so you can store the heaviest of vessels.",
+          "pos": [
+            0.12,
+            0.921,
+            0.02
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Moveable ice twister",
+          "text": "Release the ice from the ice tray into its container with an easy twist. Can easily be removed or repositioned when you need more room in the freezer.",
+          "pos": [
+            -0.113,
+            1.411,
+            0.084
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "show": "freezer"
+        },
+        {
+          "title": "Thick insulation",
+          "text": "65 mm thick insulation retains cooling and freshness for longer. It also improves energy efficiency by reducing the workload on the compressor.",
+          "pos": [
+            0.12,
+            0.801,
+            0.365
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!fridge"
+        }
+      ]
+    },
+    {
       "id": "bluestar-ia318exu",
       "brand": "Blue Star",
       "brandLogo": "/logos/bluestar.png",
