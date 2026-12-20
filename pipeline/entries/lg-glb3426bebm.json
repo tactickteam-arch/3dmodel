@@ -1,0 +1,164 @@
+{
+  "products": [
+    {
+      "id": "lg-glb3426bebm",
+      "brand": "LG",
+      "brandLogo": "/logos/lg.png",
+      "category": "Refrigerator",
+      "model": "GLB3426BEBM",
+      "name": "LG 340 L bottom-freezer refrigerator with Smart Inverter Compressor",
+      "shortName": "340 L bottom-freezer refrigerator",
+      "summary": "Open the glass-door fridge and the freezer below it, take the trays and the freezer drawer out, look at the wine rack and the inside display, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/lg-glb3426bebm.glb",
+      "thumb": "/photos/lg-glb3426bebm/0.jpg",
+      "photos": ["/photos/lg-glb3426bebm/0.jpg", "/photos/lg-glb3426bebm/1.jpg", "/photos/lg-glb3426bebm/2.jpg", "/photos/lg-glb3426bebm/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-20deg 78deg 135%",
+      "finishes": [
+        {
+          "name": "Black Mirror",
+          "swatchColor": "#1b1b1e",
+          "code": "GLB3426BEBM",
+          "usdz": "/models/usdz/lg-glb3426bebm-black-mirror.usdz",
+          "itemCode": "GLB3426BEBM.ABMZEBN"
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 126,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.298, 0.667, 0.199],
+              [0.3, 1.72, 0.35]
+            ],
+            "open": [
+              [0.24, 0.667, 0.287],
+              [0.683, 1.72, 0.819]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": ["Take out trays", "Put trays back"],
+          "node": "FridgeTrays",
+          "slide": [0, 0, 0.45],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [-0.259, 0.704, -0.303],
+              [0.259, 1.59, 0.192]
+            ],
+            "open": [
+              [-0.259, 0.704, 0.147],
+              [0.259, 1.59, 0.642]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 126,
+          "zone": {
+            "closed": [
+              [-0.298, 0.032, 0.27],
+              [0.3, 0.667, 0.355]
+            ],
+            "open": [
+              [0.29, 0.032, 0.285],
+              [0.687, 0.667, 0.8]
+            ]
+          }
+        },
+        {
+          "key": "drawer",
+          "label": "freezer drawer",
+          "node": "FreezerDrawer",
+          "slide": [0, 0, 0.3],
+          "needs": "freezer",
+          "zone": {
+            "closed": [
+              [-0.259, 0.105, -0.295],
+              [0.259, 0.35, 0.266]
+            ],
+            "open": [
+              [-0.259, 0.105, 0.005],
+              [0.259, 0.35, 0.566]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "60 cm",
+        "h": "172 cm",
+        "d": "71 cm"
+      },
+      "sizeNote": "LG gives 60 × 172 × 71 cm (W × H × D). The owner's manual's drawing shows a door open to about 126 degrees; LG publishes no other door swing",
+      "specs": [
+        ["Total capacity", "340 L (freezer 88 L, fridge 252 L)"],
+        ["Type", "Frost free, bottom freezer"],
+        ["Door", "Glass, Black Mirror"],
+        ["Energy rating", "2 star"],
+        ["Compressor", "Smart Inverter (BLDC), 10 years on the compressor"],
+        ["Cooling", "Door Cooling+, Multi Air Flow, Metal Fresh flat metal duct, Express Freeze"],
+        ["Convertible", "Yes: the freezer can be set to fridge temperatures (owner's manual)"],
+        ["Display", "Internal LED display, door alarm"],
+        ["Smart", "Wi-Fi with LG ThinQ, Smart Diagnosis"],
+        ["Shelves", "2 tempered glass (fridge)"],
+        ["Door baskets", "3, transparent"],
+        ["Vegetable boxes", "2 (Fresh Zone)"],
+        ["Wine rack", "Yes (5 bottles in LG's spec table)"],
+        ["Freezer", "1 transparent drawer, manual ice maker with 1 lever and 2 trays"],
+        ["Handle", "Pocket, black decor"],
+        ["Light", "Top LED"],
+        ["Weight", "71 kg"]
+      ],
+      "source": "https://www.lg.com/in/refrigerators/double-door-refrigerators/glb3426bebm/",
+      "hotspots": [
+        {
+          "title": "Wi-Fi Convertible",
+          "text": "Convert a section of the freezer to more refrigeration as needed to keep foods fresher for longer.",
+          "pos": [-0.09, 0.59, -0.304],
+          "normal": [0, 0, 1],
+          "show": "freezer"
+        },
+        {
+          "title": "Door Cooling+",
+          "text": "Delivers freshness evenly and faster: food stays fresh and drinks get ice cold on any shelf.",
+          "pos": [0, 1.662, 0.2],
+          "normal": [0, -1, 0],
+          "show": "fridge"
+        },
+        {
+          "title": "Full Wine Rack",
+          "text": "A user-friendly designed wine rack stores sparkling wine at an optimal temperature.",
+          "pos": [0, 1.385, 0.154],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "Smart Inverter Compressor",
+          "text": "Adjusts cooling power to what is stored and the temperature in and out, with less noise, backed by a 10 years warranty.",
+          "pos": [0.12, 1.2, 0.349],
+          "normal": [0, 0, 1],
+          "show": "!fridge"
+        }
+      ],
+      "fit": {
+        "front": 54.5,
+        "back": 5,
+        "sides": 5,
+        "note": "From LG's owner's manual (MFL72145202): keep over 5 cm from each adjacent wall, and its drawing gives 125.5 cm from the back to an open door's edge, so 54.5 cm in front of the 71 cm cabinet"
+      }
+    }
+  ]
+}
