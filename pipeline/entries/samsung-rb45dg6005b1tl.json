@@ -1,0 +1,180 @@
+{
+  "products": [
+    {
+      "id": "samsung-rb45dg6005b1tl",
+      "brand": "Samsung",
+      "brandLogo": "/logos/samsung.png",
+      "category": "Refrigerator",
+      "model": "RB45DG6005B1TL",
+      "name": "Samsung 458 L bottom-mount refrigerator with Bespoke AI",
+      "shortName": "458 L Bespoke AI bottom-mount refrigerator",
+      "summary": "Open the fridge and the freezer one at a time, slide out the shelves and the freezer drawers, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/samsung-rb45dg6005b1tl.glb",
+      "thumb": "/photos/samsung-rb45dg6005b1tl/0.jpg",
+      "photos": ["/photos/samsung-rb45dg6005b1tl/0.jpg", "/photos/samsung-rb45dg6005b1tl/1.jpg", "/photos/samsung-rb45dg6005b1tl/2.jpg", "/photos/samsung-rb45dg6005b1tl/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 122%",
+      "finishes": [
+        {
+          "name": "Black DOI",
+          "swatchColor": "#313235",
+          "usdz": "/models/usdz/samsung-rb45dg6005b1tl-black-doi.usdz",
+          "code": "RB45DG6005B1TL",
+          "itemCode": "RB45DG6005B1TL"
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 115,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.378, 0.773, 0.189],
+              [0.38, 1.78, 0.356]
+            ],
+            "open": [
+              [0.287, 0.773, 0.284],
+              [0.745, 1.78, 1.016]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": ["Take out trays", "Put trays back"],
+          "node": "FridgeTrays",
+          "slide": [-0.006, 0, 0.62],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [-0.34, 0.847, -0.319],
+              [0.34, 1.586, 0.182]
+            ],
+            "open": [
+              [-0.346, 0.847, 0.301],
+              [0.334, 1.586, 0.802]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 120,
+          "zone": {
+            "closed": [
+              [-0.378, 0.05, 0.286],
+              [0.38, 0.761, 0.356]
+            ],
+            "open": [
+              [0.377, 0.05, 0.28],
+              [0.801, 0.761, 0.961]
+            ]
+          }
+        },
+        {
+          "key": "drawer1",
+          "label": "top drawer",
+          "node": "FreezerDrawer1",
+          "slide": [0, 0, 0.46],
+          "needs": "freezer",
+          "zone": {
+            "closed": [
+              [-0.336, 0.3, -0.292],
+              [0.336, 0.49, 0.273]
+            ],
+            "open": [
+              [-0.336, 0.3, 0.168],
+              [0.336, 0.49, 0.733]
+            ]
+          }
+        },
+        {
+          "key": "drawer2",
+          "label": "bottom drawer",
+          "node": "FreezerDrawer2",
+          "slide": [0, 0, 0.46],
+          "needs": "freezer",
+          "zone": {
+            "closed": [
+              [-0.336, 0.095, -0.181],
+              [0.336, 0.285, 0.273]
+            ],
+            "open": [
+              [-0.336, 0.095, 0.279],
+              [0.336, 0.285, 0.733]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "75.9 cm",
+        "h": "178 cm",
+        "d": "71.1 cm"
+      },
+      "sizeNote": "Samsung's manual lists 130.7 cm total width with a door open to 115° and 140.6 cm total depth with a door open to 90°",
+      "specs": [
+        ["Total capacity", "458 L (fridge 290 L, freezer 168 L)"],
+        ["Type", "Frost free, bottom-mount"],
+        ["Energy rating", "1 star, 295 units a year"],
+        ["Compressor", "Digital Inverter"],
+        ["Cooling", "Mono Cooling, All-around Cooling"],
+        ["Smart features", "Wi-Fi, SmartThings, AI Energy Mode"],
+        ["Shelves", "3 (fridge), 1 (freezer)"],
+        ["Drawers", "1 vegetable drawer (fridge), 2 (freezer)"],
+        ["Door pockets", "5 (fridge)"],
+        ["Extras", "Twist ice maker, Power Cool and Power Freeze, deodorizer, door alarm"],
+        ["Handle", "Recessed"],
+        ["Door", "Reversible"],
+        ["Colour", "Black DOI"],
+        ["Weight", "80.5 kg"],
+        ["Warranty", "1 year product, 10 years compressor"]
+      ],
+      "source": "https://www.samsung.com/in/refrigerators/bottom-mount-freezer/rb6000d-458-l-bmf-bespoke-ai-bmf-refrigerator-458l-black-doi-rb45dg6005b1tl/",
+      "hotspots": [
+        {
+          "title": "SpaceMax Technology",
+          "text": "High-efficiency insulation makes the walls much thinner, so it creates more storage space, without sticking out from your work surface.",
+          "pos": [-0.2, 1.15, 0.3555],
+          "normal": [0, 0, 1],
+          "show": "!fridge"
+        },
+        {
+          "title": "SmartThings AI Energy Mode",
+          "text": "Reduce your energy use by up to 10% with AI Energy mode. It optimizes the compressor speed and defrost cycle, based on your usage pattern and surroundings.",
+          "pos": [-0.2, 0.5, 0.3555],
+          "normal": [0, 0, 1],
+          "show": "!freezer"
+        },
+        {
+          "title": "All-around Cooling",
+          "text": "It continually checks the temperature and circulates cool air through strategically placed vents, so food is kept at the optimum temperature and stays fresher for longer.",
+          "pos": [-0.011, 1.598, -0.3235],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "Power Cool and Power Freeze",
+          "text": "At the touch of a button, Power Cool blows intensely cold air into the fridge and Power Freeze a fast blast into the freezer.",
+          "pos": [0.3, 1.2, -0.1],
+          "normal": [-1, 0, 0],
+          "show": "fridge"
+        }
+      ],
+      "fit": {
+        "front": 70,
+        "sides": 5,
+        "back": 5,
+        "top": 10,
+        "note": "From Samsung's user manual for this model: more than 5 cm at each side and behind it, more than 10 cm above it, and 140.6 cm of depth in total with a door open to 90° (the fridge door opens to 115°, the freezer door to 120°)."
+      }
+    }
+  ]
+}
