@@ -42788,6 +42788,246 @@
       ]
     },
     {
+      "id": "lloyd-glwms90hvgex",
+      "brand": "Lloyd",
+      "brandLogo": "/logos/lloyd.png",
+      "category": "Washing machine",
+      "model": "GLWMS90HVGEX",
+      "name": "Lloyd ElanteXL 9 kg semi-automatic washing machine",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/lloyd-elantexl-semi-automatic-9-0-kg-top-load-washing-machine-or-glwms90hvgex-glwms90hvgex/21076",
+      "shortName": "9 kg ElanteXL semi-automatic washer",
+      "summary": "Lift the wash lid and the spin lid, read the four dials, then place it in your home at its real size.",
+      "arTip": "Tap a lid to open it",
+      "glb": "/models/lloyd-glwms90hvgex.glb",
+      "thumb": "/photos/lloyd-glwms90hvgex/0.jpg",
+      "photos": [
+        "/photos/lloyd-glwms90hvgex/0.jpg",
+        "/photos/lloyd-glwms90hvgex/1.jpg",
+        "/photos/lloyd-glwms90hvgex/2.jpg",
+        "/photos/lloyd-glwms90hvgex/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Grey and Orange",
+          "swatchColor": "#3a3a44",
+          "usdz": "/models/usdz/lloyd-glwms90hvgex-grey-and-orange.usdz",
+          "itemCode": "GLWMS90HVGEX",
+          "code": "GLWMS90HVGEX"
+        }
+      ],
+      "parts": [
+        {
+          "key": "wash",
+          "label": "wash lid",
+          "node": "WashLid",
+          "axis": "x",
+          "angle": -85,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.385,
+                0.911,
+                -0.095
+              ],
+              [
+                0.048,
+                0.924,
+                0.215
+              ]
+            ],
+            "open": [
+              [
+                -0.385,
+                0.915,
+                -0.104
+              ],
+              [
+                0.048,
+                1.224,
+                -0.064
+              ]
+            ]
+          }
+        },
+        {
+          "key": "spin",
+          "label": "spin lid",
+          "node": "SpinLid",
+          "axis": "x",
+          "angle": -85,
+          "zone": {
+            "closed": [
+              [
+                0.052,
+                0.911,
+                -0.095
+              ],
+              [
+                0.385,
+                0.924,
+                0.215
+              ]
+            ],
+            "open": [
+              [
+                0.052,
+                0.915,
+                -0.104
+              ],
+              [
+                0.385,
+                1.224,
+                -0.064
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "83 cm",
+        "h": "103.5 cm",
+        "d": "50 cm"
+      },
+      "sizeNote": "Body only, 103.5 cm tall",
+      "specs": [
+        [
+          "Capacity",
+          "9 kg"
+        ],
+        [
+          "Type",
+          "Semi-automatic top load (twin tub)"
+        ],
+        [
+          "Energy rating",
+          "5 star, 0.0107 kWh/kg/cycle"
+        ],
+        [
+          "Wash motor",
+          "520 W, F-class insulation"
+        ],
+        [
+          "Spin motor",
+          "190 W"
+        ],
+        [
+          "Spin speed",
+          "1300 rpm"
+        ],
+        [
+          "Programmes",
+          "5: Delicate, Gentle, Normal, Stain removal Intense and Ultra+"
+        ],
+        [
+          "Water levels",
+          "4"
+        ],
+        [
+          "Controls",
+          "Knobs, electro-mechanical timer with power back-up"
+        ],
+        [
+          "Lids",
+          "Toughened glass, soft closing"
+        ],
+        [
+          "Filter",
+          "Stainless steel (SS304) mesh filter at the bottom of the tub"
+        ],
+        [
+          "Wheels",
+          "Anti-skid big wheels"
+        ],
+        [
+          "Body",
+          "Plastic"
+        ],
+        [
+          "Water use",
+          "21.0 L/kg/cycle"
+        ],
+        [
+          "Weight",
+          "29.5 kg"
+        ],
+        [
+          "Power",
+          "230 V, 50 Hz"
+        ],
+        [
+          "Warranty",
+          "5 years on the wash motor"
+        ]
+      ],
+      "source": "https://havells.com/elantexl-semi-automatic-90-kg-glwms90hvgex.html",
+      "hotspots": [
+        {
+          "title": "Five wash programmes",
+          "text": "Delicate, Gentle and Normal, and two stain-removal programmes, Intense and Ultra+: the fifth, strongest programme gives extra washing power.",
+          "pos": [
+            0.1337,
+            0.9554,
+            -0.1234
+          ],
+          "normal": [
+            0,
+            0.423,
+            0.906
+          ],
+          "show": "always"
+        },
+        {
+          "title": "Electro-mechanical timer",
+          "text": "Power back-up: the wash cycle resumes even after a power cut.",
+          "pos": [
+            0.0139,
+            0.9554,
+            -0.1234
+          ],
+          "normal": [
+            0,
+            0.423,
+            0.906
+          ],
+          "show": "always"
+        },
+        {
+          "title": "Toughened glass lids",
+          "text": "Toughened premium glass lids with soft closing: super silent, convenient and safe to use.",
+          "pos": [
+            -0.33,
+            0.9235,
+            0.16
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "show": "!wash"
+        },
+        {
+          "title": "Anti-skid big wheels",
+          "text": "Big wheels make it easy to move.",
+          "pos": [
+            -0.378,
+            0.024,
+            0.224
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "always"
+        }
+      ]
+    },
+    {
       "id": "lg-dfb532fp",
       "brand": "LG",
       "brandLogo": "/logos/lg.png",
