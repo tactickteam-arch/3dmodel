@@ -27367,6 +27367,346 @@
       }
     },
     {
+      "id": "haier-hrb-600kgu1",
+      "brand": "Haier",
+      "brandLogo": "/logos/haier.png",
+      "category": "Refrigerator",
+      "model": "HRB-600KGU1",
+      "name": "Haier Lumiere 520 L four-door refrigerator, Black Glass, Wi-Fi",
+      "shortName": "520 L Lumiere Black Glass four-door refrigerator",
+      "summary": "Open each of its four doors on its own, slide out the Fresh Zone drawers, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/haier-hrb-600kgu1.glb",
+      "thumb": "/photos/haier-hrb-600kgu1/0.jpg",
+      "photos": [
+        "/photos/haier-hrb-600kgu1/0.jpg",
+        "/photos/haier-hrb-600kgu1/1.jpg",
+        "/photos/haier-hrb-600kgu1/2.jpg",
+        "/photos/haier-hrb-600kgu1/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-21deg 78deg 124%",
+      "finishes": [
+        {
+          "name": "Black Glass",
+          "swatchColor": "#0e0e10",
+          "usdz": "/models/usdz/haier-hrb-600kgu1-black-glass.usdz",
+          "code": "HRB-600KGU1",
+          "itemCode": "HRB-600KGU1",
+          "sangeethaUrl": "https://www.sangeetha.com/product-details/haier-520l-or-lumiere-4-door-or-side-by-side-refrigerator-or-wi-fi-or-black-glass-or-3-star-hrb-600kgu1/21346"
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridgeL",
+          "label": "left fridge door",
+          "node": "LeftFridgeDoor",
+          "axis": "y",
+          "angle": -115,
+          "zone": {
+            "closed": [
+              [
+                -0.415,
+                0.816,
+                0.122
+              ],
+              [
+                0.001,
+                1.9,
+                0.317
+              ]
+            ],
+            "open": [
+              [
+                -0.636,
+                0.816,
+                0.23
+              ],
+              [
+                -0.316,
+                1.9,
+                0.652
+              ]
+            ]
+          }
+        },
+        {
+          "key": "fridge",
+          "label": "right fridge door",
+          "node": "RightFridgeDoor",
+          "axis": "y",
+          "angle": 115,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                0.001,
+                0.816,
+                0.122
+              ],
+              [
+                0.415,
+                1.9,
+                0.318
+              ]
+            ],
+            "open": [
+              [
+                0.316,
+                0.816,
+                0.23
+              ],
+              [
+                0.636,
+                1.9,
+                0.652
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "Fresh Zone drawers",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            0,
+            0,
+            0.3
+          ],
+          "needs": [
+            "fridgeL",
+            "fridge"
+          ],
+          "zone": {
+            "closed": [
+              [
+                -0.367,
+                0.863,
+                -0.246
+              ],
+              [
+                0.367,
+                1.075,
+                0.115
+              ]
+            ],
+            "open": [
+              [
+                -0.367,
+                0.863,
+                0.054
+              ],
+              [
+                0.367,
+                1.075,
+                0.415
+              ]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer door",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": -115,
+          "zone": {
+            "closed": [
+              [
+                -0.415,
+                0.026,
+                0.222
+              ],
+              [
+                0.001,
+                0.812,
+                0.317
+              ]
+            ],
+            "open": [
+              [
+                -0.636,
+                0.026,
+                0.23
+              ],
+              [
+                -0.399,
+                0.812,
+                0.633
+              ]
+            ]
+          }
+        },
+        {
+          "key": "convertible",
+          "label": "convertible door",
+          "node": "ConvertibleDoor",
+          "axis": "y",
+          "angle": 115,
+          "zone": {
+            "closed": [
+              [
+                0.001,
+                0.026,
+                0.222
+              ],
+              [
+                0.415,
+                0.812,
+                0.318
+              ]
+            ],
+            "open": [
+              [
+                0.399,
+                0.026,
+                0.23
+              ],
+              [
+                0.636,
+                0.812,
+                0.631
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "83 cm",
+        "h": "190 cm",
+        "d": "63.5 cm"
+      },
+      "sizeNote": "Haier gives 83 × 63.5 × 190 cm (W × D × H); its manual: 56 cm deep without the doors, 127 cm across and 99.5 cm deep with the doors open",
+      "specs": [
+        [
+          "Total capacity",
+          "520 L"
+        ],
+        [
+          "Type",
+          "Frost free, four-door (French door) with a convertible compartment"
+        ],
+        [
+          "Doors",
+          "Two French doors over the fridge, the freezer and the convertible doors below"
+        ],
+        [
+          "Energy rating",
+          "3 star, 480 units a year"
+        ],
+        [
+          "Compressor",
+          "Inverter"
+        ],
+        [
+          "Controls",
+          "Colourful digital display on the door, Wi-Fi, child lock"
+        ],
+        [
+          "Shelves",
+          "Toughened glass"
+        ],
+        [
+          "Storage",
+          "Fresh Zone drawers, ice box, freezer and convertible drawers"
+        ],
+        [
+          "Door",
+          "Glass, Black Glass, recess handle"
+        ],
+        [
+          "Light",
+          "LED"
+        ],
+        [
+          "Refrigerant",
+          "R600a"
+        ],
+        [
+          "Fruit box",
+          "Yes"
+        ],
+        [
+          "Weight",
+          "110 kg"
+        ]
+      ],
+      "fit": {
+        "front": 36,
+        "sides": 30,
+        "note": "Haier's user manual: 99.5 cm deep with the doors open at 90° (63.5 cm cabinet and doors, so 36 cm in front) and at least 30 cm to the wall on the hinge sides for the doors to open properly"
+      },
+      "source": "https://www.haier.com/in/refrigerators/french-door-refrigerator-520-litres-hrb-600kgu1.shtml",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/haier-520l-or-lumiere-4-door-or-side-by-side-refrigerator-or-wi-fi-or-black-glass-or-3-star-hrb-600kgu1/21346",
+      "hotspots": [
+        {
+          "title": "Convertible Magic Zone",
+          "text": "Provides flexible storage options by allowing the Magic Zone to be adjusted according to your storage needs.",
+          "pos": [
+            0.33,
+            0.76,
+            0.3185
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!convertible"
+        },
+        {
+          "title": "Colourful Digital Display",
+          "text": "Features a vibrant digital display for convenient refrigerator controls and a modern look.",
+          "pos": [
+            0.07,
+            1.75,
+            0.3185
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!fridge"
+        },
+        {
+          "title": "No Wall Partition",
+          "text": "Offers a seamless interior layout without a central wall partition, providing greater storage flexibility.",
+          "pos": [
+            0,
+            1.35,
+            -0.255
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Flexible Food Organisation",
+          "text": "Multiple compartments help keep different food items neatly arranged and easily accessible.",
+          "pos": [
+            -0.2,
+            0.5,
+            0.192
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "freezer"
+        }
+      ]
+    },
+    {
       "id": "bluestar-ia318exu",
       "brand": "Blue Star",
       "brandLogo": "/logos/bluestar.png",
