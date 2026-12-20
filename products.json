@@ -43691,6 +43691,235 @@
       ]
     },
     {
+      "id": "whirlpool-30344",
+      "brand": "Whirlpool",
+      "brandLogo": "/logos/whirlpool.png",
+      "category": "Washing machine",
+      "model": "30344",
+      "name": "Whirlpool ACE XL 11 kg semi-automatic washing machine with Dynamix detergent dispenser",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/whirlpool-11kg-semi-automatic-washing-machine-with-dynamix-detergent-dispenser-ace-xl-30344/22127",
+      "shortName": "11 kg ACE XL semi-automatic washer",
+      "summary": "Lift the wash lid to see the 3D Turbo impeller and the Dynamix detergent dispenser, lift the spin lid to see the dryer, then place it in your home at its real size.",
+      "arTip": "Tap the wash lid or the spin lid to open it",
+      "glb": "/models/whirlpool-30344.glb",
+      "thumb": "/photos/whirlpool-30344/0.jpg",
+      "photos": [
+        "/photos/whirlpool-30344/0.jpg",
+        "/photos/whirlpool-30344/1.jpg",
+        "/photos/whirlpool-30344/2.jpg",
+        "/photos/whirlpool-30344/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-24deg 66deg 118%",
+      "finishes": [
+        {
+          "name": "Graphite Grey",
+          "swatchColor": "#555557",
+          "usdz": "/models/usdz/whirlpool-30344-graphite-grey.usdz",
+          "itemCode": "30344",
+          "code": "30344"
+        }
+      ],
+      "parts": [
+        {
+          "key": "wash",
+          "label": "wash lid",
+          "node": "WashLid",
+          "axis": "z",
+          "angle": 100,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.415,
+                0.889,
+                -0.229
+              ],
+              [
+                0.065,
+                0.915,
+                0.25
+              ]
+            ],
+            "open": [
+              [
+                -0.525,
+                0.887,
+                -0.229
+              ],
+              [
+                -0.417,
+                1.364,
+                0.25
+              ]
+            ]
+          }
+        },
+        {
+          "key": "spin",
+          "label": "spin lid",
+          "node": "SpinLid",
+          "axis": "x",
+          "angle": -90,
+          "hint": false,
+          "zone": {
+            "closed": [
+              [
+                0.096,
+                0.868,
+                -0.138
+              ],
+              [
+                0.437,
+                0.885,
+                0.271
+              ]
+            ],
+            "open": [
+              [
+                0.096,
+                0.884,
+                -0.139
+              ],
+              [
+                0.437,
+                1.293,
+                -0.122
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "94 cm",
+        "h": "95.6 cm",
+        "d": "57 cm"
+      },
+      "sizeNote": "94 cm wide with the handles, 95.6 cm to the top of the controls; with the spin lid up it is about 130 cm",
+      "specs": [
+        [
+          "Capacity",
+          "11 kg"
+        ],
+        [
+          "Type",
+          "Semi-automatic top load, twin tub"
+        ],
+        [
+          "Energy rating",
+          "5 star, 0.0103 kWh/kg/cycle (energy label)"
+        ],
+        [
+          "Spin speed",
+          "Up to 1400 rpm"
+        ],
+        [
+          "Programmes",
+          "5: Delicate, Normal, Normal Plus, Heavy, Stainwash and Hard Water Wash"
+        ],
+        [
+          "Stains",
+          "Removes up to 10 tough stains"
+        ],
+        [
+          "Spin time",
+          "Up to 5 minutes"
+        ],
+        [
+          "Technology",
+          "Dynamix detergent dispenser, 3D Scrub, 3D Turbo impeller, 3D lint filter, Hard Water Wash"
+        ],
+        [
+          "Extras",
+          "Auto Restart, end of cycle buzzer, rat protection, large wheels, shockproof and waterproof control panel"
+        ],
+        [
+          "Tub",
+          "Plastic"
+        ],
+        [
+          "Power",
+          "490 W, 220-240 V, 50 Hz"
+        ],
+        [
+          "Weight",
+          "33 kg"
+        ],
+        [
+          "Colour",
+          "Graphite Grey"
+        ],
+        [
+          "Warranty",
+          "4 years comprehensive, 10 years on the wash motor and prime mover, 5 years on the spin motor"
+        ]
+      ],
+      "source": "https://india.whirlpool.in/11kg-semi-automatic-with-dynamix-detergent-dispenser---ace-xl/p",
+      "hotspots": [
+        {
+          "title": "Zero Detergent Patches",
+          "text": "Hydrodynamic fins vigorously mix the detergent with water, ensuring no detergent coagulation and, hence, offering a supreme wash experience resulting in zero detergent patches.",
+          "pos": [
+            -0.175,
+            0.62,
+            -0.2
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "wash"
+        },
+        {
+          "title": "3D Turbo Impeller",
+          "text": "3D Turbo Impeller with rotary stem & 3D scrub pads provides perfect triple motion for clothes to remove dirt effectively.",
+          "pos": [
+            -0.175,
+            0.37,
+            0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "show": "wash"
+        },
+        {
+          "title": "Waterproof & shockproof control panel",
+          "text": "The control panel has been smartly designed to prevent water from seeping inside. The machine can be placed anywhere without worrying about water damage.",
+          "pos": [
+            0.3,
+            0.92,
+            -0.19
+          ],
+          "normal": [
+            0,
+            0.89,
+            0.45
+          ],
+          "show": "always"
+        },
+        {
+          "title": "Large wheel",
+          "text": "Fitted with big wheels so that you can easily move the machine around making it more robust and stable.",
+          "pos": [
+            0.31,
+            0.065,
+            0.22
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "always"
+        }
+      ]
+    },
+    {
       "id": "lg-dfb532fp",
       "brand": "LG",
       "brandLogo": "/logos/lg.png",
