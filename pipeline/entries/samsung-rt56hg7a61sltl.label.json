@@ -1,0 +1,11 @@
+{
+ "node": "FreezerDoor",
+ "file": "samsung_rt56/bee_label_ez-clean-steel.png",
+ "width": 0.126,
+ "cx": 0.8246,
+ "top": 0.105,
+ "finishes": {
+  "Black DOI": "samsung_rt56/bee_label_black-doi.png"
+ },
+ "note": "Samsung's own label images for RT56HG7A61SLTL and, for Black DOI, RT56HG7A61B1TL (gallery, 2026-28 series, 1 star, 306 units a year, 530 L), cut out at about 5 px per mm. Placed where Samsung's front photo shows it: the freezer door's upper right, 126 x 232 mm, its middle 650 mm from the door's left (handle) edge and its top 105 mm below the door's top."
+}

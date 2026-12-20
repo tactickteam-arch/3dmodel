@@ -27044,6 +27044,329 @@
       }
     },
     {
+      "id": "samsung-rt56hg7a61sltl",
+      "brand": "Samsung",
+      "brandLogo": "/logos/samsung.png",
+      "category": "Refrigerator",
+      "model": "RT56HG7A61SLTL",
+      "name": "Samsung 530 L double-door refrigerator with Bespoke AI",
+      "shortName": "530 L Bespoke AI refrigerator",
+      "summary": "Open the freezer and the fridge one at a time, slide out the shelves, pick its colour, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/samsung-rt56hg7a61sltl.glb",
+      "thumb": "/photos/samsung-rt56hg7a61sltl/0.jpg",
+      "photos": [
+        "/photos/samsung-rt56hg7a61sltl/0.jpg",
+        "/photos/samsung-rt56hg7a61sltl/1.jpg",
+        "/photos/samsung-rt56hg7a61sltl/2.jpg",
+        "/photos/samsung-rt56hg7a61sltl/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 122%",
+      "finishes": [
+        {
+          "name": "EZ Clean Steel",
+          "swatchColor": "#8f9296",
+          "usdz": "/models/usdz/samsung-rt56hg7a61sltl-ez-clean-steel.usdz",
+          "variant": "EZ Clean Steel",
+          "code": "RT56HG7A61SLTL",
+          "itemCode": "RT56HG7A61SLTL"
+        },
+        {
+          "name": "Black DOI",
+          "swatchColor": "#313235",
+          "usdz": "/models/usdz/samsung-rt56hg7a61sltl-black-doi.usdz",
+          "variant": "Black DOI",
+          "code": "RT56HG7A61B1TL"
+        }
+      ],
+      "parts": [
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 115,
+          "zone": {
+            "closed": [
+              [
+                -0.395,
+                1.283,
+                0.211
+              ],
+              [
+                0.395,
+                1.855,
+                0.363
+              ]
+            ],
+            "open": [
+              [
+                0.331,
+                1.283,
+                0.291
+              ],
+              [
+                0.773,
+                1.855,
+                1.027
+              ]
+            ]
+          }
+        },
+        {
+          "key": "icemaker",
+          "label": "ice tray",
+          "node": "IceMaker",
+          "slide": [
+            0,
+            0,
+            0.12
+          ],
+          "needs": "freezer",
+          "zone": {
+            "closed": [
+              [
+                -0.304,
+                1.325,
+                -0.034
+              ],
+              [
+                -0.133,
+                1.494,
+                0.175
+              ]
+            ],
+            "open": [
+              [
+                -0.304,
+                1.325,
+                0.086
+              ],
+              [
+                -0.133,
+                1.494,
+                0.295
+              ]
+            ]
+          }
+        },
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 120,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.395,
+                0.058,
+                0.196
+              ],
+              [
+                0.395,
+                1.276,
+                0.363
+              ]
+            ],
+            "open": [
+              [
+                0.327,
+                0.058,
+                0.288
+              ],
+              [
+                0.832,
+                1.276,
+                0.997
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            -0.006,
+            0,
+            0.64
+          ],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.355,
+                0.09,
+                -0.326
+              ],
+              [
+                0.355,
+                1.048,
+                0.194
+              ]
+            ],
+            "open": [
+              [
+                -0.361,
+                0.09,
+                0.314
+              ],
+              [
+                0.349,
+                1.048,
+                0.834
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "79 cm",
+        "h": "185.5 cm",
+        "d": "72.5 cm"
+      },
+      "sizeNote": "Samsung's manual lists 144.7 cm total depth and 114 cm total width with the doors open (freezer 115°, fridge 120°)",
+      "specs": [
+        [
+          "Total capacity",
+          "530 L (fridge 404 L, freezer 126 L)"
+        ],
+        [
+          "Type",
+          "Frost free, double door"
+        ],
+        [
+          "Convertible",
+          "5-in-1"
+        ],
+        [
+          "Energy rating",
+          "1 star, 306 units a year"
+        ],
+        [
+          "Compressor",
+          "Digital Inverter"
+        ],
+        [
+          "Cooling",
+          "Twin Cooling Plus, Multi Flow"
+        ],
+        [
+          "Smart features",
+          "Wi-Fi, SmartThings, AI Energy Mode"
+        ],
+        [
+          "Shelves",
+          "3 (fridge, one of them Easy Slide), 1 plastic (freezer)"
+        ],
+        [
+          "Door pockets",
+          "5 (fridge), 2 (freezer)"
+        ],
+        [
+          "Drawers",
+          "2 vegetable drawers"
+        ],
+        [
+          "Extras",
+          "Twist ice maker, Active Fresh Filter, Fresh Room, deodorizer"
+        ],
+        [
+          "Handle",
+          "Recessed"
+        ],
+        [
+          "Colours",
+          "EZ Clean Steel, Black DOI"
+        ],
+        [
+          "Weight",
+          "86 kg"
+        ],
+        [
+          "Warranty",
+          "1 year product, 10 years compressor"
+        ]
+      ],
+      "source": "https://www.samsung.com/in/refrigerators/double-door/rt7300d-smartthings-ai-energy-mode-double-door-refrigerator-with-bespoke-ai-530l-silver-rt56hg7a61sltl/",
+      "hotspots": [
+        {
+          "title": "Convertible 5-in-1",
+          "text": "Using Twin Cooling technology, the Convertible 5-in-1 feature lets you switch between 5 smart modes, so the freezer can become a fridge.",
+          "pos": [
+            -0.2,
+            1.62,
+            0.3625
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!freezer"
+        },
+        {
+          "title": "SmartThings with Wi-Fi",
+          "text": "Control the cooling mode, change the temperature and get alerts if the door is left open, from the SmartThings app.",
+          "pos": [
+            -0.2,
+            0.95,
+            0.3625
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!fridge"
+        },
+        {
+          "title": "Twin Cooling Plus",
+          "text": "Independent evaporators, fans and vents in the fridge and freezer keep food moist and stop odours mixing between them.",
+          "pos": [
+            0.002,
+            1.714,
+            -0.3165
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "freezer"
+        },
+        {
+          "title": "Active Fresh Filter",
+          "text": "Built-in Active Fresh Filter eliminates bacteria and keeps the inside air fresh and purified.",
+          "pos": [
+            0.254,
+            0.604,
+            -0.3085
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        }
+      ],
+      "fit": {
+        "front": 72,
+        "sides": 5,
+        "back": 5,
+        "note": "From Samsung's user manual for this model: at least 5 cm at each side, more than 5 cm behind it, and 144.7 cm of depth in total with the doors open (they open to 115° for the freezer and 120° for the fridge)."
+      }
+    },
+    {
       "id": "bluestar-ia318exu",
       "brand": "Blue Star",
       "brandLogo": "/logos/bluestar.png",
