@@ -1,0 +1,296 @@
+{
+  "products": [
+    {
+      "id": "godrej-ws-edge-rio-100-5-0",
+      "brand": "Godrej",
+      "brandLogo": "/logos/godrej.png",
+      "category": "Washing machine",
+      "model": "WS EDGE RIO 100 5.0",
+      "name": "Godrej Edge Rio 10 kg semi-automatic washing machine",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/godrej-10-kg-5-star-semi-automatic-top-load-washing-machine-slate-grey-ws-edge-rio-100-5-0/21658",
+      "shortName": "10 kg Edge Rio semi-automatic washer",
+      "summary": "Lift the wash lid to look at the Penta Roto impeller, lift the spin lid and its inner lid to see the spin tub, then place it in your home at its real size.",
+      "arTip": "Tap the wash lid or the spin lid to open it",
+      "glb": "/models/godrej-ws-edge-rio-100-5-0.glb",
+      "thumb": "/photos/godrej-ws-edge-rio-100-5-0/0.jpg",
+      "photos": [
+        "/photos/godrej-ws-edge-rio-100-5-0/0.jpg",
+        "/photos/godrej-ws-edge-rio-100-5-0/1.jpg",
+        "/photos/godrej-ws-edge-rio-100-5-0/2.jpg",
+        "/photos/godrej-ws-edge-rio-100-5-0/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-28deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Slate Grey",
+          "swatchColor": "#404042",
+          "usdz": "/models/usdz/godrej-ws-edge-rio-100-5-0-slate-grey.usdz",
+          "itemCode": "WS EDGE RIO 100 5.0",
+          "code": "WS EDGE RIO 100 5.0"
+        }
+      ],
+      "parts": [
+        {
+          "key": "wash",
+          "label": "wash lid",
+          "node": "WashLid",
+          "axis": "x",
+          "angle": -100,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.44,
+                0.936,
+                -0.1
+              ],
+              [
+                0.052,
+                0.974,
+                0.284
+              ]
+            ],
+            "open": [
+              [
+                -0.44,
+                0.939,
+                -0.194
+              ],
+              [
+                0.052,
+                1.322,
+                -0.093
+              ]
+            ]
+          }
+        },
+        {
+          "key": "spin",
+          "label": "spin lid",
+          "node": "SpinLid",
+          "axis": "x",
+          "angle": -100,
+          "hint": false,
+          "zone": {
+            "closed": [
+              [
+                0.058,
+                0.936,
+                -0.1
+              ],
+              [
+                0.44,
+                0.974,
+                0.284
+              ]
+            ],
+            "open": [
+              [
+                0.058,
+                0.939,
+                -0.194
+              ],
+              [
+                0.44,
+                1.322,
+                -0.093
+              ]
+            ]
+          }
+        },
+        {
+          "key": "inner",
+          "label": "spin tub inner lid",
+          "node": "SpinCover",
+          "axis": "x",
+          "angle": -100,
+          "hint": false,
+          "needs": "spin",
+          "zone": {
+            "closed": [
+              [
+                0.104,
+                0.931,
+                -0.046
+              ],
+              [
+                0.386,
+                0.94,
+                0.254
+              ]
+            ],
+            "open": [
+              [
+                0.104,
+                0.93,
+                -0.102
+              ],
+              [
+                0.386,
+                1.226,
+                -0.046
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "92 cm",
+        "h": "106 cm",
+        "d": "56.5 cm"
+      },
+      "sizeNote": "Godrej gives 106 cm high, 92 cm wide and 56.5 cm deep; with the lids up it is about 150 cm",
+      "specs": [
+        [
+          "Model",
+          "WS EDGE RIO 100 5.0 TB3 SLGR"
+        ],
+        [
+          "Capacity",
+          "10 kg"
+        ],
+        [
+          "Type",
+          "Semi-automatic top load, twin tub"
+        ],
+        [
+          "Energy rating",
+          "5 star"
+        ],
+        [
+          "Wash technology",
+          "Penta Roto Impeller"
+        ],
+        [
+          "Wash motor",
+          "500 W"
+        ],
+        [
+          "Spin motor",
+          "1440 rpm"
+        ],
+        [
+          "Wash programmes",
+          "3: Gentle, Regular and Strong"
+        ],
+        [
+          "Wash timer",
+          "35 min"
+        ],
+        [
+          "Spin timer",
+          "10 min"
+        ],
+        [
+          "Controls",
+          "5 knobs: wash timer, programmes, drain selection and spin timer"
+        ],
+        [
+          "Features",
+          "Active Soak, spin shower, buzzer, memory backup, water level indicator"
+        ],
+        [
+          "Lids",
+          "Toughened glass wash and spin lids, soft close"
+        ],
+        [
+          "Control panel",
+          "Water-protected, at the back"
+        ],
+        [
+          "Lint filters",
+          "2 cartridge lint filters"
+        ],
+        [
+          "Castors",
+          "Yes"
+        ],
+        [
+          "Body",
+          "Rust-proof polypropylene"
+        ],
+        [
+          "Weight",
+          "29.6 kg"
+        ],
+        [
+          "Colour",
+          "Slate Grey"
+        ],
+        [
+          "In the box",
+          "Drain hose with clamp, inlet hose, user manual, warranty card, rat mesh"
+        ],
+        [
+          "Warranty",
+          "5 years comprehensive and 10 years on the wash motor"
+        ]
+      ],
+      "source": "https://www.godrejenterprises.com/home-appliances/washing-machines/semi-automatic/p/ws-edge-rio-100-5-0-tb-3-slgr",
+      "hotspots": [
+        {
+          "title": "Penta Roto Impeller",
+          "text": "Spotless cleaning: 5-star semi-automatic washer with aqua power pulsator and 1440 RPM spin motor.",
+          "pos": [
+            -0.22,
+            0.51,
+            0.095
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "show": "wash"
+        },
+        {
+          "title": "Toughened glass lids",
+          "text": "Toughened glass adds to the aesthetics. It is scratch-proof and heat and impact-resistant, making it durable.",
+          "pos": [
+            -0.2,
+            0.975,
+            0.2
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "show": "!wash"
+        },
+        {
+          "title": "Soft close lid",
+          "text": "The lid gently closes, to protect you from injuries.",
+          "pos": [
+            0.25,
+            0.975,
+            0.2
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "show": "!spin"
+        },
+        {
+          "title": "Water-protected rear control panel",
+          "text": "Control panel is located at the back, so that the clothes can be removed easily, without worrying about getting the panel wet.",
+          "pos": [
+            0,
+            1.02,
+            -0.2
+          ],
+          "normal": [
+            0,
+            0.6,
+            0.8
+          ],
+          "show": "always"
+        }
+      ]
+    }
+  ]
+}
