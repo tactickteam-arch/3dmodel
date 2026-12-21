@@ -47598,6 +47598,205 @@
       }
     },
     {
+      "id": "godrej-wteon-adr-70-5-0-fdun-gpgr",
+      "brand": "Godrej",
+      "brandLogo": "/logos/godrej.png",
+      "category": "Washing machine",
+      "model": "WTEON ADR+ 70 5.0 FDUN GPGR",
+      "name": "Godrej 7 kg 5 star fully automatic top-load washing machine, Graphite Grey",
+      "shortName": "Eon 7 kg top-load washer",
+      "summary": "Lift the toughened glass lid to see the stainless steel tub and the Turbo 6 pulsator, then place it in your home at its real size.",
+      "arTip": "Tap the lid to open it",
+      "glb": "/models/godrej-wteon-adr-70-5-0-fdun-gpgr.glb",
+      "thumb": "/photos/godrej-wteon-adr-70-5-0-fdun-gpgr/0.jpg",
+      "photos": [
+        "/photos/godrej-wteon-adr-70-5-0-fdun-gpgr/0.jpg",
+        "/photos/godrej-wteon-adr-70-5-0-fdun-gpgr/1.jpg",
+        "/photos/godrej-wteon-adr-70-5-0-fdun-gpgr/2.jpg",
+        "/photos/godrej-wteon-adr-70-5-0-fdun-gpgr/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Graphite Grey",
+          "swatchColor": "#373837",
+          "usdz": "/models/usdz/godrej-wteon-adr-70-5-0-fdun-gpgr-graphite-grey.usdz",
+          "code": "WTEON ADR 70 5.0 PFDTN GPGR",
+          "altCodes": [
+            "WTEON ADR+ 70 5.0",
+            "WTEON ADR+ 70 5.0 FD",
+            "WTEON ADR+ 70 5.0 FDUN GPGR"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "key": "lid",
+          "label": "lid",
+          "node": "Lid",
+          "axis": "x",
+          "angle": -95,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.25,
+                0.877,
+                -0.271
+              ],
+              [
+                0.25,
+                0.91,
+                0.12
+              ]
+            ],
+            "open": [
+              [
+                -0.25,
+                0.876,
+                -0.327
+              ],
+              [
+                0.25,
+                1.266,
+                -0.26
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "56.5 cm",
+        "h": "91 cm",
+        "d": "56.5 cm"
+      },
+      "sizeNote": "Sangeetha's listing gives 56.5 × 56.5 × 91 cm (W × D × H); Godrej shows no page for this code. Body 91 cm tall to the top of the closed lid; with the lid open it is about 120 cm",
+      "specs": [
+        [
+          "Capacity",
+          "7 kg"
+        ],
+        [
+          "Type",
+          "Fully automatic top load"
+        ],
+        [
+          "Energy rating",
+          "5 star, 0.0124 kWh/kg/cycle"
+        ],
+        [
+          "Spin speed",
+          "800 rpm"
+        ],
+        [
+          "Technology",
+          "Pulsator wash, Zero Pressure Technology"
+        ],
+        [
+          "Wash programmes",
+          "9 wash modes"
+        ],
+        [
+          "Tub",
+          "Stainless steel"
+        ],
+        [
+          "Water consumption",
+          "23 L"
+        ],
+        [
+          "Display",
+          "Digital display"
+        ],
+        [
+          "Lid",
+          "Soft shut, toughened glass"
+        ],
+        [
+          "Extras",
+          "Rat mesh"
+        ],
+        [
+          "Colour",
+          "Graphite Grey"
+        ],
+        [
+          "Weight",
+          "29.5 kg"
+        ],
+        [
+          "Warranty",
+          "5 years free comprehensive warranty (conditions apply)"
+        ]
+      ],
+      "source": "https://www.sangeetha.com/product-details/godrej-7-kg-5-star-fully-automatic-top-load-washing-machine-wteon-adr-70-5-0/21653",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/godrej-7-kg-5-star-fully-automatic-top-load-washing-machine-wteon-adr-70-5-0/21653",
+      "hotspots": [
+        {
+          "title": "Pulsator Wash Technology",
+          "text": "Provides effective washing action for everyday fabrics.",
+          "pos": [
+            0,
+            0.418,
+            0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "show": "lid"
+        },
+        {
+          "title": "Stainless Steel Tub",
+          "text": "Durable tub construction for regular washing use.",
+          "pos": [
+            0.183,
+            0.62,
+            0
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ],
+          "show": "lid"
+        },
+        {
+          "title": "Digital Display",
+          "text": "Provides convenient visibility of washing settings and operation.",
+          "pos": [
+            -0.075,
+            0.865,
+            0.208
+          ],
+          "normal": [
+            0,
+            0.945,
+            0.327
+          ],
+          "show": "always"
+        },
+        {
+          "title": "Zero Pressure Technology",
+          "text": "Designed to deliver smooth washing even under low water pressure.",
+          "pos": [
+            0.047,
+            0.837,
+            -0.2935
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "show": "always"
+        }
+      ]
+    },
+    {
       "id": "lg-dfb532fp",
       "brand": "LG",
       "brandLogo": "/logos/lg.png",
