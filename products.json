@@ -48471,6 +48471,201 @@
       ]
     },
     {
+      "id": "lloyd-glwt705etrmb",
+      "brand": "Lloyd",
+      "brandLogo": "/logos/lloyd.png",
+      "category": "Washing machine",
+      "model": "GLWT705ETRMB",
+      "name": "Lloyd Estello Executive 7 kg top-load washing machine",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/lloyd-estello-executive-fully-automatic-top-load-7-0-kg-washing-machine-glwt705etrmb/21241",
+      "shortName": "7 kg Estello Executive top-load washer",
+      "summary": "Lift the soft-closing glass lid, look into the steel drum at the pulsator, read the control strip, then place it in your home at its real size.",
+      "arTip": "Tap the lid to open it",
+      "glb": "/models/lloyd-glwt705etrmb.glb",
+      "thumb": "/photos/lloyd-glwt705etrmb/0.jpg",
+      "photos": [
+        "/photos/lloyd-glwt705etrmb/0.jpg",
+        "/photos/lloyd-glwt705etrmb/1.jpg",
+        "/photos/lloyd-glwt705etrmb/2.jpg",
+        "/photos/lloyd-glwt705etrmb/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Tinted Black",
+          "swatchColor": "#2c2d2a",
+          "usdz": "/models/usdz/lloyd-glwt705etrmb-tinted-black.usdz",
+          "itemCode": "GLWT705ETRMB",
+          "code": "GLWT705ETRMB"
+        }
+      ],
+      "parts": [
+        {
+          "key": "lid",
+          "label": "lid",
+          "node": "Lid",
+          "axis": "x",
+          "angle": -105,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.252,
+                0.834,
+                -0.249
+              ],
+              [
+                0.252,
+                0.896,
+                0.216
+              ]
+            ],
+            "open": [
+              [
+                -0.252,
+                0.879,
+                -0.382
+              ],
+              [
+                0.252,
+                1.342,
+                -0.202
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54.2 cm",
+        "h": "93 cm",
+        "d": "55.2 cm"
+      },
+      "sizeNote": "Body only, 93 cm tall. Lloyd shows only one picture of this model, so the sides, back, lid-open view and inside follow Lloyd's Neo Executive and Estello+ H top-loads; the control strip is drawn from a small picture, and words it doesn't show clearly are left off",
+      "specs": [
+        [
+          "Capacity",
+          "7.0 kg"
+        ],
+        [
+          "Type",
+          "Fully automatic top load"
+        ],
+        [
+          "Energy rating",
+          "5 star, 0.0107 kWh/kg/cycle"
+        ],
+        [
+          "Wash motor",
+          "350 W"
+        ],
+        [
+          "Spin speed",
+          "700 rpm"
+        ],
+        [
+          "Programmes",
+          "10: Normal, Drum Clean, Wrinkle Free Wash, Energy Saver, Swift Wash, Mix, Stain Remover, Heavy, Dry Only, Delicate"
+        ],
+        [
+          "Water levels",
+          "8"
+        ],
+        [
+          "Technology",
+          "8 i-Sense, 1 Touch Spin, child lock"
+        ],
+        [
+          "Drum",
+          "Steel drum"
+        ],
+        [
+          "Lid",
+          "Toughened glass, tinted black"
+        ],
+        [
+          "Display",
+          "LED, memory backup"
+        ],
+        [
+          "Body",
+          "Metal"
+        ],
+        [
+          "Power",
+          "230 V, 50 Hz"
+        ],
+        [
+          "Warranty",
+          "10 years on the motor"
+        ]
+      ],
+      "source": "https://havells.com/estello-executive-fully-automatic-top-load-70-kg-glwt705etrmb.html",
+      "hotspots": [
+        {
+          "title": "8 i-Sense Technology",
+          "text": "Activates automated features and in-built sensors for the best performance.",
+          "pos": [
+            0.16,
+            0.8284,
+            0.2447
+          ],
+          "normal": [
+            0,
+            0.813,
+            0.582
+          ],
+          "show": "always"
+        },
+        {
+          "title": "10 Wash Programs",
+          "text": "A variety of wash programs helps in cleaning different types of fabrics efficiently.",
+          "pos": [
+            -0.16,
+            0.8284,
+            0.2447
+          ],
+          "normal": [
+            0,
+            0.813,
+            0.582
+          ],
+          "show": "always"
+        },
+        {
+          "title": "1 Touch Spin",
+          "text": "Easy to use: helps in removing moisture from laundry.",
+          "pos": [
+            0,
+            0.8284,
+            0.2447
+          ],
+          "normal": [
+            0,
+            0.813,
+            0.582
+          ],
+          "show": "always"
+        },
+        {
+          "title": "Toughened glass lid",
+          "text": "This aesthetically designed toughened glass lid is durable, with a transparent look.",
+          "pos": [
+            -0.16,
+            0.8995,
+            0.026
+          ],
+          "normal": [
+            0,
+            0.987,
+            0.164
+          ],
+          "show": "!lid"
+        }
+      ]
+    },
+    {
       "id": "lg-dfb532fp",
       "brand": "LG",
       "brandLogo": "/logos/lg.png",
