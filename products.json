@@ -29965,6 +29965,330 @@
       ]
     },
     {
+      "id": "whirlpool-73638",
+      "brand": "Whirlpool",
+      "brandLogo": "/logos/whirlpool.png",
+      "category": "Refrigerator",
+      "model": "73638",
+      "name": "Whirlpool Icemagic Powercool 192 L 5 star inverter single-door refrigerator with base drawer, Radiant Steel",
+      "shortName": "192 L Icemagic Powercool refrigerator",
+      "summary": "Open the door, the freezer flap and the base drawer, slide out the trays, then stand it in your kitchen at its real size.",
+      "arTip": "Tap the door to open it",
+      "glb": "/models/whirlpool-73638.glb",
+      "thumb": "/photos/whirlpool-73638/0.jpg",
+      "photos": [
+        "/photos/whirlpool-73638/0.jpg",
+        "/photos/whirlpool-73638/1.jpg",
+        "/photos/whirlpool-73638/2.jpg",
+        "/photos/whirlpool-73638/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 118%",
+      "finishes": [
+        {
+          "name": "Radiant Steel",
+          "swatchColor": "#8d9195",
+          "variant": "Radiant Steel",
+          "usdz": "/models/usdz/whirlpool-73638-radiant-steel.usdz",
+          "itemCode": "73638",
+          "code": "73638"
+        },
+        {
+          "name": "Wine Blossom",
+          "swatchColor": "#6a1c2c",
+          "variant": "Wine Blossom",
+          "usdz": "/models/usdz/whirlpool-73638-wine-blossom.usdz",
+          "code": "73640"
+        },
+        {
+          "name": "Purple Blossom",
+          "swatchColor": "#3a1f5c",
+          "variant": "Purple Blossom",
+          "usdz": "/models/usdz/whirlpool-73638-purple-blossom.usdz",
+          "code": "73796"
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 115,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.267,
+                0.16,
+                0.141
+              ],
+              [
+                0.267,
+                1.36,
+                0.31
+              ]
+            ],
+            "open": [
+              [
+                0.183,
+                0.16,
+                0.237
+              ],
+              [
+                0.538,
+                1.36,
+                0.745
+              ]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerFlap",
+          "axis": "y",
+          "angle": -90,
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.202,
+                1.095,
+                0.035
+              ],
+              [
+                0.192,
+                1.274,
+                0.047
+              ]
+            ],
+            "open": [
+              [
+                -0.214,
+                1.095,
+                0.035
+              ],
+              [
+                -0.201,
+                1.274,
+                0.429
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            0,
+            0,
+            0.25
+          ],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.233,
+                0.205,
+                -0.263
+              ],
+              [
+                0.233,
+                1.04,
+                0.136
+              ]
+            ],
+            "open": [
+              [
+                -0.233,
+                0.205,
+                -0.013
+              ],
+              [
+                0.233,
+                1.04,
+                0.386
+              ]
+            ]
+          }
+        },
+        {
+          "key": "drawer",
+          "label": "base drawer",
+          "node": "BaseDrawer",
+          "slide": [
+            0,
+            0,
+            0.25
+          ],
+          "zone": {
+            "closed": [
+              [
+                -0.222,
+                0.023,
+                -0.156
+              ],
+              [
+                0.222,
+                0.144,
+                0.302
+              ]
+            ],
+            "open": [
+              [
+                -0.222,
+                0.023,
+                0.094
+              ],
+              [
+                0.222,
+                0.144,
+                0.552
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54.3 cm",
+        "h": "136 cm",
+        "d": "62 cm"
+      },
+      "sizeNote": "Whirlpool gives 54.3 × 136 × 62 cm (W × H × D, without box) for this 192 L 5 star body on its Wine Blossom and Purple Blossom pages and publishes no door swing or clearances. It shows no page of its own for the Radiant Steel code, so that colour follows the same body",
+      "specs": [
+        [
+          "Total capacity",
+          "192 L"
+        ],
+        [
+          "Type",
+          "Direct cool, single door, base drawer"
+        ],
+        [
+          "Defrost",
+          "Manual"
+        ],
+        [
+          "Energy rating",
+          "5 star, 116 units a year (BEE label 2026-28)"
+        ],
+        [
+          "Compressor",
+          "IntelliSense inverter, auto-connects to a home inverter"
+        ],
+        [
+          "Cooling",
+          "Insulated Capillary Technology, laminar air flow, up to 12 hours of cooling retention"
+        ],
+        [
+          "Shelves",
+          "Toughened glass: 2 in the fridge, 2 in the freezer"
+        ],
+        [
+          "Door storage",
+          "Door pocket, egg tray"
+        ],
+        [
+          "Storage",
+          "Large vegetable crisper with a honeycomb moisture-lock cover"
+        ],
+        [
+          "Light",
+          "Bulb"
+        ],
+        [
+          "Voltage",
+          "95-300 V, no stabiliser needed"
+        ],
+        [
+          "In the box",
+          "1 egg tray, 1 ice tray, manual, key"
+        ],
+        [
+          "Model on the energy label",
+          "DAS19256ITIMC (Wine Blossom and Purple Blossom)"
+        ],
+        [
+          "Weight",
+          "38.4 kg"
+        ],
+        [
+          "Warranty",
+          "1 year on the product, 10 years on the compressor"
+        ]
+      ],
+      "source": "https://india.whirlpool.in/icemagic-powercool-192l-5-inverter-star-single-door-refrigerator-with-base-drawer-wine-blossom-y/p",
+      "hotspots": [
+        {
+          "title": "Number 1 in ice-making",
+          "text": "The advanced Insulated Capillary Technology and powerful compressor in Whirlpool refrigerators makes ice faster than any other products in its class - so that you are never short of ice.",
+          "pos": [
+            0.08,
+            1.2845,
+            0.038
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Honey comb moisture lock crisper cover",
+          "text": "Vegetable Crisper with Honey Comb Moisture Lock-in Technology maintains optimum moisture in your vegetables and keeps them fresher for longer.",
+          "pos": [
+            0.12,
+            0.3387,
+            0.137
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Up to 12 hours cooling retention even during power cut",
+          "text": "IceMagic range of refrigerators, powered by Insulated Capillary Technology ensured that cooling stays locked inside, retaining it for up to 12 Hours. This means, you can enjoy cold beverages even during long power cuts.",
+          "pos": [
+            0.1,
+            0.93,
+            0.3072
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!fridge"
+        },
+        {
+          "title": "Stabilizer free operation",
+          "text": "Whirlpool Refrigerators can stably operate even in high fluctuation of voltage (95V-300V) and do not require a separate stabilizer.",
+          "pos": [
+            0.1,
+            0.48,
+            0.3072
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!fridge"
+        }
+      ]
+    },
+    {
       "id": "bluestar-ia318exu",
       "brand": "Blue Star",
       "brandLogo": "/logos/bluestar.png",

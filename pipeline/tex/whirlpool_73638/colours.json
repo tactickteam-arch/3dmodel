@@ -1,0 +1,95 @@
+{
+ "finishes": {
+  "radiant_steel": {
+   "side": [
+    67,
+    67,
+    67
+   ],
+   "stand": [
+    105,
+    105,
+    105
+   ],
+   "cap": [
+    106,
+    106,
+    106
+   ],
+   "capB": [
+    114,
+    114,
+    114
+   ],
+   "pocket": [
+    101,
+    101,
+    101
+   ]
+  },
+  "wine_blossom": {
+   "side": [
+    83,
+    40,
+    49
+   ],
+   "stand": [
+    79,
+    33,
+    43
+   ],
+   "cap": [
+    83,
+    29,
+    42
+   ],
+   "capB": [
+    37,
+    0,
+    10
+   ],
+   "pocket": [
+    66,
+    23,
+    33
+   ]
+  },
+  "purple_blossom": {
+   "side": [
+    70,
+    41,
+    64
+   ],
+   "stand": [
+    64,
+    33,
+    57
+   ],
+   "cap": [
+    71,
+    33,
+    64
+   ],
+   "capB": [
+    26,
+    9,
+    33
+   ],
+   "pocket": [
+    54,
+    23,
+    48
+   ]
+  }
+ },
+ "logo_aspect": 3.0,
+ "badge_aspect": 2.2963,
+ "prints": {
+  "print_fastice": 8.326,
+  "print_milkzone": 10.276,
+  "print_veggie": 13.701,
+  "print_easyrack": 10.368,
+  "print_bottlerack": 12.821,
+  "print_masalabin": 11.453
+ }
+}
