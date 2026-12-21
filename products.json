@@ -49563,6 +49563,278 @@
       ]
     },
     {
+      "id": "lloyd-glwf703tsggb",
+      "brand": "Lloyd",
+      "brandLogo": "/logos/lloyd.png",
+      "category": "Washing machine",
+      "model": "GLWF703TSGGB",
+      "name": "Lloyd Tru Slim 7 kg front-load washing machine with BLDC Inverter Motor, Hygiene + Steam and Boost Wash",
+      "shortName": "7 kg Tru Slim front-load washer",
+      "summary": "Open the door to see the drum, pull out the detergent drawer and open the service flap, then place it in your home at its real size.",
+      "arTip": "Tap the door, the drawer or the flap to open it",
+      "glb": "/models/lloyd-glwf703tsggb.glb",
+      "thumb": "/photos/lloyd-glwf703tsggb/0.jpg",
+      "photos": [
+        "/photos/lloyd-glwf703tsggb/0.jpg",
+        "/photos/lloyd-glwf703tsggb/1.jpg",
+        "/photos/lloyd-glwf703tsggb/2.jpg",
+        "/photos/lloyd-glwf703tsggb/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-26deg 76deg 118%",
+      "finishes": [
+        {
+          "name": "Grey",
+          "swatchColor": "#a8a6a6",
+          "usdz": "/models/usdz/lloyd-glwf703tsggb-grey.usdz",
+          "variant": "Grey",
+          "itemCode": "GLWF703TSGGB",
+          "code": "GLWF703TSGGB"
+        }
+      ],
+      "parts": [
+        {
+          "key": "drawer",
+          "label": "drawer",
+          "node": "Drawer",
+          "slide": [
+            0,
+            0,
+            0.19
+          ],
+          "zone": {
+            "closed": [
+              [
+                -0.296,
+                0.717,
+                -0.004
+              ],
+              [
+                -0.089,
+                0.75,
+                0.233
+              ]
+            ],
+            "open": [
+              [
+                -0.296,
+                0.717,
+                0.186
+              ],
+              [
+                -0.089,
+                0.75,
+                0.423
+              ]
+            ]
+          }
+        },
+        {
+          "key": "door",
+          "label": "door",
+          "node": "Door",
+          "axis": "y",
+          "angle": -150,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.253,
+                0.207,
+                0.146
+              ],
+              [
+                0.264,
+                0.711,
+                0.288
+              ]
+            ],
+            "open": [
+              [
+                -0.667,
+                0.207,
+                0.227
+              ],
+              [
+                -0.204,
+                0.711,
+                0.544
+              ]
+            ]
+          }
+        },
+        {
+          "key": "filter",
+          "label": "service flap",
+          "node": "FilterFlap",
+          "axis": "x",
+          "angle": 95,
+          "zone": {
+            "closed": [
+              [
+                0.08,
+                0.046,
+                0.228
+              ],
+              [
+                0.259,
+                0.145,
+                0.233
+              ]
+            ],
+            "open": [
+              [
+                0.08,
+                0.036,
+                0.233
+              ],
+              [
+                0.259,
+                0.049,
+                0.331
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "59.5 cm",
+        "h": "85 cm",
+        "d": "47 cm"
+      },
+      "sizeNote": "Lloyd gives 47 cm deep and does not say if that includes the door; here the door stands about 5 cm in front of it",
+      "specs": [
+        [
+          "Capacity",
+          "7 kg"
+        ],
+        [
+          "Type",
+          "Fully automatic front load"
+        ],
+        [
+          "Max spin",
+          "1200 rpm"
+        ],
+        [
+          "Motor",
+          "BLDC Inverter Motor, 10 year warranty on the motor"
+        ],
+        [
+          "Energy",
+          "3 star (BEE), 0.11 kWh/kg/cycle on its energy label"
+        ],
+        [
+          "Water",
+          "8.4 L/kg/cycle on its energy label"
+        ],
+        [
+          "Programmes",
+          "14 (My Cycle, Cotton, Synthetic, Mix, Baby Care, Sports, Jeans, Quick 45/15, Steam Treat, ECO 40-60, 20 °C, Wool, Spin Only, Drum Clean)"
+        ],
+        [
+          "Heater",
+          "2000 W"
+        ],
+        [
+          "Drum",
+          "Steel drum, 45.5 L, 51 cm tub"
+        ],
+        [
+          "Wash motor",
+          "390 W"
+        ],
+        [
+          "Controls",
+          "Touch panel with jog dial, LED display"
+        ],
+        [
+          "Door",
+          "Graphite black with chrome ring, hinged on the left, opens 150 degrees"
+        ],
+        [
+          "Body",
+          "Metal body"
+        ],
+        [
+          "Supply",
+          "230 V, 50 Hz"
+        ],
+        [
+          "Warranty",
+          "10 years on the motor"
+        ]
+      ],
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/lloyd-tru-slim-fully-automatic-front-load-7-0-kg-washing-machine-or-glwf703tsggb/21219",
+      "source": "https://havells.com/lloyd/tru-slim-fully-automatic-front-load-70-kg-glwf703tsggb.html",
+      "hotspots": [
+        {
+          "title": "Boost Wash",
+          "text": "Washing Machine reduces the time of Complete wash cycle.",
+          "pos": [
+            0.2,
+            0.768,
+            0.235
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "always"
+        },
+        {
+          "title": "Hygiene + Steam",
+          "text": "Water filled in before main washing program, and heat to generate the steam. Main advantage of Hygiene + Steam is to 99.99 % sterilize & deodorize the laundry.",
+          "pos": [
+            0.12,
+            0.8,
+            0.235
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "always"
+        },
+        {
+          "title": "BLDC Inverter Motor",
+          "text": "This durable, efficient & powerful motor adjusts the power consumption depending on the workload and also reduces the noise level and vibration.",
+          "pos": [
+            0.2975,
+            0.45,
+            -0.05
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "show": "always"
+        },
+        {
+          "title": "Touch Panel",
+          "text": "Easy to use premium water proof Control Panel with Jog Dial.",
+          "pos": [
+            0.2,
+            0.8,
+            0.235
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "always"
+        }
+      ],
+      "fit": {
+        "note": "Lloyd's pages publish no clearances: leave room in front to open the door and to pull out the drawer."
+      }
+    },
+    {
       "id": "lg-dfb532fp",
       "brand": "LG",
       "brandLogo": "/logos/lg.png",
