@@ -1,0 +1,174 @@
+{
+  "products": [
+    {
+      "id": "ifb-ifbff-291bibct",
+      "brand": "IFB",
+      "brandLogo": "/logos/ifb.png",
+      "category": "Refrigerator",
+      "model": "IFBFF-291BIBCT",
+      "name": "IFB Eco-Cool 241 L 2 star frost-free double-door refrigerator",
+      "shortName": "241 L Eco-Cool refrigerator",
+      "summary": "Open the freezer and the fridge one at a time, slide out the trays and the ice twister, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/ifb-ifbff-291bibct.glb",
+      "thumb": "/photos/ifb-ifbff-291bibct/0.jpg",
+      "photos": ["/photos/ifb-ifbff-291bibct/0.jpg", "/photos/ifb-ifbff-291bibct/1.jpg", "/photos/ifb-ifbff-291bibct/2.jpg", "/photos/ifb-ifbff-291bibct/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 130%",
+      "finishes": [
+        {
+          "name": "Coral Joy Blue",
+          "swatchColor": "#1b2542",
+          "variant": "Coral Joy Blue",
+          "usdz": "/models/usdz/ifb-ifbff-291bibct-coral-joy-blue.usdz",
+          "code": "IFBFF-291BIBCT",
+          "itemCode": "IFBFF-291BIBCT"
+        },
+        {
+          "name": "Grey Hairline",
+          "swatchColor": "#8e8f92",
+          "variant": "Grey Hairline",
+          "usdz": "/models/usdz/ifb-ifbff-291bibct-grey-hairline.usdz",
+          "code": "IFBFF-291BIBS",
+          "itemCode": "IFBFF-291BIBS"
+        }
+      ],
+      "parts": [
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 135,
+          "zone": {
+            "closed": [
+              [-0.295, 1.004, 0.194],
+              [0.297, 1.544, 0.336]
+            ],
+            "open": [
+              [0.258, 1.004, 0.25],
+              [0.751, 1.544, 0.743]
+            ]
+          }
+        },
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 135,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.295, 0.03, 0.168],
+              [0.297, 1.003, 0.335]
+            ],
+            "open": [
+              [0.228, 0.03, 0.25],
+              [0.751, 1.003, 0.773]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": ["Take out trays", "Put trays back"],
+          "node": "FridgeTrays",
+          "slide": [0, 0, 0.3],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [-0.252, 0.108, -0.266],
+              [0.252, 0.958, 0.161]
+            ],
+            "open": [
+              [-0.252, 0.108, 0.034],
+              [0.252, 0.958, 0.461]
+            ]
+          }
+        },
+        {
+          "key": "ice",
+          "label": "ice twister",
+          "text": ["Take out ice twister", "Put ice twister back"],
+          "node": "IceTwister",
+          "slide": [0, 0, 0.2],
+          "needs": "freezer",
+          "zone": {
+            "closed": [
+              [-0.191, 1.056, -0.028],
+              [-0.035, 1.174, 0.167]
+            ],
+            "open": [
+              [-0.191, 1.056, 0.172],
+              [-0.035, 1.174, 0.367]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "59.4 cm",
+        "h": "154.4 cm",
+        "d": "67.0 cm"
+      },
+      "sizeNote": "IFB gives 594 x 670 x 1544 mm (W x D x H); its manual gives the door opening to 135 degrees",
+      "fit": {
+        "front": 53,
+        "sides": 10,
+        "top": 25,
+        "back": 10,
+        "note": "IFB's 10-in-1 Convertible user manual: at least 100 mm from the left, right and back and 250 mm from the top. The door opens to 135 degrees; the manual's plan gives 1200 mm of depth with the door open, against 670 mm closed."
+      },
+      "specs": [
+        ["Total capacity", "241 L (gross 260 L)"],
+        ["Type", "Frost free, top-mount double door"],
+        ["Refrigerator and freezer", "Net 177 L fridge, net 64 L freezer"],
+        ["Energy rating", "2 star (BEE label 2026-28)"],
+        ["Compressor", "Inverter"],
+        ["Modes", "10-in-1 Convertible in Coral Joy Blue; 7-in-1 Multi Modes in Grey Hairline"],
+        ["Shelves", "1+2 toughened glass"],
+        ["Crisper", "Big crisper with Quadra cover and humidity control"],
+        ["Handle", "End cap pocket handle"],
+        ["Colour", "Coral Joy Blue (flower print) or Grey Hairline (Brush Grey)"],
+        ["Weight", "51 kg"],
+        ["Extras", "XL bottle bin, ice twister, lock and key"],
+        ["Refrigerant", "R600A"],
+        ["Light", "White LED bulb"],
+        ["Operating voltage", "100 V to 300 V, no stabilizer needed"],
+        ["Warranty", "4 year machine warranty and 10 year compressor warranty"]
+      ],
+      "source": "https://www.ifbappliances.com/ifbff-291bibct",
+      "hotspots": [
+        {
+          "title": "Surround Cool",
+          "text": "Additional air vents, one on either side of the refrigerator, along with the conventional rear vent, eliminate hotspots. Together, they deliver an even and powerful airflow to every corner of the refrigerator, keeping its contents perfectly cool, optimally fresh, and well preserved.",
+          "pos": [0, 0.817, -0.256],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "Toughened glass shelves",
+          "text": "Can withstand accidental bumps and impacts without breaking or cracking. Each shelf can hold up to 250 kg, so you can store the heaviest of vessels.",
+          "pos": [0.12, 0.661, 0.02],
+          "normal": [0, 1, 0],
+          "show": "fridge"
+        },
+        {
+          "title": "Moveable ice twister",
+          "text": "Release the ice from the ice tray into its container with an easy twist. Can easily be removed or repositioned when you need more room in the freezer.",
+          "pos": [-0.113, 1.175, 0.054],
+          "normal": [0, 1, 0],
+          "show": "freezer"
+        },
+        {
+          "title": "Thick insulation",
+          "text": "65 mm thick insulation retains cooling and freshness for longer. It also improves energy efficiency by reducing the workload on the compressor.",
+          "pos": [0.12, 0.695, 0.335],
+          "normal": [0, 0, 1],
+          "show": "!fridge"
+        }
+      ]
+    }
+  ]
+}

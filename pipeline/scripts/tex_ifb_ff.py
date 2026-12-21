@@ -37,6 +37,7 @@ MODELS = {
     "291s": dict(H=1544, logo=(274, 319, 110.0, 131.0), text=(502, 565, 511, 522)),
     "383": dict(H=1780, logo=(276.2, 319.1, 117.3, 132.2), text=(512.2, 564.5, 515.1, 520.5)),
 }
+GAIN_291C = 0.7
 FZ_H, FOOT = 540, 30                           # the freezer door is 540 mm from the top, the doors stop 30 mm above the floor
 
 
@@ -54,6 +55,9 @@ def door_textures(k):
     x0, x1, y0, y1 = m["text"]
     mask[int(y0 - 5):int(y1 + 5), int(x0 - 4):int(x1 + 4)] = 255
     fz = cv2.inpaint(fz, mask, 6, cv2.INPAINT_TELEA)
+    if k == "291c":    # the glass door's gloss lifts the dark navy about 2x in the viewers (IFB's photo reads 12-40): hold the print darker
+        fz = (fz.astype(np.float32) * GAIN_291C).clip(0, 255).astype(np.uint8)
+        fr = (fr.astype(np.float32) * GAIN_291C).clip(0, 255).astype(np.uint8)
     for name, a in (("fz", fz), ("fr", fr)):
         Image.fromarray(a).save(os.path.join(OUT, f"door_{name}_{k}.jpg"), quality=88, optimize=True)
     print("doors", k, fz.shape, fr.shape)
