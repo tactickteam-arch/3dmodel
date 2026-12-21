@@ -1,0 +1,5 @@
+Godrej Enterprises' own gallery pictures (static.godrejenterprises.com), 2754 x 3084 transparent:
+front_steel (Fossil Steel front, the 230 body), front_wine (Fusion Wine front, 230CN page), iso_wine / iso_steel (left 3/4),
+open_230 (230CN page, door open, empty), open_207 + loaded_207 (207CN page, door open, empty and stocked),
+rear (the rear picture on both CN pages: wire condenser and compressor bay), front_207_legs (207CN page, front on legs).
+Godrej shows no page for RD EMARVEL 207BN or 230DN: these are their closest siblings (private/research/godrej_emarvel/NOTES.md).

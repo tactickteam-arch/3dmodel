@@ -31224,6 +31224,267 @@
       ]
     },
     {
+      "id": "godrej-rd-emarvel-207bn",
+      "brand": "Godrej",
+      "brandLogo": "/logos/godrej.png",
+      "category": "Refrigerator",
+      "model": "RD EMARVEL 207BN",
+      "name": "Godrej Edge Marvel 184 L direct-cool single-door refrigerator, Steel",
+      "shortName": "184 L Edge Marvel single-door refrigerator",
+      "summary": "Open the door, slide out the shelves and the vegetable tray, then stand it in your kitchen at its real size.",
+      "arTip": "Tap the door to open it",
+      "glb": "/models/godrej-rd-emarvel-207bn.glb",
+      "thumb": "/photos/godrej-rd-emarvel-207bn/0.jpg",
+      "photos": [
+        "/photos/godrej-rd-emarvel-207bn/0.jpg",
+        "/photos/godrej-rd-emarvel-207bn/1.jpg",
+        "/photos/godrej-rd-emarvel-207bn/2.jpg",
+        "/photos/godrej-rd-emarvel-207bn/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 118%",
+      "finishes": [
+        {
+          "name": "Steel",
+          "swatchColor": "#46463f",
+          "code": "RD EMARVEL 207BN",
+          "usdz": "/models/usdz/godrej-rd-emarvel-207bn-steel.usdz",
+          "itemCode": "EMARVEL 207BN"
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 140,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.286,
+                0.053,
+                0.131
+              ],
+              [
+                0.287,
+                1.19,
+                0.332
+              ]
+            ],
+            "open": [
+              [
+                0.259,
+                0.053,
+                0.212
+              ],
+              [
+                0.764,
+                1.19,
+                0.684
+              ]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerFlap",
+          "axis": "y",
+          "angle": -90,
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.216,
+                0.907,
+                0.116
+              ],
+              [
+                0.239,
+                1.101,
+                0.13
+              ]
+            ],
+            "open": [
+              [
+                -0.224,
+                0.907,
+                0.122
+              ],
+              [
+                -0.21,
+                1.101,
+                0.577
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            0,
+            0,
+            0.3
+          ],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.25,
+                0.105,
+                -0.27
+              ],
+              [
+                0.25,
+                0.779,
+                0.127
+              ]
+            ],
+            "open": [
+              [
+                -0.25,
+                0.105,
+                0.03
+              ],
+              [
+                0.25,
+                0.779,
+                0.427
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "57.5 cm",
+        "h": "119 cm",
+        "d": "66.4 cm"
+      },
+      "sizeNote": "Godrej shows no page for this code. Size, body and inside follow its closest sibling, the 184 L Edge Marvel 207CN (1.19 m x 57.5 cm x 66.4 cm, H x W x D) and its open-door pictures; the Steel door is Godrej's Fossil Steel front fitted to that body. No clearances or open-door depth published",
+      "specs": [
+        [
+          "Total capacity",
+          "184 L"
+        ],
+        [
+          "Type",
+          "Direct cool, single door"
+        ],
+        [
+          "Shelves",
+          "Toughened glass"
+        ],
+        [
+          "Vegetable tray",
+          "16.4 litres, Jumbo"
+        ],
+        [
+          "Cooling",
+          "Turbo cooling technology"
+        ],
+        [
+          "Freshness",
+          "Up to 24 days with moisture control technology"
+        ],
+        [
+          "Insulation",
+          "54 mm thickest PUF"
+        ],
+        [
+          "Door",
+          "Seamless curved door design"
+        ],
+        [
+          "Refrigerant",
+          "R600a"
+        ],
+        [
+          "Compressor warranty",
+          "10 years"
+        ],
+        [
+          "Colour",
+          "Steel"
+        ],
+        [
+          "Energy rating",
+          "2 star, as in Sangeetha's product name"
+        ]
+      ],
+      "source": "https://www.godrejenterprises.com/home-appliances/refrigerators/single-door-direct-cool/p/rd-emarvel-207-cn-thf-fu-wn",
+      "hotspots": [
+        {
+          "title": "Seamless curved door design",
+          "text": "Presenting a modern and aesthetic curved door design that elevates the look of your kitchen.",
+          "pos": [
+            0,
+            0.654,
+            0.314
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!fridge"
+        },
+        {
+          "title": "Turbo cooling technology",
+          "text": "This technology ensures up to 10% faster ice making and up to 24% faster bottle cooling.",
+          "pos": [
+            0,
+            0.995,
+            0.1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Jumbo vegetable tray",
+          "text": "This 16.4 litres large vegetable tray not only accommodates all your veggies, but also keeps it farm fresh for longer.",
+          "pos": [
+            0,
+            0.2,
+            0.129
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Toughened glass shelves",
+          "text": "Made with toughened glass, each shelf has the strength to hold weight of up to 150 Kg.",
+          "pos": [
+            0.12,
+            0.691,
+            0.129
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        }
+      ]
+    },
+    {
       "id": "bluestar-ia318exu",
       "brand": "Blue Star",
       "brandLogo": "/logos/bluestar.png",
