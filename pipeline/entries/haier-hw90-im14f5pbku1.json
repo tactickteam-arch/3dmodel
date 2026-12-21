@@ -1,0 +1,120 @@
+{
+  "products": [
+    {
+      "id": "haier-hw90-im14f5pbku1",
+      "brand": "Haier",
+      "brandLogo": "/logos/haier.png",
+      "category": "Washing machine",
+      "model": "HW90-IM14F5PBKU1",
+      "name": "Haier F5 series 9 kg front-load washer with colour touch display",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/haier-9-kg-front-load-washing-machine-f5-series-hw90-im14f5pbku1/21270",
+      "shortName": "9 kg F5 front-load washer",
+      "summary": "Open the door to see the 525 mm drum and pull out the detergent drawer, then place it in your home at its real size.",
+      "arTip": "Tap the door or the drawer to open it",
+      "glb": "/models/haier-hw90-im14f5pbku1.glb",
+      "thumb": "/photos/haier-hw90-im14f5pbku1/0.jpg",
+      "photos": ["/photos/haier-hw90-im14f5pbku1/0.jpg", "/photos/haier-hw90-im14f5pbku1/1.jpg", "/photos/haier-hw90-im14f5pbku1/2.jpg", "/photos/haier-hw90-im14f5pbku1/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-26deg 76deg 118%",
+      "finishes": [
+        {
+          "name": "Black",
+          "swatchColor": "#2a2b2f",
+          "usdz": "/models/usdz/haier-hw90-im14f5pbku1-black.usdz",
+          "itemCode": "HW90-IM14F5PBKU1",
+          "code": "HW90-IM14F5PBKU1"
+        }
+      ],
+      "parts": [
+        {
+          "key": "drawer",
+          "label": "drawer",
+          "node": "Drawer",
+          "slide": [0, 0, 0.17],
+          "zone": {
+            "closed": [
+              [-0.294, 0.738, 0.03],
+              [-0.098, 0.847, 0.252]
+            ],
+            "open": [
+              [-0.294, 0.738, 0.2],
+              [-0.098, 0.847, 0.422]
+            ]
+          }
+        },
+        {
+          "key": "door",
+          "label": "door",
+          "node": "Door",
+          "axis": "y",
+          "angle": -110,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.27, 0.184, 0.16],
+              [0.266, 0.72, 0.27]
+            ],
+            "open": [
+              [-0.436, 0.184, 0.247],
+              [-0.178, 0.72, 0.757]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "60 cm",
+        "h": "85 cm",
+        "d": "50 cm"
+      },
+      "sizeNote": "50 cm deep, the door standing about 2 cm further out. ESTIMATED: Haier's pictures for this model are of its 10 kg sister, which looks deeper; the 50 cm Haier and Sangeetha publish is followed",
+      "specs": [
+        ["Capacity", "9 kg"],
+        ["Series", "Haier F5 Series"],
+        ["Type", "Front-load washer, fully automatic"],
+        ["Max spin", "1400 rpm"],
+        ["Motor", "Inverter motor"],
+        ["Drum", "525 mm drum, tumble wash, pillow shaped"],
+        ["Display", "Colour full touch display"],
+        ["Programmes (14)", "AI Wash, Cotton, Hygiene, Baby Care, Jeans, Mumma Wash, Delicate, Drum Clean, Rinse+Spin, Spin, Refresh, Saree, Eco, Quick"],
+        ["Functions", "Stain, Temp, Speed, Extra rinse, i-Time, Child lock, Delay, Start/Pause"],
+        ["Smart", "Wi-Fi"],
+        ["Energy", "5 star"],
+        ["Supply", "220 V"],
+        ["Door", "Hinged on the left, tinted glass in a black ring"],
+        ["Warranty", "4 years comprehensive, 12 years on the motor"]
+      ],
+      "source": "https://www.haierindia.com/washing-machines/front-load-washing-machines/haier-f5-9kg-front-load-washing-machine/hw90-im14f5bku1",
+      "hotspots": [
+        {
+          "title": "Colour Full Touch Display",
+          "text": "Experience effortless control with a premium full-colour touch display designed for intuitive navigation and a modern user experience.",
+          "pos": [-0.0007, 0.8208, 0.2427],
+          "normal": [0, 0, 1],
+          "show": "always"
+        },
+        {
+          "title": "AI Wash",
+          "text": "Advanced AI Wash technology intelligently optimizes every wash cycle to deliver superior cleaning performance while maximizing efficiency.",
+          "pos": [-0.0706, 0.8287, 0.2427],
+          "normal": [0, 0, 1],
+          "show": "always"
+        },
+        {
+          "title": "525 Drum",
+          "text": "The large 525mm drum provides enhanced fabric movement for deeper cleaning, better garment care, and reduced tangling.",
+          "pos": [0.1, 0.5, -0.193],
+          "normal": [0, 0, 1],
+          "show": "door"
+        },
+        {
+          "title": "Inverter Motor",
+          "text": "Powered by an advanced Inverter Motor, the machine delivers quieter operation, enhanced durability, and superior energy efficiency for a smooth and reliable washing experience.",
+          "pos": [0, 0.7547, 0.2386],
+          "normal": [0, 0, 1],
+          "show": "always"
+        }
+      ]
+    }
+  ]
+}
