@@ -21,8 +21,9 @@
           "name": "Graphite Grey",
           "swatchColor": "#373837",
           "usdz": "/models/usdz/godrej-wteon-adr-70-5-0-fdun-gpgr-graphite-grey.usdz",
+          "itemCode": "WTEON ADR+ 70 5.0",
           "code": "WTEON ADR 70 5.0 PFDTN GPGR",
-          "altCodes": ["WTEON ADR+ 70 5.0", "WTEON ADR+ 70 5.0 FD", "WTEON ADR+ 70 5.0 FDUN GPGR"]
+          "altCodes": ["WTEON ADR+ 70 5.0 FD", "WTEON ADR+ 70 5.0 FDUN GPGR"]
         }
       ],
       "parts": [
