@@ -137,20 +137,22 @@ def ss(m, s=4):
 GLASS_C, FRAME_C, KEY_C, WIN_C = (20, 20, 21), (50, 46, 45), (50, 50, 51), (2, 1, 1)
 WHITE, SOFT, RING_C, RED, LINE_C = (236, 236, 238), (220, 220, 222), (156, 156, 158), (208, 8, 8), (150, 150, 152)
 
-# every word on the panel: (text, its box in plan canvas px (10 px/mm across, PGA6 crop x 80..1959, y 1660..1945), face)
+# every word on the panel: (text, its ink box in plan canvas px (10 px/mm across, PGA6 crop x 80..1959, y 1660..1945), face).
+# The boxes were first padded about 10 px each side (1 mm), which drew every word about 2 mm too wide: now the ink boxes (as the
+# WOE70's, measured with tight() on this model's PGA6; same body and panel), the last two from their padded boxes less that pad
 WORDS = [
-    ("Water Level", (1877, 244, 2096, 272), 0), ("Wash Program", (2829, 242, 3090, 275), 0),
-    ("High 09 - 10", (1795, 331, 2006, 363), 5), ("Medium 05 - 08", (1738, 388, 2006, 415), 5), ("Low 01 - 04", (1802, 445, 2006, 472), 5),
-    ("Soak", (2605, 277, 2699, 304), 5), ("Wash", (2601, 330, 2703, 357), 5), ("Rinse", (2605, 388, 2709, 414), 5),
-    ("Spin", (2605, 445, 2694, 475), 5), ("Lock", (2605, 501, 2695, 527), 5),
-    ("01 Normal", (2829, 331, 3021, 359), 2), ("04 Quick", (3102, 330, 3266, 359), 2), ("07 Water Save", (3330, 331, 3587, 359), 2),
-    ("10 Tub clean", (3626, 330, 3852, 359), 2), ("02 Eco wash", (2829, 388, 3053, 415), 2), ("05 Mix", (3102, 387, 3232, 415), 2),
-    ("08 Spin", (3330, 387, 3473, 420), 2), ("03 Delicates", (2829, 444, 3053, 472), 2), ("06 Cottons", (3102, 445, 3301, 472), 2),
-    ("09 Heavy", (3329, 445, 3500, 477), 2),
-    ("Wash", (1797, 582, 1889, 610), 0), ("Cycle", (1797, 612, 1889, 641), 0), ("Water", (2072, 597, 2192, 626), 0),
-    ("Delay", (2366, 596, 2479, 631), 0),
-    ("Child Lock", (2199, 704, 2348, 727), 5),
-    ("EcoSilence Drive", (4319, 377, 4804, 426), 7), ("8 kg", (4848, 380, 4985, 433), 7),
+    ("Water Level", (1887, 247, 2085, 269), 0), ("Wash Program", (2839, 245, 3079, 272), 0),
+    ("High 09 - 10", (1805, 334, 1995, 359), 5), ("Medium 05 - 08", (1748, 391, 1995, 412), 5), ("Low 01 - 04", (1812, 448, 1995, 469), 5),
+    ("Soak", (2615, 280, 2687, 302), 5), ("Wash", (2611, 333, 2692, 353), 5), ("Rinse", (2615, 390, 2698, 411), 5),
+    ("Spin", (2615, 447, 2683, 472), 5), ("Lock", (2615, 504, 2684, 524), 5),
+    ("01 Normal", (2839, 333, 3010, 356), 2), ("04 Quick", (3112, 333, 3255, 356), 2), ("07 Water Save", (3340, 333, 3576, 356), 2),
+    ("10 Tub clean", (3636, 333, 3841, 356), 2), ("02 Eco wash", (2839, 390, 3042, 412), 2), ("05 Mix", (3112, 390, 3221, 412), 2),
+    ("08 Spin", (3340, 390, 3462, 416), 2), ("03 Delicates", (2839, 446, 3042, 469), 2), ("06 Cottons", (3112, 448, 3290, 469), 2),
+    ("09 Heavy", (3339, 448, 3489, 474), 2),
+    ("Wash", (1797, 582, 1886, 606), 0), ("Cycle", (1797, 612, 1888, 642), 0), ("Water", (2082, 600, 2181, 623), 0),
+    ("Delay", (2376, 599, 2468, 627), 0),
+    ("Child Lock", (2209, 708, 2337, 724), 5),
+    ("EcoSilence Drive", (4329, 380, 4793, 423), 7), ("8 kg", (4858, 383, 4974, 430), 7),
 ]
 ICONS = [(2020, 332, 2092, 358), (2020, 389, 2092, 415), (2021, 446, 2092, 471),            # water-level tubs
          (2449, 276, 2521, 302), (2450, 319, 2521, 366), (2449, 388, 2521, 414), (2453, 436, 2517, 480), (2449, 503, 2522, 531)]
@@ -252,10 +254,10 @@ def panel():
         tb = sb(box)
         fam = word(c, s_, tb, WHITE if face in (0, 2) else SOFT, face=face, fams=(FONT,))
         out.append((s_, [int(v) for v in tb], fam))
-    word(c, "P", sb((2681, 577, 2747, 646)), RING_C, face=7, fams=(FONT,))
+    word(c, "P", sb((2688, 581, 2739, 642)), RING_C, face=7, fams=(FONT,))   # its ink box on PGA6
     # ExpertCare: Bosch's art from the manual, the hands and the name each fitted to the photo's ink boxes
     man = 1 - np.asarray(Image.open(os.path.join(SRC, "manual_expertcare.png")).convert("L")).astype(np.float32) / 255
-    for mk, box in ((man[0:250, 0:330], (437, 369, 552, 440)), (man[0:250, 380:1460], (569, 381, 911, 433))):
+    for mk, box in ((man[0:250, 0:330], (446, 371, 541, 437)), (man[0:250, 380:1460], (578, 384, 900, 430))):
         bx0, by0, bx1, by1 = sb(box)
         ys, xs = np.where(mk > 0.4)
         mk = mk[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
