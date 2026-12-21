@@ -1,0 +1,143 @@
+{
+  "products": [
+    {
+      "id": "ifb-executive-plus-vsg-1114",
+      "brand": "IFB",
+      "brandLogo": "/logos/ifb.png",
+      "category": "Washing machine",
+      "model": "EXECUTIVE PLUS VSG 1114",
+      "name": "IFB Executive Plus 11 kg front-load washing machine with Ai DOS, Oxyjet and Eco Inverter Motor",
+      "shortName": "11 kg Executive Plus Ai DOS front-load washer",
+      "summary": "Open the door to see the drum, pull out the detergent drawer with its Ai DOS tank and open the pump-filter door, then place it in your home at its real size.",
+      "arTip": "Tap the door, the drawer or the round flap to open it",
+      "glb": "/models/ifb-executive-plus-vsg-1114.glb",
+      "thumb": "/photos/ifb-executive-plus-vsg-1114/0.jpg",
+      "photos": ["/photos/ifb-executive-plus-vsg-1114/0.jpg", "/photos/ifb-executive-plus-vsg-1114/1.jpg", "/photos/ifb-executive-plus-vsg-1114/2.jpg", "/photos/ifb-executive-plus-vsg-1114/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-26deg 76deg 118%",
+      "finishes": [
+        {
+          "name": "Stainless Steel",
+          "swatchColor": "#8d8b86",
+          "usdz": "/models/usdz/ifb-executive-plus-vsg-1114-stainless-steel.usdz",
+          "variant": "Stainless Steel",
+          "itemCode": "EXECUTIVE PLUS VSG",
+          "code": "Executive Plus VSG 1114"
+        }
+      ],
+      "parts": [
+        {
+          "key": "drawer",
+          "label": "drawer",
+          "node": "Drawer",
+          "slide": [0, 0, 0.19],
+          "zone": {
+            "closed": [
+              [-0.299, 0.753, 0.086],
+              [-0.099, 0.875, 0.334]
+            ],
+            "open": [
+              [-0.299, 0.753, 0.276],
+              [-0.099, 0.875, 0.524]
+            ]
+          }
+        },
+        {
+          "key": "door",
+          "label": "door",
+          "node": "Door",
+          "axis": "y",
+          "angle": -130,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.257, 0.223, 0.237],
+              [0.256, 0.736, 0.379]
+            ],
+            "open": [
+              [-0.567, 0.223, 0.324],
+              [-0.207, 0.736, 0.74]
+            ]
+          }
+        },
+        {
+          "key": "filter",
+          "label": "pump filter",
+          "node": "FilterFlap",
+          "axis": "y",
+          "angle": 100,
+          "zone": {
+            "closed": [
+              [0.086, 0.041, 0.32],
+              [0.228, 0.183, 0.325]
+            ],
+            "open": [
+              [0.226, 0.041, 0.325],
+              [0.256, 0.183, 0.465]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "59.8 cm",
+        "h": "87.5 cm",
+        "d": "66.7 cm"
+      },
+      "sizeNote": "IFB gives 66.7 cm deep and does not say if that includes the door; here the door stands about 5 cm in front of it",
+      "specs": [
+        ["Capacity", "11 kg"],
+        ["Type", "Front load"],
+        ["Max spin", "1400 rpm (No Spin up to 1400)"],
+        ["Motor", "Eco Inverter Motor, 10 years motor warranty"],
+        ["Energy", "5 star (BEE), 0.057 kWh/kg/cycle on its energy label"],
+        ["Water", "8.3 L/kg/cycle on its energy label"],
+        ["Programmes", "14 on the dial (My IFB, Express 15', Wool, Active Wear, CradleWash, Bulky, Spin Dry/Rinse, Mix/Daily, Cotton, Synthetic, Baby Wear, Anti-Allergen, Refresh, Tub Clean)"],
+        ["Features", "Ai, Ai DOS, Oxyjet, Power Steam, Steam Refresh, 9 Swirl Wash, Warm Soak, Time Saver, Aqua Energie"],
+        ["Smart", "Wi-Fi and voice enabled"],
+        ["Temperatures", "Cold, 30, 40, 60 and 95 °C"],
+        ["Controls", "Touch display, multi-position Smart Encoder knob"],
+        ["Door", "Glass door with chrome, hinged on the left, 320 mm opening"],
+        ["Body", "SUS VCM stainless finish"],
+        ["Supply", "220-240 V, single phase, 50 Hz"],
+        ["Weight", "76 kg"],
+        ["Warranty", "4 years on the machine, 10 years on the motor, 10 years spare parts support"]
+      ],
+      "source": "https://www.ifbappliances.com/executive-plus-vsg-1114",
+      "hotspots": [
+        {
+          "title": "Ai DOS",
+          "text": "No more guesswork or overdosing. One fill for up to 20 washes.",
+          "pos": [-0.235, 0.757, 0.334],
+          "normal": [0, 0, 1],
+          "show": "always"
+        },
+        {
+          "title": "Oxyjet",
+          "text": "The detergent is premixed with water in a special chamber and jet sprayed onto the wash load.",
+          "pos": [-0.002, 0.76, 0.334],
+          "normal": [0, 0, 1],
+          "show": "always"
+        },
+        {
+          "title": "Power Steam",
+          "text": "Dual Steam cycle generates steam twice during the wash programme.",
+          "pos": [-0.04, 0.76, 0.334],
+          "normal": [0, 0, 1],
+          "show": "always"
+        },
+        {
+          "title": "Eco Inverter Motor",
+          "text": "The energy-efficient eco inverter motor consumes up to 40% less energy.",
+          "pos": [0.299, 0.45, -0.05],
+          "normal": [1, 0, 0],
+          "show": "always"
+        }
+      ],
+      "fit": {
+        "back": 10,
+        "note": "IFB's manual asks for at least 10 cm between the back and the wall. IFB publishes no gap for the sides, and no depth with the door open: leave room in front to open the door and to pull out the drawer."
+      }
+    }
+  ]
+}
