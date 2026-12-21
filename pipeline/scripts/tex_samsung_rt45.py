@@ -165,12 +165,12 @@ def mark():
 # ── the rear (g_550663862.jpg) ──
 # body x 704-1215 (511 px for 700 mm, 0.730 px per mm across; the side walls' bumps at mid-height stand a little proud),
 # top edge row 21, floor row 1258 (1237 px for the photographed 1720 mm body, 0.719 px per mm up). The compressor bay opens
-# at row 1058; the cabinet floor inside it is 70 mm up (row 1208). The cord leaves the cover's connector at (809, 338),
-# runs straight down at x 809, bends at rows 1000-1018 and runs across at row 1021 to the plug, centred at (1145, 1022).
+# at row 1058; the cabinet floor inside it is 70 mm up (row 1208). The cord leaves the cover's connector at (816, 338),
+# runs straight down at x 816, bends at rows 992-1019 and runs across at row 1021 to the plug, centred at (1145, 1022).
 R_X0, R_X1, R_TOP, R_FLOOR, R_BAY, R_BAYFLOOR = 704, 1215, 21, 1258, 1058, 1208
 PPM_X, PPM_Y = 511 / 700, 1237 / 1720
 SPLIT = 600                                            # rows above keep their distance from the top; rows below stretch
-CORD = [(809, 338), (809, 450), (809, 600), (809, 750), (809, 900), (809, 975), (811, 998), (818, 1012), (832, 1019),
+CORD = [(816, 338), (816, 450), (816, 600), (816, 750), (816, 900), (816, 975), (817, 992), (820, 1002), (826, 1012), (833, 1019),
         (860, 1021), (950, 1021), (1050, 1021), (1118, 1022)]
 PLUG = (1145, 1022)
 
@@ -193,7 +193,7 @@ def rear():
     mask = np.zeros(a.shape[:2], np.uint8)
     cv2.polylines(mask, [np.array(CORD, np.int32)], False, 255, 13, cv2.LINE_AA)
     cv2.rectangle(mask, (PLUG[0] - 30, PLUG[1] - 19), (PLUG[0] + 20, PLUG[1] + 19), 255, -1)   # plug and its strain relief
-    cv2.rectangle(mask, (793, 320), (824, 342), 255, -1)                                        # the cord's connector
+    cv2.rectangle(mask, (797, 320), (830, 342), 255, -1)                                        # the cord's connector
     mask = cv2.dilate(mask, np.ones((3, 3), np.uint8))
     clean = cv2.inpaint(a, mask, 5, cv2.INPAINT_TELEA)
     # the upper panel: rows R_TOP+4 .. R_BAY, remapped so the cover keeps its place under the top and the bay its height
