@@ -1,0 +1,170 @@
+{
+  "products": [
+    {
+      "id": "godrej-eonvelvet-646c",
+      "brand": "Godrej",
+      "brandLogo": "/logos/godrej.png",
+      "category": "Refrigerator",
+      "model": "RS EON VELVET 646C RIT",
+      "name": "Godrej Eon Velvet 600 L side-by-side refrigerator",
+      "shortName": "600 L Eon Velvet side-by-side refrigerator",
+      "summary": "Open the freezer and the fridge, slide the drawers and trays out, pick a colour, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/godrej-eonvelvet-646c.glb",
+      "thumb": "/photos/godrej-eonvelvet-646c/0.jpg",
+      "photos": ["/photos/godrej-eonvelvet-646c/0.jpg", "/photos/godrej-eonvelvet-646c/1.jpg", "/photos/godrej-eonvelvet-646c/2.jpg", "/photos/godrej-eonvelvet-646c/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-24deg 78deg 130%",
+      "finishes": [
+        {
+          "name": "Opera Rose",
+          "swatchColor": "#d8aa9c",
+          "usdz": "/models/usdz/godrej-eonvelvet-646c-opera-rose.usdz",
+          "variant": "Opera Rose",
+          "itemCode": "EONVELVET 646C",
+          "code": "RS EONVELVET 646C RIT OP RS"
+        },
+        {
+          "name": "Opera Black",
+          "swatchColor": "#0a0a0c",
+          "usdz": "/models/usdz/godrej-eonvelvet-646c-opera-black.usdz",
+          "variant": "Opera Black",
+          "itemCode": "EONVELVET 646C D",
+          "code": "RS EONVELVET 646C RIT OP BK"
+        },
+        {
+          "name": "Opera Blue",
+          "swatchColor": "#0b1530",
+          "usdz": "/models/usdz/godrej-eonvelvet-646c-opera-blue.usdz",
+          "variant": "Opera Blue",
+          "code": "RS EONVELVET 646C RIT SM BL"
+        }
+      ],
+      "parts": [
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": -105,
+          "zone": {
+            "closed": [
+              [-0.455, 0.072, 0.194],
+              [-0.062, 1.77, 0.365]
+            ],
+            "open": [
+              [-0.573, 0.072, 0.312],
+              [-0.322, 1.77, 0.708]
+            ]
+          }
+        },
+        {
+          "key": "freezerDrawer",
+          "label": "freezer drawers",
+          "node": "FreezerDrawer",
+          "slide": [0, 0, 0.24],
+          "needs": "freezer",
+          "zone": {
+            "closed": [
+              [-0.404, 0.161, -0.293],
+              [-0.08, 0.965, 0.188]
+            ],
+            "open": [
+              [-0.404, 0.161, -0.053],
+              [-0.08, 0.965, 0.428]
+            ]
+          }
+        },
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 105,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.04, 0.072, 0.194],
+              [0.455, 1.77, 0.366]
+            ],
+            "open": [
+              [0.327, 0.072, 0.312],
+              [0.6, 1.77, 0.808]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": ["Take out trays", "Put trays back"],
+          "node": "FridgeTrays",
+          "slide": [0, 0, 0.24],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [-0.03, 0.15, -0.293],
+              [0.406, 1.598, 0.188]
+            ],
+            "open": [
+              [-0.03, 0.15, -0.053],
+              [0.406, 1.598, 0.428]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "91 cm",
+        "h": "177 cm",
+        "d": "73 cm"
+      },
+      "sizeNote": "Godrej lists 1.77 m x 91.00 cm x 73.00 cm (H x W x D) and publishes no clearances or open-door depth for this model",
+      "specs": [
+        ["Total capacity", "600 L"],
+        ["Type", "Frost free, side by side"],
+        ["Energy rating", "3 star, 449 kWh a year"],
+        ["Compressor", "Inverter, R600a refrigerant"],
+        ["Shelves", "3, toughened glass"],
+        ["Vegetable trays", "Twin, 34 litres each"],
+        ["Convertible zone", "-3 to 5 degrees C"],
+        ["Modes", "Eco, Holiday, Super Freeze"],
+        ["Control panel", "LED display on the fridge door"],
+        ["Extras", "Movable Ice Maker, Bright LED Prism Lens, deep storage drawers"],
+        ["Colours", "Opera Rose, Opera Black, Opera Blue"],
+        ["Weight", "99 kg"],
+        ["Warranty", "10 years on the compressor"]
+      ],
+      "source": "https://www.godrejenterprises.com/home-appliances/refrigerators/side-by-side-frost-free/p/rs-eonvelvet-646-c-rit-op-rs",
+      "hotspots": [
+        {
+          "title": "Powered by AI Tech",
+          "text": "Automatically optimizes cooling and energy consumption based on food load in refrigerator and door openings.",
+          "pos": [0.22, 1.25, 0.365],
+          "normal": [0, 0, 1],
+          "show": "!fridge"
+        },
+        {
+          "title": "Advanced Control Panel",
+          "text": "Easily adjust settings with sleek, LED display control panel - no need to open the door.",
+          "pos": [0.088, 1.5, 0.365],
+          "normal": [0, 0, 1],
+          "show": "!fridge"
+        },
+        {
+          "title": "Smart Convertible Zone",
+          "text": "Dedicated convertible zone with a temperature range of -3°C to 5°C.",
+          "pos": [0.2, 0.3, 0.19],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        },
+        {
+          "title": "Twin Large Vegetable Tray",
+          "text": "Store all your veggies effortlessly with two 34L vegetable trays.",
+          "pos": [0.2, 0.83, 0.19],
+          "normal": [0, 0, 1],
+          "show": "fridge"
+        }
+      ]
+    }
+  ]
+}
