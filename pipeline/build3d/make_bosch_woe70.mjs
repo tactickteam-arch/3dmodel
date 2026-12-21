@@ -20,8 +20,10 @@ const T = `${TEX}/bosch_woe70`;
 // the colours: Dark Grey (WOE70AG0IN) first; Silver (WOE70AH0IN) gets its own body colour, side and rear pictures. The plain
 // body colours are Bosch's front photos (STP) of each, shaded as the textures are.
 const FINISHES = [
-  { name: "Dark Grey", suf: "", body: 0x4b4c49 },
-  { name: "Silver", suf: "_s", body: 0x8a8b88 },
+  // 21 Dec: the colours were Bosch's front photos' own values (73 and 140 of 255), but the studio lights the front about 1.8 x, so the
+  // renders read 100 (Dark Grey, olive) against the photo's 73; set so the front reads the photo's value
+  { name: "Dark Grey", suf: "", body: 0x353534 },
+  { name: "Silver", suf: "_s", body: 0x6c6c6a },
 ];
 
 // ── size (metres); z runs front (+) to back (-), xf is the distance from the front ──
