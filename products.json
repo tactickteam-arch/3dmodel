@@ -47119,6 +47119,209 @@
       ]
     },
     {
+      "id": "whirlpool-31683",
+      "brand": "Whirlpool",
+      "brandLogo": "/logos/whirlpool.png",
+      "category": "Washing machine",
+      "model": "31683",
+      "name": "Whirlpool Whitemagic Elite 7 kg top-load washing machine",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/whirlpool-top-load-washing-machine-grey-31683/21173",
+      "shortName": "7 kg Whitemagic Elite top-load washer",
+      "summary": "Lift the toughened glass lid, look into the stainless steel drum at the impeller, then place it in your home at its real size.",
+      "arTip": "Tap the lid to open it",
+      "glb": "/models/whirlpool-31683.glb",
+      "thumb": "/photos/whirlpool-31683/0.jpg",
+      "photos": [
+        "/photos/whirlpool-31683/0.jpg",
+        "/photos/whirlpool-31683/1.jpg",
+        "/photos/whirlpool-31683/2.jpg",
+        "/photos/whirlpool-31683/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Grey",
+          "swatchColor": "#4a4a4c",
+          "usdz": "/models/usdz/whirlpool-31683-grey.usdz",
+          "itemCode": "31683",
+          "code": "31683"
+        }
+      ],
+      "parts": [
+        {
+          "key": "lid",
+          "label": "lid",
+          "node": "Lid",
+          "axis": "x",
+          "angle": -110,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.225,
+                0.757,
+                -0.135
+              ],
+              [
+                0.225,
+                0.909,
+                0.275
+              ]
+            ],
+            "open": [
+              [
+                -0.225,
+                0.909,
+                -0.271
+              ],
+              [
+                0.225,
+                1.345,
+                0.009
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54 cm",
+        "h": "97.6 cm",
+        "d": "55 cm"
+      },
+      "sizeNote": "Body only, 97.6 cm tall; with the lid open it is about 130 cm",
+      "specs": [
+        [
+          "Capacity",
+          "7 kg"
+        ],
+        [
+          "Type",
+          "Fully automatic top load"
+        ],
+        [
+          "Energy rating",
+          "5 star, 0.0107 kWh/kg/cycle (energy label)"
+        ],
+        [
+          "Heater",
+          "No in-built heater"
+        ],
+        [
+          "Programmes",
+          "8: Daily, Express Wash, Heavy, Delicates, Eco Wash, Whites, Rinse + Dry, Dry Only"
+        ],
+        [
+          "Technology",
+          "Power Scrub, 6th Sense smart sensors, Zero Pressure Fill, 123 Wash"
+        ],
+        [
+          "Spin speed",
+          "Up to 740 rpm"
+        ],
+        [
+          "Water levels",
+          "5"
+        ],
+        [
+          "Tub",
+          "Stainless steel"
+        ],
+        [
+          "Lid",
+          "Toughened glass"
+        ],
+        [
+          "Display",
+          "Digital"
+        ],
+        [
+          "Extras",
+          "Child Lock, Magic Lint Filter, Self Clean Tub, Rat Mesh"
+        ],
+        [
+          "Power",
+          "360 W, 220-240 V, 50 Hz"
+        ],
+        [
+          "Colour",
+          "Grey"
+        ],
+        [
+          "Weight",
+          "30 kg"
+        ],
+        [
+          "Warranty",
+          "2 years comprehensive, 10 years on the motor and prime mover"
+        ]
+      ],
+      "source": "https://india.whirlpool.in/whitemagic-elite-7kg-5-star-fully-automatic-top-load-washing-machine-grey/p",
+      "hotspots": [
+        {
+          "title": "Power Scrub Technology",
+          "text": "The Power Scrub Technology creates superior agitations that help in knocking off tough dirt to give a thorough wash, every time.",
+          "pos": [
+            0,
+            0.5,
+            0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "show": "lid"
+        },
+        {
+          "title": "ZPF Technology",
+          "text": "To resolve water pressure situations, Whirlpool presents ZPF Technology. Zero Pressure Fill technology ensures that the wash tub gets filled 50% faster even if the water pressure is as low as 0.17 MPa.",
+          "pos": [
+            -0.12,
+            0.945,
+            -0.19
+          ],
+          "normal": [
+            0,
+            0.86,
+            0.51
+          ],
+          "show": "!lid"
+        },
+        {
+          "title": "Child Lock",
+          "text": "The Child Lock button gives you complete peace of mind, as no buttons can be operated while this mode is switched on.",
+          "pos": [
+            0.08,
+            0.95,
+            -0.19
+          ],
+          "normal": [
+            0,
+            0.86,
+            0.51
+          ],
+          "show": "!lid"
+        },
+        {
+          "title": "Magic Lint Filter",
+          "text": "The advanced magic lint filter automatically collects and cleans the lint from the machine during the spin cycle of every wash with the help of its centrifugal force.",
+          "pos": [
+            0,
+            0.62,
+            -0.11
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "lid"
+        }
+      ]
+    },
+    {
       "id": "lg-dfb532fp",
       "brand": "LG",
       "brandLogo": "/logos/lg.png",
