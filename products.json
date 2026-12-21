@@ -29642,6 +29642,329 @@
       ]
     },
     {
+      "id": "godrej-eonalpha-270bn",
+      "brand": "Godrej",
+      "brandLogo": "/logos/godrej.png",
+      "category": "Refrigerator",
+      "model": "RT EONALPHA 270BN RI",
+      "name": "Godrej Eon Alpha 238 L double-door refrigerator",
+      "shortName": "238 L Eon Alpha double-door refrigerator",
+      "summary": "Open the freezer and the fridge, slide the ice maker and the trays out, pick a colour, then stand it in your kitchen at its real size.",
+      "arTip": "Tap a door to open it",
+      "glb": "/models/godrej-eonalpha-270bn.glb",
+      "thumb": "/photos/godrej-eonalpha-270bn/0.jpg",
+      "photos": [
+        "/photos/godrej-eonalpha-270bn/0.jpg",
+        "/photos/godrej-eonalpha-270bn/1.jpg",
+        "/photos/godrej-eonalpha-270bn/2.jpg",
+        "/photos/godrej-eonalpha-270bn/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-21deg 78deg 122%",
+      "finishes": [
+        {
+          "name": "Steel Glow",
+          "swatchColor": "#979797",
+          "usdz": "/models/usdz/godrej-eonalpha-270bn-steel-glow.usdz",
+          "variant": "Steel Glow",
+          "itemCode": "EONALPHA 270BN",
+          "code": "RT EONALPHA 270B RI ST GL"
+        },
+        {
+          "name": "Bella Blue",
+          "swatchColor": "#0c0c43",
+          "usdz": "/models/usdz/godrej-eonalpha-270bn-bella-blue.usdz",
+          "variant": "Bella Blue",
+          "code": "RT EON ALPHA 270BN RI BA BL"
+        },
+        {
+          "name": "Aria Wine",
+          "swatchColor": "#6a1428",
+          "usdz": "/models/usdz/godrej-eonalpha-270bn-aria-wine.usdz",
+          "variant": "Aria Wine",
+          "code": "RT EONALPHA 270BN RI AR WN"
+        },
+        {
+          "name": "Bella Wine",
+          "swatchColor": "#54000d",
+          "usdz": "/models/usdz/godrej-eonalpha-270bn-bella-wine.usdz",
+          "variant": "Bella Wine",
+          "code": "RT EON ALPHA 270BN RI BA WN"
+        }
+      ],
+      "parts": [
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerDoor",
+          "axis": "y",
+          "angle": 105,
+          "zone": {
+            "closed": [
+              [
+                -0.297,
+                1.047,
+                0.192
+              ],
+              [
+                0.299,
+                1.533,
+                0.344
+              ]
+            ],
+            "open": [
+              [
+                0.226,
+                1.047,
+                0.267
+              ],
+              [
+                0.51,
+                1.533,
+                0.858
+              ]
+            ]
+          }
+        },
+        {
+          "key": "icemaker",
+          "label": "ice maker",
+          "node": "IceMaker",
+          "slide": [
+            0,
+            0,
+            0.12
+          ],
+          "needs": "freezer",
+          "zone": {
+            "closed": [
+              [
+                -0.211,
+                1.245,
+                -0.028
+              ],
+              [
+                -0.021,
+                1.386,
+                0.18
+              ]
+            ],
+            "open": [
+              [
+                -0.211,
+                1.245,
+                0.092
+              ],
+              [
+                -0.021,
+                1.386,
+                0.3
+              ]
+            ]
+          }
+        },
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 110,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.299,
+                0.06,
+                0.172
+              ],
+              [
+                0.299,
+                1.037,
+                0.343
+              ]
+            ],
+            "open": [
+              [
+                0.215,
+                0.06,
+                0.262
+              ],
+              [
+                0.558,
+                1.037,
+                0.842
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            0,
+            0,
+            0.55
+          ],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.254,
+                0.092,
+                -0.296
+              ],
+              [
+                0.254,
+                0.96,
+                0.164
+              ]
+            ],
+            "open": [
+              [
+                -0.254,
+                0.092,
+                0.254
+              ],
+              [
+                0.254,
+                0.96,
+                0.714
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "59.7 cm",
+        "h": "153.3 cm",
+        "d": "68.9 cm"
+      },
+      "sizeNote": "Godrej lists 1.533 m x 59.7 cm x 68.9 cm (H x W x D) and publishes no clearances or open-door depth for this model",
+      "specs": [
+        [
+          "Total capacity",
+          "238 L"
+        ],
+        [
+          "Type",
+          "Frost free, double door"
+        ],
+        [
+          "Energy rating",
+          "2 star"
+        ],
+        [
+          "Compressor",
+          "Inverter, R600a refrigerant"
+        ],
+        [
+          "Shelves",
+          "3, toughened glass"
+        ],
+        [
+          "Vegetable tray",
+          "27 litres"
+        ],
+        [
+          "Door",
+          "Larger 2.25 L space for extra large bottles"
+        ],
+        [
+          "Cooling",
+          "Cool Balance Technology, Nano Shield Technology"
+        ],
+        [
+          "Extras",
+          "Movable Ice Maker, Wide Storage Shelf, Bright LED Prism Lens"
+        ],
+        [
+          "Colours",
+          "Steel Glow, Bella Blue, Aria Wine, Bella Wine"
+        ],
+        [
+          "Weight",
+          "47 kg"
+        ],
+        [
+          "Voltage",
+          "230 V, 50 Hz"
+        ],
+        [
+          "Warranty",
+          "1 year comprehensive, 10 years on the compressor"
+        ]
+      ],
+      "source": "https://www.godrejenterprises.com/home-appliances/refrigerators/double-door-frost-free/p/rt-eonalpha-270-bn-ri-ba-bl",
+      "hotspots": [
+        {
+          "title": "Nano Shield Technology",
+          "text": "Healthier and safer food with 95%+ food surface disinfection.",
+          "pos": [
+            -0.15,
+            1.3,
+            0.3445
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!freezer"
+        },
+        {
+          "title": "Movable Ice Maker",
+          "text": "Move or even remove the ice maker as needed to maximize freezer space.",
+          "pos": [
+            -0.116,
+            1.33,
+            0.1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "freezer"
+        },
+        {
+          "title": "Cool Balance Technology",
+          "text": "Get optimal and precise cooling in every part of the fridge with the help of a revolutionary airflow system.",
+          "pos": [
+            0,
+            0.78,
+            -0.282
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "27 litre large vegetable tray",
+          "text": "This 27 litres large vegetable tray not only accommodates all your veggies, but also keeps it farm fresh for longer.",
+          "pos": [
+            0.15,
+            0.25,
+            0.13
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        }
+      ]
+    },
+    {
       "id": "bluestar-ia318exu",
       "brand": "Blue Star",
       "brandLogo": "/logos/bluestar.png",
