@@ -1,0 +1,5 @@
+Haier India's own pictures (image.haier.com), 1200 px.
+bnsa_g01..g04: the gallery of the HRD-2353BNSA-P page (front, 3/4 left, 3/4 right, rear). They are byte-identical to the
+  gallery of Haier's HRD-2103BNSA-P page (190 L, 530 x 628 x 1218 mm).
+bis_g04_open, bis_g07_freezer: the HRD-2353BIS-P page (215 L, same size class), open door and freezer close-up: the
+  closest Haier 215 L direct-cool single door shown open. Used only to read the inside (ESTIMATED), see NOTES.md.

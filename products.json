@@ -29038,6 +29038,287 @@
       ]
     },
     {
+      "id": "haier-hrd-2353bnsa-p",
+      "brand": "Haier",
+      "brandLogo": "/logos/haier.png",
+      "category": "Refrigerator",
+      "model": "HRD-2353BNSA-P",
+      "name": "Haier 215 L direct-cool single-door refrigerator, Nickel Steel",
+      "shortName": "215 L single-door refrigerator",
+      "summary": "Open the door and the freezer flap, slide out the shelves and the vegetable case, then stand it in your kitchen at its real size.",
+      "arTip": "Tap the door to open it",
+      "glb": "/models/haier-hrd-2353bnsa-p.glb",
+      "thumb": "/photos/haier-hrd-2353bnsa-p/0.jpg",
+      "photos": [
+        "/photos/haier-hrd-2353bnsa-p/0.jpg",
+        "/photos/haier-hrd-2353bnsa-p/1.jpg",
+        "/photos/haier-hrd-2353bnsa-p/2.jpg",
+        "/photos/haier-hrd-2353bnsa-p/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 118%",
+      "finishes": [
+        {
+          "name": "Nickel Steel",
+          "swatchColor": "#8d8f91",
+          "code": "HRD-2353BNSA-P",
+          "usdz": "/models/usdz/haier-hrd-2353bnsa-p-nickel-steel.usdz",
+          "itemCode": "HRD-2353BNSA-P",
+          "altCodes": [
+            "HRD-2353BNSA-P N D"
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 140,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.264,
+                0.052,
+                0.102
+              ],
+              [
+                0.265,
+                1.338,
+                0.315
+              ]
+            ],
+            "open": [
+              [
+                0.234,
+                0.052,
+                0.162
+              ],
+              [
+                0.724,
+                1.338,
+                0.629
+              ]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerFlap",
+          "axis": "y",
+          "angle": 90,
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.178,
+                1.103,
+                0.092
+              ],
+              [
+                0.168,
+                1.247,
+                0.106
+              ]
+            ],
+            "open": [
+              [
+                0.162,
+                1.103,
+                0.098
+              ],
+              [
+                0.176,
+                1.247,
+                0.444
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            0,
+            0,
+            0.3
+          ],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.232,
+                0.079,
+                -0.252
+              ],
+              [
+                0.232,
+                1.058,
+                0.124
+              ]
+            ],
+            "open": [
+              [
+                -0.232,
+                0.079,
+                0.048
+              ],
+              [
+                0.232,
+                1.058,
+                0.424
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "53 cm",
+        "h": "133.8 cm",
+        "d": "62.8 cm"
+      },
+      "sizeNote": "Haier gives 530 × 628 × 1338 mm (W × D × H); packed, 575 × 690 × 1410 mm. Haier shows no picture of this model's inside, so the inside follows its 215 L HRD-2353BIS-P shown open; the door, side and back follow Haier's pictures of this page",
+      "specs": [
+        [
+          "Total capacity",
+          "215 L"
+        ],
+        [
+          "Type",
+          "Direct cool, single door"
+        ],
+        [
+          "Energy rating",
+          "3 star"
+        ],
+        [
+          "Energy consumption",
+          "157 (as Haier lists it)"
+        ],
+        [
+          "Freezing",
+          "One Hour Icing Technology"
+        ],
+        [
+          "Power cuts",
+          "Auto Connect Home Inverter, Stabilizer Free Operation"
+        ],
+        [
+          "Shelves",
+          "Toughened glass"
+        ],
+        [
+          "Vegetable case",
+          "Yes"
+        ],
+        [
+          "Egg tray",
+          "Yes"
+        ],
+        [
+          "Light",
+          "LED"
+        ],
+        [
+          "Door",
+          "Steel"
+        ],
+        [
+          "Handle",
+          "Recess"
+        ],
+        [
+          "Lock",
+          "Yes"
+        ],
+        [
+          "Refrigerant",
+          "R600a"
+        ],
+        [
+          "Colours",
+          "Nickel Steel"
+        ],
+        [
+          "Weight",
+          "40 kg"
+        ],
+        [
+          "Warranty",
+          "10 Year Warranty, as Haier's page headlines it"
+        ]
+      ],
+      "source": "https://www.haier.com/in/refrigerators/190-litres-direct-cool-refrigerator-hrd-2353bnsa-p.shtml",
+      "hotspots": [
+        {
+          "title": "1 Hour Icing Technology",
+          "text": "Rapidly freezes items in just one hour, ensuring quick and efficient ice production.",
+          "pos": [
+            -0.03,
+            1.18,
+            0.09
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Auto Connect Home Inverter",
+          "text": "Automatically connects to the home inverter during power outages to ensure continuous operation.",
+          "pos": [
+            0.12,
+            0.2,
+            -0.19
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "title": "Clean Back",
+          "text": "Smooth, easy-to-clean back panel that prevents dust and debris buildup.",
+          "pos": [
+            0,
+            0.9,
+            -0.3145
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "title": "Stabilizer Free Operation",
+          "text": "Can withstand voltage fluctuations.",
+          "pos": [
+            -0.12,
+            0.2,
+            -0.19
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    {
       "id": "bluestar-ia318exu",
       "brand": "Blue Star",
       "brandLogo": "/logos/bluestar.png",
