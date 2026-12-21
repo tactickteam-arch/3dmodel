@@ -48273,6 +48273,204 @@
       ]
     },
     {
+      "id": "haier-hwm105-316bk",
+      "brand": "Haier",
+      "brandLogo": "/logos/haier.png",
+      "category": "Washing machine",
+      "model": "HWM105-316BK",
+      "name": "Haier 10.5 kg top-load washing machine with Ultra Fresh Air",
+      "shortName": "10.5 kg Ultra Fresh Air top-load washer",
+      "summary": "Lift the glass lid to see the pillow drum and the blue pulsator, read the front control panel, then place it in your home at its real size.",
+      "arTip": "Tap the lid to open it",
+      "glb": "/models/haier-hwm105-316bk.glb",
+      "thumb": "/photos/haier-hwm105-316bk/0.jpg",
+      "photos": [
+        "/photos/haier-hwm105-316bk/0.jpg",
+        "/photos/haier-hwm105-316bk/1.jpg",
+        "/photos/haier-hwm105-316bk/2.jpg",
+        "/photos/haier-hwm105-316bk/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Black",
+          "swatchColor": "#232427",
+          "usdz": "/models/usdz/haier-hwm105-316bk-black.usdz",
+          "itemCode": "HWM105-316BK",
+          "code": "HWM105-316BK"
+        }
+      ],
+      "parts": [
+        {
+          "key": "lid",
+          "label": "lid",
+          "node": "Lid",
+          "axis": "x",
+          "angle": -86,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.275,
+                0.913,
+                -0.197
+              ],
+              [
+                0.275,
+                0.945,
+                0.202
+              ]
+            ],
+            "open": [
+              [
+                -0.275,
+                0.943,
+                -0.197
+              ],
+              [
+                0.275,
+                1.342,
+                -0.137
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "58 cm",
+        "h": "97.4 cm",
+        "d": "59 cm"
+      },
+      "sizeNote": "No size is published for this model. Built at the 580 x 590 x 974 mm that Haier's own Egypt and Saudi pages give for its 10 kg and 11 kg 316 Series machines; the shapes follow Sangeetha's pictures of the 8 kg 316 sister, stretched to that size. Body only, 97.4 cm tall at the back; with the lid open it is about 134 cm",
+      "specs": [
+        [
+          "Capacity",
+          "10.5 kg"
+        ],
+        [
+          "Type",
+          "Fully automatic top load"
+        ],
+        [
+          "Energy rating",
+          "5 star"
+        ],
+        [
+          "Spin speed",
+          "800 rpm"
+        ],
+        [
+          "Technology",
+          "Ultra Fresh Air, NZP (Near Zero Pressure), Quick Wash, Auto Restart, Smart Wash"
+        ],
+        [
+          "Drum",
+          "Pillow-shape drum"
+        ],
+        [
+          "Pulsator",
+          "Balance Clean pulsator"
+        ],
+        [
+          "Programmes",
+          "15 programmes, 10 water levels"
+        ],
+        [
+          "Display",
+          "Digital"
+        ],
+        [
+          "Filter",
+          "2 x Magic filter"
+        ],
+        [
+          "Lid",
+          "Toughened glass, black"
+        ],
+        [
+          "Colour",
+          "Black, black control panel"
+        ],
+        [
+          "Cabinet",
+          "PCM"
+        ],
+        [
+          "Size (W x D x H)",
+          "580 x 590 x 974 mm"
+        ],
+        [
+          "Warranty",
+          "2 years comprehensive, 10 years on the motor"
+        ]
+      ],
+      "source": "https://www.haier.com/in/washing-machines/hwm105-316bk.shtml",
+      "hotspots": [
+        {
+          "title": "Ultra Fresh Air",
+          "text": "Fresh laundry after every wash: Ultra Fresh Air helps remove odour and moisture, for hygienic, anti-bacteria freshness.",
+          "pos": [
+            -0.0279,
+            0.943,
+            -0.2086
+          ],
+          "normal": [
+            0,
+            0.457,
+            0.889
+          ],
+          "show": "always"
+        },
+        {
+          "title": "NZP, Near Zero Pressure",
+          "text": "The wash doesn't stop when water pressure is low: Haier's Near Zero Pressure technology works down to 0.01 MPa, for flats with low water pressure or a low storage tank.",
+          "pos": [
+            0.1896,
+            0.922,
+            0.231
+          ],
+          "normal": [
+            0,
+            0.981,
+            0.192
+          ],
+          "show": "always"
+        },
+        {
+          "title": "Pillow Drum",
+          "text": "Pillow-shaped bulges scrub gently, and the 2.2 mm holes between them push clothes softly, reducing wear, tear and abrasion on delicate fabrics.",
+          "pos": [
+            0,
+            0.6673,
+            0.2469
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "show": "lid"
+        },
+        {
+          "title": "Bionic filter",
+          "text": "Two Magic filters with Haier's \"Venous valve\" design collect lint, so it doesn't jam the machine and your clothes stay clean.",
+          "pos": [
+            0.1338,
+            0.7103,
+            0.168
+          ],
+          "normal": [
+            -0.682,
+            0,
+            -0.732
+          ],
+          "show": "lid"
+        }
+      ]
+    },
+    {
       "id": "lg-dfb532fp",
       "brand": "LG",
       "brandLogo": "/logos/lg.png",
