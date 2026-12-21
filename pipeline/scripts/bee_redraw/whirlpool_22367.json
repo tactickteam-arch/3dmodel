@@ -1,0 +1,8 @@
+{
+  "_about": "Whirlpool Protton NXT 250 L three-door (NDT3D25026FTE): Whirlpool's own label image on this product's page (2023-26 series), cut out by tex_bee_label.py (bee_cut_bee_label.png).",
+  "template": "wp2026",
+  "src": "pipeline/sources/photos/whirlpool_22367/bee_cut_bee_label.png",
+  "out": "pipeline/tex/whirlpool_22367/bee_label.png",
+  "width_mm": 90,
+  "words": { "series": "2023 - 26", "value": "344", "type": "Multi Door", "brand": "Whirlpool", "volume": "250", "model": "NDT3D25026FTE", "country": "India" }
+}
