@@ -1,0 +1,94 @@
+{
+ "purple_sienna_door_box": [
+  362,
+  840,
+  48,
+  1109
+ ],
+ "purple_sienna_mark_box": [
+  579,
+  624,
+  119,
+  133
+ ],
+ "purple_sienna_door_mean": [
+  151.6,
+  121.7,
+  168.7
+ ],
+ "teal_sienna_door_box": [
+  364,
+  838,
+  60,
+  1112
+ ],
+ "teal_sienna_mark_box": [
+  579,
+  624,
+  129,
+  143
+ ],
+ "teal_sienna_door_mean": [
+  139.7,
+  166.7,
+  180.6
+ ],
+ "logo": {
+  "ink": [
+   252,
+   252,
+   252
+  ],
+  "padded": [
+   992,
+   320
+  ],
+  "inner": [
+   972,
+   300
+  ]
+ },
+ "colours": {
+  "purple_sienna": {
+   "side": [
+    51,
+    50,
+    63
+   ],
+   "edge": [
+    51,
+    50,
+    63
+   ]
+  },
+  "teal_sienna": {
+   "side": [
+    51,
+    50,
+    63
+   ],
+   "edge": [
+    51,
+    50,
+    63
+   ]
+  }
+ },
+ "foot": [
+  197,
+  197,
+  197
+ ],
+ "flap": {
+  "mm": [
+   135.4,
+   23.1
+  ],
+  "padded": [
+   1644,
+   296
+  ],
+  "pad": 10,
+  "px_per_mm": 12
+ }
+}

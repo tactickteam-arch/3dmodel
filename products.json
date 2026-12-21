@@ -30289,6 +30289,295 @@
       ]
     },
     {
+      "id": "haier-hrd-2112cpsa-n",
+      "brand": "Haier",
+      "brandLogo": "/logos/haier.png",
+      "category": "Refrigerator",
+      "model": "HRD-2112CPSA-N",
+      "name": "Haier 190 L direct-cool single-door refrigerator, Sienna flower print",
+      "shortName": "190 L single-door refrigerator",
+      "summary": "Pick Purple Sienna or Teal Sienna, open the door and the freezer flap, slide out the shelves and the vegetable case, then stand it in your kitchen at its real size.",
+      "arTip": "Tap the door to open it",
+      "glb": "/models/haier-hrd-2112cpsa-n.glb",
+      "thumb": "/photos/haier-hrd-2112cpsa-n/0.jpg",
+      "photos": [
+        "/photos/haier-hrd-2112cpsa-n/0.jpg",
+        "/photos/haier-hrd-2112cpsa-n/1.jpg",
+        "/photos/haier-hrd-2112cpsa-n/2.jpg",
+        "/photos/haier-hrd-2112cpsa-n/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 118%",
+      "finishes": [
+        {
+          "name": "Purple Sienna",
+          "swatchColor": "#8f78b0",
+          "variant": "Purple Sienna",
+          "code": "HRD-2112CPSA-N",
+          "usdz": "/models/usdz/haier-hrd-2112cpsa-n-purple-sienna.usdz",
+          "itemCode": "HRD-2112CPSA-N",
+          "altCodes": [
+            "HRD-2112CPSA-N D"
+          ]
+        },
+        {
+          "name": "Teal Sienna",
+          "swatchColor": "#68b6c4",
+          "variant": "Teal Sienna",
+          "code": "HRD-2112CTSA-N",
+          "usdz": "/models/usdz/haier-hrd-2112cpsa-n-teal-sienna.usdz"
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 135,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.263,
+                0.05,
+                0.098
+              ],
+              [
+                0.265,
+                1.218,
+                0.315
+              ]
+            ],
+            "open": [
+              [
+                0.222,
+                0.05,
+                0.163
+              ],
+              [
+                0.698,
+                1.218,
+                0.648
+              ]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerFlap",
+          "axis": "x",
+          "angle": -90,
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.191,
+                1.012,
+                0.088
+              ],
+              [
+                0.171,
+                1.148,
+                0.102
+              ]
+            ],
+            "open": [
+              [
+                -0.191,
+                1.142,
+                0.094
+              ],
+              [
+                0.171,
+                1.156,
+                0.23
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            0,
+            0,
+            0.3
+          ],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.232,
+                0.092,
+                -0.252
+              ],
+              [
+                0.232,
+                0.986,
+                0.12
+              ]
+            ],
+            "open": [
+              [
+                -0.232,
+                0.092,
+                0.048
+              ],
+              [
+                0.232,
+                0.986,
+                0.42
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "53 cm",
+        "h": "121.8 cm",
+        "d": "62.8 cm"
+      },
+      "sizeNote": "Haier gives 530 × 628 × 1218 mm (W × D × H) for both colours; packed, 575 × 680 × 1290 mm. Haier shows this model only from the front and the back, so its sides and inside follow Haier's pictures of its 190 L sisters (the HRD-2103BNSA-P's outside, the HRD-2103PRIA's inside without the base drawer)",
+      "specs": [
+        [
+          "Total capacity",
+          "190 L"
+        ],
+        [
+          "Type",
+          "Direct cool, single door"
+        ],
+        [
+          "Energy rating",
+          "2 star"
+        ],
+        [
+          "Freezing",
+          "One Hour Icing Technology"
+        ],
+        [
+          "Power cuts",
+          "Stabilizer Free Operation"
+        ],
+        [
+          "Shelves",
+          "Toughened glass"
+        ],
+        [
+          "Vegetable case",
+          "Yes"
+        ],
+        [
+          "Fruit case",
+          "No"
+        ],
+        [
+          "Base drawer",
+          "No"
+        ],
+        [
+          "Light",
+          "LED"
+        ],
+        [
+          "Door",
+          "Printed steel (Flower)"
+        ],
+        [
+          "Handle",
+          "Recess"
+        ],
+        [
+          "Gasket",
+          "Anti Bacterial Gasket"
+        ],
+        [
+          "Refrigerant",
+          "R600a"
+        ],
+        [
+          "Colours",
+          "Purple Sienna, Teal Sienna"
+        ],
+        [
+          "Weight",
+          "33 kg"
+        ],
+        [
+          "Warranty",
+          "10 Year Warranty, as Haier's page headlines it"
+        ]
+      ],
+      "source": "https://www.haier.com/in/refrigerators/haier-190l-2star-purple-sienna-finish-direct-cool-single-door-refrigerator-hrd-2112cpsa-n.shtml",
+      "hotspots": [
+        {
+          "title": "1 Hour Icing Technology",
+          "text": "Rapidly freezes items in just one hour, ensuring quick and efficient ice production.",
+          "pos": [
+            -0.03,
+            1.09,
+            0.09
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Anti Bacterial Gasket",
+          "text": "Simple to remove and clean, preventing bacteria buildup for a hygienic fridge.",
+          "pos": [
+            -0.2655,
+            0.7,
+            0.2
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        },
+        {
+          "title": "Clean Back",
+          "text": "Smooth, easy-to-clean back panel that prevents dust and debris buildup.",
+          "pos": [
+            0,
+            0.8,
+            -0.3145
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "title": "Stabilizer Free Operation",
+          "text": "Can withstand voltage fluctuations.",
+          "pos": [
+            0,
+            0.14,
+            -0.19
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    {
       "id": "bluestar-ia318exu",
       "brand": "Blue Star",
       "brandLogo": "/logos/bluestar.png",
