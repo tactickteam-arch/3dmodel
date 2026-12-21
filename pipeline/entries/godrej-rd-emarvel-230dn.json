@@ -1,0 +1,269 @@
+{
+  "products": [
+    {
+      "id": "godrej-rd-emarvel-230dn",
+      "brand": "Godrej",
+      "brandLogo": "/logos/godrej.png",
+      "category": "Refrigerator",
+      "model": "RD EMARVEL 230DN",
+      "name": "Godrej Edge Marvel 207 L direct-cool single-door refrigerator, Wine",
+      "shortName": "207 L Edge Marvel single-door refrigerator",
+      "summary": "Open the door, slide out the shelves and the vegetable tray, then stand it in your kitchen at its real size.",
+      "arTip": "Tap the door to open it",
+      "glb": "/models/godrej-rd-emarvel-230dn.glb",
+      "thumb": "/photos/godrej-rd-emarvel-230dn/0.jpg",
+      "photos": [
+        "/photos/godrej-rd-emarvel-230dn/0.jpg",
+        "/photos/godrej-rd-emarvel-230dn/1.jpg",
+        "/photos/godrej-rd-emarvel-230dn/2.jpg",
+        "/photos/godrej-rd-emarvel-230dn/3.jpg"
+      ],
+      "placement": "floor",
+      "arLabel": "View in your kitchen",
+      "orbit": "-28deg 78deg 118%",
+      "finishes": [
+        {
+          "name": "Wine",
+          "swatchColor": "#4d1f24",
+          "code": "RD EMARVEL 230DN",
+          "usdz": "/models/usdz/godrej-rd-emarvel-230dn-wine.usdz",
+          "itemCode": "EMARVEL 230DN"
+        }
+      ],
+      "parts": [
+        {
+          "key": "fridge",
+          "label": "fridge",
+          "node": "FridgeDoor",
+          "axis": "y",
+          "angle": 140,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [
+                -0.286,
+                0.184,
+                0.127
+              ],
+              [
+                0.287,
+                1.42,
+                0.332
+              ]
+            ],
+            "open": [
+              [
+                0.259,
+                0.184,
+                0.208
+              ],
+              [
+                0.765,
+                1.42,
+                0.68
+              ]
+            ]
+          }
+        },
+        {
+          "key": "freezer",
+          "label": "freezer",
+          "node": "FreezerFlap",
+          "axis": "y",
+          "angle": -90,
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.216,
+                1.102,
+                0.112
+              ],
+              [
+                0.239,
+                1.326,
+                0.126
+              ]
+            ],
+            "open": [
+              [
+                -0.224,
+                1.102,
+                0.118
+              ],
+              [
+                -0.21,
+                1.326,
+                0.573
+              ]
+            ]
+          }
+        },
+        {
+          "key": "trays",
+          "label": "trays",
+          "text": [
+            "Take out trays",
+            "Put trays back"
+          ],
+          "node": "FridgeTrays",
+          "slide": [
+            0,
+            0,
+            0.3
+          ],
+          "needs": "fridge",
+          "zone": {
+            "closed": [
+              [
+                -0.25,
+                0.204,
+                -0.27
+              ],
+              [
+                0.25,
+                0.948,
+                0.123
+              ]
+            ],
+            "open": [
+              [
+                -0.25,
+                0.204,
+                0.03
+              ],
+              [
+                0.25,
+                0.948,
+                0.423
+              ]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "57.5 cm",
+        "h": "142 cm",
+        "d": "66.4 cm"
+      },
+      "sizeNote": "Godrej shows no page for this code. Size, body and inside follow its closest sibling, the 207 L Edge Marvel 230CN (1.42 m x 57.5 cm x 66.4 cm, H x W x D; the 230EN gives the same) and its open-door picture; the Wine door is Godrej's Fusion Wine front of that page. No clearances or open-door depth published",
+      "specs": [
+        [
+          "Total capacity",
+          "207 L"
+        ],
+        [
+          "Type",
+          "Direct cool, single door"
+        ],
+        [
+          "Shelves",
+          "Toughened glass"
+        ],
+        [
+          "Vegetable tray",
+          "16.4 litres, Jumbo"
+        ],
+        [
+          "Cooling",
+          "Turbo cooling technology"
+        ],
+        [
+          "Freshness",
+          "Up to 24 days with moisture control technology"
+        ],
+        [
+          "Insulation",
+          "54 mm thickest PUF"
+        ],
+        [
+          "Door",
+          "Seamless curved door design"
+        ],
+        [
+          "Refrigerant",
+          "R600a"
+        ],
+        [
+          "Compressor warranty",
+          "10 years"
+        ],
+        [
+          "Colour",
+          "Wine"
+        ],
+        [
+          "Large freezer",
+          "15 litres"
+        ],
+        [
+          "Bottle space",
+          "Takes 2.25 L bottles"
+        ]
+      ],
+      "source": "https://www.godrejenterprises.com/home-appliances/refrigerators/single-door-direct-cool/p/rd-emarvel-230-cn-tdf-fu-wn",
+      "hotspots": [
+        {
+          "title": "Seamless curved door design",
+          "text": "Presenting a modern and aesthetic curved door design that elevates the look of your kitchen.",
+          "pos": [
+            0,
+            0.781,
+            0.31
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "!fridge"
+        },
+        {
+          "title": "Turbo cooling technology",
+          "text": "This technology ensures up to 10% faster ice making and up to 24% faster bottle cooling.",
+          "pos": [
+            0,
+            1.21,
+            0.1
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Jumbo vegetable tray",
+          "text": "This 16.4 litres large vegetable tray not only accommodates all your veggies, but also keeps it farm fresh for longer.",
+          "pos": [
+            0,
+            0.3,
+            0.125
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        },
+        {
+          "title": "Toughened glass shelves",
+          "text": "Made with toughened glass, to hold your heavy vessels with ease. BSI certified",
+          "pos": [
+            0.12,
+            0.86,
+            0.125
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "show": "fridge"
+        }
+      ]
+    }
+  ]
+}
