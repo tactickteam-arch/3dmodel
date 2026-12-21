@@ -38,21 +38,26 @@ const fzTop = 0.692;                                  // the freezer door, 45-69
 // 266-545 mm above its own; about 0.4 of the door's thickness across; their depth ESTIMATED)
 const GRIP_FR = { y0: 0.101, y1: 0.586, w: 0.03, d: 0.02 };
 const GRIP_FZ = { y0: 0.266, y1: 0.545, w: 0.03, d: 0.02 };
-// inside heights, ESTIMATED from Haier's open-door photo (0.52 px per mm up on the cabinet's front, NOTES.md)
-const frCeil = 1.64;                                  // fridge ceiling
-const frFloor = 0.736, fzCeil = 0.652;                // the mullion: fridge floor, freezer ceiling
-const fzFloor = 0.134;                                // freezer floor
-const s1 = 1.416, s2 = 1.251, s3 = 1.126;             // the fridge's three glass shelves
-const sCover = 0.966;                                 // the 2XBIGBOX's glass cover; the FRUITBOX stands on it
-const fbBottom = sCover + 0.002, fbTop = 1.108;       // the FRUITBOX, under shelf 3
-const vbBottom = frFloor + 0.004, vbTop = 0.95;       // the 2XBIGBOX
-const fzShelfTop = 0.451;                             // the freezer's glass shelf
-const drBottom = fzFloor + 0.004, drTop = 0.423;      // the FREEZEBOX drawer
+// inside heights, ESTIMATED. Haier's open-door photo of this code (pmg_g06) is the 237 L HRB-2872's render stretched to
+// 1685 mm (NOTES.md; the 21 Dec check against the sibling HRB-3152IBGKA-P), so the readings off it (0.52 px per mm up)
+// are scaled back by K to the 237 L's own heights, and the 125 mm of extra height (about 28 L, 265 - 237) is all fridge,
+// as in make_haier_hrb3152ibgka.mjs: ceiling, display and duct up 125 mm, shelf 1 up 80, shelf 2 up 40.
+const K = 1.56 / 1.685;                               // the 237 L's inside heights (the stretched photo's readings times K)
+const RISE = 0.125;                                   // this fridge's extra height, all in the fridge
+const frCeil = 1.64 * K + RISE;                       // fridge ceiling
+const frFloor = 0.736 * K, fzCeil = 0.652 * K;        // the mullion: fridge floor, freezer ceiling
+const fzFloor = 0.134 * K;                            // freezer floor
+const s1 = 1.416 * K + 0.08, s2 = 1.251 * K + 0.04, s3 = 1.126 * K; // the fridge's three glass shelves
+const sCover = 0.966 * K;                             // the 2XBIGBOX's glass cover; the FRUITBOX stands on it
+const fbBottom = sCover + 0.002, fbTop = 1.108 * K;   // the FRUITBOX, under shelf 3
+const vbBottom = frFloor + 0.004, vbTop = 0.95 * K;   // the 2XBIGBOX
+const fzShelfTop = 0.451 * K;                         // the freezer's glass shelf
+const drBottom = fzFloor + 0.004, drTop = 0.423 * K;  // the FREEZEBOX drawer
 // fridge door bins (ESTIMATED, open photo): floor above the door's bottom edge, end height, depth. Bottom to top: the
 // low bin, the BOTTLEGUARD, the middle bin, the top bin with the egg tray
 const BINS = [
-  { f: 0.067, h: 0.05, d: 0.08 }, { f: 0.333, h: 0.1, d: 0.11, print: true },
-  { f: 0.653, h: 0.065, d: 0.09 }, { f: 0.855, h: 0.07, d: 0.09, eggs: true },
+  { f: 0.067 * K, h: 0.05 * K, d: 0.08 }, { f: 0.333 * K, h: 0.1 * K, d: 0.11, print: true },
+  { f: 0.68, h: 0.065 * K, d: 0.09 }, { f: 0.92, h: 0.07 * K, d: 0.09, eggs: true },   // the top two raised with the door
 ];
 const linerFace = 0.016;
 const dimple = 0.006;                                 // the freezer door's moulded dimples stand 6 mm off its liner
@@ -161,10 +166,10 @@ const rails = (name, yTop, z0, z1) => { for (const sx of [-1, 1]) cab.add(box(na
   cab.add(box("DisplayHousing", 0.236, dh, 0.06, linerDk, 0, frCeil - dh / 2, zd - 0.03));
   const [w, h] = [0.226, 0.226 * 84 / 464];
   cab.add(plane("DisplayWindow", w, h, displayM, 0, frCeil - dh / 2, zd + 0.0007));
-  const dTop = 1.535, dH = 0.6;
+  const dTop = 1.535 * K + RISE, dH = 0.556;
   cab.add(plane("DuctPanel", 0.21, dH, ductM, 0, dTop - dH / 2, zIn + 0.0007));
-  // the NAVI plate again, sharp (print_navi.png, 64 x 60 mm, 300 mm under the duct's top), 0.9 mm over the duct
-  cab.add(plane("PrintNaviDecal", 0.064, 0.06, printNavi, 0, dTop - 0.3 - 0.03, zIn + 0.0016));
+  // the NAVI plate again, sharp (print_navi.png, 64 x 60 mm, 278 mm under the duct's top), 0.9 mm over the duct
+  cab.add(plane("PrintNaviDecal", 0.064, 0.06, printNavi, 0, dTop - 0.278 - 0.03, zIn + 0.0016));
 }
 
 // what slides out (FridgeTrays): the three shelves, the FRUITBOX, the cover and the 2XBIGBOX, with their food
@@ -200,8 +205,8 @@ function clearBox(prefix, w, y0, y1, z0, z1, printM, file, printY, M = { floor: 
 // the FRUITBOX (open photo: on the cover, under shelf 3; its word 95 mm up); the 2XBIGBOX (FzBox* are the names qa_bounds
 // reads; its word 76 mm up)
 const vbW = inW - 0.016, vbZ0 = zIn + 0.01, vbZ1 = frontFridge;
-clearBox("FruitBox", vbW, fbBottom, fbTop, vbZ0, vbZ1, printFruit, "print_fruit.png", 0.095);
-clearBox("FzBox", vbW, vbBottom, vbTop, vbZ0, vbZ1, printBigbox, "print_bigbox.png", 0.076);
+clearBox("FruitBox", vbW, fbBottom, fbTop, vbZ0, vbZ1, printFruit, "print_fruit.png", 0.095 * K);
+clearBox("FzBox", vbW, vbBottom, vbTop, vbZ0, vbZ1, printBigbox, "print_bigbox.png", 0.076 * K);
 
 // the freezer: two vents along the back of its ceiling, the glass shelf across it, the ICEMAKER on the shelf at the left,
 // the small vent on the back wall at the right, the two drawer tabs under the shelf, and the FREEZEBOX drawer (open photo)
@@ -212,12 +217,12 @@ clearBox("FzBox", vbW, vbBottom, vbTop, vbZ0, vbZ1, printBigbox, "print_bigbox.p
   rails("FreezerShelfRail", fzShelfTop - 0.006, zIn, z1 - 0.01);
   for (const x of [-0.1, 0.1]) cab.add(box("FreezerCeilingVent", 0.1, 0.004, 0.02, vent, x, fzCeil - 0.002, zIn + 0.03));
   for (const x of [-0.09, 0.11]) cab.add(box("FreezerDrawerTab", 0.07, 0.012, 0.02, vent, x, fzShelfTop - 0.018, z1 - 0.03));
-  cab.add(box("FreezerVent", 0.03, 0.06, 0.006, white, inW / 2 - 0.06, 0.51, zIn + 0.003));
-  for (let i = 0; i < 5; i++) cab.add(box("FreezerVentSlot", 0.012, 0.004, 0.002, vent, inW / 2 - 0.06, 0.49 + i * 0.01, zIn + 0.0065));
+  cab.add(box("FreezerVent", 0.03, 0.06 * K, 0.006, white, inW / 2 - 0.06, 0.51 * K, zIn + 0.003));
+  for (let i = 0; i < 5; i++) cab.add(box("FreezerVentSlot", 0.012, 0.004, 0.002, vent, inW / 2 - 0.06, (0.49 + i * 0.01) * K, zIn + 0.0065));
 }
 // the ICEMAKER (open photo: about 165 mm wide, 30 mm in from the left wall; its white housing over a clear bin, 145 mm
 // tall in all; depth ESTIMATED 200 mm): the two twist trays' tabs on the housing's front, the word along its top
-const icW = 0.165, icH = 0.142, icD = 0.2, bh = 0.065, icX = -inW / 2 + 0.03 + icW / 2, icZ1 = frontFreezer - 0.015, icZ0 = icZ1 - icD;
+const icW = 0.165, icH = 0.142 * K, icD = 0.2, bh = 0.065 * K, icX = -inW / 2 + 0.03 + icW / 2, icZ1 = frontFreezer - 0.015, icZ0 = icZ1 - icD;
 const iceM = group("IceMaker", icX, fzShelfTop, 0);
 {
   const bz = icZ1 - icD / 2;
@@ -243,7 +248,7 @@ cab.add(iceM);
 const drawer = group("FreezerDrawer");
 cab.add(drawer);
 const drW = inW - 0.016, drZ0 = zIn + 0.01, drZ1 = frontFreezer;
-clearBox("Drawer", drW, drBottom, drTop, drZ0, drZ1, printFreeze, "print_freezebox.png", 0.125, { floor: clear, sides: clear, front: frosted, rim: frosted }, drawer);
+clearBox("Drawer", drW, drBottom, drTop, drZ0, drZ1, printFreeze, "print_freezebox.png", 0.125 * K, { floor: clear, sides: clear, front: frosted, rim: frosted }, drawer);
 
 // ── groceries (stock_lg.mjs, food.mjs): vegetarian South Indian food, eggs, juices, water and soft drinks ──
 const stock = LGStock({ T3: `${TEX}/lg_glt3426`, TF: `${TEX}/food`, BR: `${TEX}/brands`, BRT: `${TEX}/brands/small` });
@@ -348,13 +353,13 @@ function settle(items, { tries = 1, spread = 0, bounds = null, ceil = Infinity, 
     }
     o.position.set(best.x, best.py, best.z);
     if (!best.fits) { left.push(o.name); o.removeFromParent(); continue; }
-    if (!best.steady) tipped.push(o.name);
+    if (!best.steady) { tipped.push(o.name); o.removeFromParent(); continue; }   // no steady spot: left out (as the HRB-3152IBGKA)
     const meshes = meshesOf(o);
     o.updateWorldMatrix(true, true);
     placed.push({ box: wbox(o), meshes, pts: pointsOf(meshes) });
   }
   if (left.length) console.warn(`settle: no room for ${left.join(", ")}`);
-  if (tipped.length) console.warn(`settle: no steady spot for ${tipped.join(", ")}`);
+  if (tipped.length) console.warn(`settle: no steady spot, left out: ${tipped.join(", ")}`);
 }
 {
   const v = trays.getObjectByName("FreshZoneStock"), B = { hw: vbW / 2 - 0.014, z0: vbZ0 + 0.02, z1: vbZ1 - 0.008 };
