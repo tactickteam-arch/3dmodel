@@ -1,0 +1,105 @@
+{
+  "products": [
+    {
+      "id": "lloyd-glwt805ehpmb",
+      "brand": "Lloyd",
+      "brandLogo": "/logos/lloyd.png",
+      "category": "Washing machine",
+      "model": "GLWT805EHPMB",
+      "name": "Lloyd Estello+ H 8 kg top-load washing machine",
+      "sangeethaUrl": "https://www.sangeetha.com/product-details/lloyd-estello-h-fully-automatic-top-load-8-0-kg-washing-machine-or-glwt805ehpmb-glwt805ehpmb/21240",
+      "shortName": "8 kg Estello+ H top-load washer",
+      "summary": "Lift the soft-closing glass lid, look into the steel drum at the pulsator, read the control panel, then place it in your home at its real size.",
+      "arTip": "Tap the lid to open it",
+      "glb": "/models/lloyd-glwt805ehpmb.glb",
+      "thumb": "/photos/lloyd-glwt805ehpmb/0.jpg",
+      "photos": ["/photos/lloyd-glwt805ehpmb/0.jpg", "/photos/lloyd-glwt805ehpmb/1.jpg", "/photos/lloyd-glwt805ehpmb/2.jpg", "/photos/lloyd-glwt805ehpmb/3.jpg"],
+      "placement": "floor",
+      "arLabel": "View in your home",
+      "orbit": "-30deg 66deg 125%",
+      "finishes": [
+        {
+          "name": "Mid Black",
+          "swatchColor": "#5d5e5c",
+          "usdz": "/models/usdz/lloyd-glwt805ehpmb-mid-black.usdz",
+          "itemCode": "GLWT805EHPMB",
+          "code": "GLWT805EHPMB"
+        }
+      ],
+      "parts": [
+        {
+          "key": "lid",
+          "label": "lid",
+          "node": "Lid",
+          "axis": "x",
+          "angle": -95,
+          "hint": true,
+          "zone": {
+            "closed": [
+              [-0.255, 0.914, -0.119],
+              [0.255, 0.948, 0.266]
+            ],
+            "open": [
+              [-0.255, 0.932, -0.167],
+              [0.255, 1.317, -0.1]
+            ]
+          }
+        }
+      ],
+      "size": {
+        "w": "54.2 cm",
+        "h": "101 cm",
+        "d": "55.2 cm"
+      },
+      "sizeNote": "Body only, 101 cm tall. Lloyd shows no lid-open, inside or back picture of this model, so those follow Lloyd's Novante top-load; the control panel is drawn from a small picture, and words it doesn't show clearly are left off",
+      "specs": [
+        ["Capacity", "8.0 kg"],
+        ["Type", "Fully automatic top load"],
+        ["Energy rating", "5 star, 0.0107 kWh/kg/cycle"],
+        ["Motor", "Induction motor, 1450 W"],
+        ["Heater", "In-built, anti-bacterial wash at 60 °C"],
+        ["Programmes", "10"],
+        ["Water levels", "8"],
+        ["Technology", "8 i-Sense, Zero (Low) Pressure, Swift Dry, child lock"],
+        ["Drum", "Steel drum, Puro Drum (reinforced glass in the outer drum)"],
+        ["Lid", "Soft closing toughened glass"],
+        ["Display", "LED, memory backup"],
+        ["Body", "Metal"],
+        ["Water use", "18.0 L/kg/cycle"],
+        ["Power", "230 V, 50 Hz"],
+        ["Warranty", "10 years on the motor"]
+      ],
+      "source": "https://havells.com/estello-h-fully-automatic-top-load-80-kg-glwt805ehpmb.html",
+      "hotspots": [
+        {
+          "title": "In-built heater",
+          "text": "Anti-bacterial washing with the in-built heater: it washes and sanitises clothes at 60 °C, getting rid of harmful bacteria, germs and allergens.",
+          "pos": [0.1, 0.9615, -0.1625],
+          "normal": [0, 0.777, 0.629],
+          "show": "always"
+        },
+        {
+          "title": "8 i-Sense Technology",
+          "text": "Activates automated features and in-built sensors for the best performance.",
+          "pos": [-0.06, 0.9935, -0.1865],
+          "normal": [0, 0.777, 0.629],
+          "show": "always"
+        },
+        {
+          "title": "Zero (Low) Pressure Technology",
+          "text": "Washes clothes even in low water pressure: the inlet valves work at very low pressure, so washing carries on when your home's water pressure drops.",
+          "pos": [0.15, 0.9975, -0.1895],
+          "normal": [0, 0.777, 0.629],
+          "show": "always"
+        },
+        {
+          "title": "Soft close glass lid",
+          "text": "Super silent, convenient and safe to use: the glass lid closes softly.",
+          "pos": [-0.17, 0.939, 0.076],
+          "normal": [0, 0.998, 0.05],
+          "show": "!lid"
+        }
+      ]
+    }
+  ]
+}

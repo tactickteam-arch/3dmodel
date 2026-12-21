@@ -1,0 +1,8 @@
+{
+ "node": "Cabinet",
+ "file": "lloyd_glwt805/label.png",
+ "width": 0.064,
+ "cx": 0.8,
+ "top": 0.17,
+ "note": "Lloyd's own label graphic for GLWT805EHPMB (2024-26, 0.0107 kWh/kg/cycle, 8.0 kg), cut out at its own 10 px/mm. No picture shows where the sticker sits on this model: the washer default, the front's top right just under the top cover (STANDARD 5a)."
+}
