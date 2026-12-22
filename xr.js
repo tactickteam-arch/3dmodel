@@ -9,7 +9,7 @@
 // that), then hands the session to runXR.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { MeshoptDecoder } from "/vendor/meshopt_decoder.mjs"; // the light web files are Meshopt-compressed
+import { MeshoptDecoder } from "/vendor/meshopt_decoder.module.js"; // the light web files are Meshopt-compressed (.js, not .mjs: the live server sends .mjs as application/octet-stream, which a module import refuses)
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { partAt, needsOf, hotspotShown } from "/site.js";
 

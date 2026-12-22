@@ -26,7 +26,7 @@ import { esc, cm, partAt, needsOf, CATEGORIES, finishPath, finishSlug } from "/s
 import { shownProducts } from "/live.js";
 import { radialTexture, roundRect, wrapText, makeTooltip, makeCard } from "/xr.js";
 import { loadPrices, mopOf, mopText } from "/prices.js";
-import { MeshoptDecoder } from "/vendor/meshopt_decoder.mjs"; // the light showroom files are Meshopt-compressed
+import { MeshoptDecoder } from "/vendor/meshopt_decoder.module.js"; // the light showroom files are Meshopt-compressed (.js, not .mjs: the live server sends .mjs as application/octet-stream, which a module import refuses)
 
 const NAVY = "#0E0E0F", COPPER = "#F58A29", COPPER_DK = "#B85A12", SLATE = "#5E6066", HAIR = "#E3E3E6";
 const FONT = "Outfit, Arial, sans-serif";
