@@ -248,6 +248,16 @@ if (doc) {
   }
 }
 
+// ── 3a2. every sliding part (trays, drawers, ice makers) clears the doors it needs open, all the way out
+// (slide_clear.mjs): no bin, lip, end or panel of the open door crossed at any 10 % step. One line per sliding part.
+if (doc) {
+  const { slideClear } = await import(`${SCR}/slide_clear.mjs`);
+  let res;
+  try { res = await slideClear({ entry, glbFile: file(entry.glb) }); }
+  catch (e) { res = [{ part: "?", ok: false, detail: `the check failed to run: ${e.message}` }]; }
+  for (const r of res) record("slide-clear", r.ok, r.detail);
+}
+
 // ── 3b. Android without WebXR AR (in-app browsers, Samsung Internet, phones without WebXR): Google's Scene Viewer opens
 // each colour's own file, made from this GLB by make_android.mjs; check_android.mjs holds each to the GLB, the Khronos
 // validator, Google's file requirements, the colour, real size and the link the page builds. One line per colour and check.
