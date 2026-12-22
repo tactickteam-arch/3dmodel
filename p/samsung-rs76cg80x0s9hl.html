@@ -15,7 +15,6 @@
 <meta property="og:image" content="https://3d.sangeetha.com/photos/samsung-rs76cg80x0s9hl/0.jpg">
 <meta property="og:image:alt" content="Samsung 653 L side-by-side refrigerator, Refined Inox">
 <meta name="twitter:card" content="summary">
-<link rel="preload" href="/models/samsung-rs76cg80x0s9hl.glb?v=7" as="fetch" crossorigin>
 <link rel="preload" href="/photos/samsung-rs76cg80x0s9hl/0.jpg" as="image">
 <meta name="theme-color" content="#0E0E0F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +23,174 @@
 <!-- speed: what every product needs starts downloading with the page (each product's own page adds its model) -->
 <link rel="preload" href="/products.json" as="fetch" crossorigin>
 <link rel="preload" href="/env/studio.hdr" as="fetch" crossorigin>
+<link rel="preload" href="/vendor/meshopt_decoder.js" as="script">
+<script>(function () {
+"use strict";
+if (window.s3dModel) return;
+var SPLIT = 1000000, PART = 650000, MAX_PARTS = 3;
+var STALL_RATE = 60 * 1024, STALL_MS = 2000, NO_ANSWER_MS = 8000, RETRIES = 5;
+var CACHE = "s3d-models-v1", KEEP = 80;
+var HASHED = /^\/models\/(web|show)\/[^/]+\.[0-9a-f]{10}\.glb$/;
+var log = [];
+var note = function (type, info) { log.push(Object.assign({ t: Math.round(performance.now()), type: type }, info)); };
+var manifestP = null;
+function manifest() {
+if (!manifestP) {
+manifestP = fetch("/models/manifest.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+.catch(function () { return { web: {}, show: {} }; });
+}
+return manifestP;
+}
+var baseName = function (glb) { return String(glb).replace(/^.*\//, "").replace(/\.glb$/, ""); };
+function pick(m, kind, glb, v) {
+var e = m && m[kind] && m[kind][baseName(glb)];
+if (e) return { url: "/models/" + kind + "/" + baseName(glb) + "." + e[0] + ".glb", bytes: e[1], light: true };
+return { url: glb + "?v=" + (v || 7), bytes: 0, light: false };
+}
+function resolve(product, kind, v) { return manifest().then(function (m) { return pick(m, kind, product.glb, v); }); }
+function cacheGet(url) {
+if (!HASHED.test(url) || !window.caches) return Promise.resolve(null);
+return caches.open(CACHE).then(function (c) { return c.match(url); }).then(function (r) { return r ? r.arrayBuffer() : null; }).catch(function () { return null; });
+}
+function cachePut(url, buf) {
+if (!HASHED.test(url) || !window.caches) return;
+caches.open(CACHE).then(function (c) {
+return c.put(url, new Response(buf.slice(0), { headers: { "Content-Type": "model/gltf-binary" } })).then(function () { return c.keys(); }).then(function (keys) {
+return Promise.all(keys.slice(0, Math.max(0, keys.length - KEEP)).map(function (k) { return c.delete(k); }));
+});
+}).catch(function () {});
+}
+var NO_RANGE = new Error("the server ignores Range");
+function part(url, from, to, ctx) {
+var chunks = [], got = 0, attempt = 0;
+function once() {
+var sig = ctx.signal;
+if (sig && sig.aborted) return Promise.reject(new Error("aborted"));
+var ac = new AbortController();
+var drop = function () { ac.abort(); };
+if (sig) sig.addEventListener("abort", drop, { once: true });
+var begin = performance.now(), body = 0, stalled = false, samples = [];
+var last = attempt >= RETRIES;
+var start = from + got, ranged = start > 0 || to != null;
+var headers = ranged ? { Range: "bytes=" + start + "-" + (to != null ? to - 1 : "") } : {};
+var timer = setInterval(function () {
+if (last) return;
+var now = performance.now();
+if (!body) { if (now - begin > NO_ANSWER_MS) { stalled = true; ac.abort(); } return; }
+samples.push([now, got]);
+while (samples.length > 1 && now - samples[1][0] >= STALL_MS) samples.shift();
+var a = samples[0];
+if (now - a[0] >= STALL_MS && (got - a[1]) * 1000 / (now - a[0]) < STALL_RATE) { stalled = true; ac.abort(); }
+}, 250);
+var cleanup = function () { clearInterval(timer); if (sig) sig.removeEventListener("abort", drop); };
+return fetch(url, { headers: headers, signal: ac.signal, cache: HASHED.test(url) ? "force-cache" : "default" }).then(function (r) {
+if (!r.ok) throw new Error("HTTP " + r.status);
+if (r.status === 200 && ranged && to != null) throw NO_RANGE;
+body = performance.now();
+samples.push([body, got]);
+var skip = r.status === 200 ? start : 0;
+var reader = r.body.getReader();
+var pump = function () {
+return reader.read().then(function (x) {
+if (x.done) return;
+var v = x.value;
+if (skip) { if (v.length <= skip) { skip -= v.length; return pump(); } v = v.subarray(skip); skip = 0; }
+chunks.push(v); got += v.length; ctx.onBytes(v.length);
+return pump();
+});
+};
+return pump();
+}).then(function () {
+cleanup();
+if (to != null && from + got < to) throw new TypeError("the transfer ended early");
+return { chunks: chunks, length: got };
+}, function (err) {
+cleanup();
+if (err === NO_RANGE || (sig && sig.aborted)) throw err;
+if (attempt >= RETRIES + 1 || /HTTP 4/.test(String(err))) throw err;
+note(stalled ? "stall" : "error", { url: url, at: from + got, attempt: attempt, ms: Math.round(performance.now() - begin) });
+attempt++;
+return once();
+});
+}
+return once();
+}
+function planParts(bytes) {
+if (!bytes || bytes < SPLIT) return [];
+var n = Math.min(MAX_PARTS, Math.ceil(bytes / PART)), size = Math.ceil(bytes / n), out = [];
+for (var i = 0; i < n; i++) out.push([i * size, Math.min(bytes, (i + 1) * size)]);
+return out;
+}
+function join(parts) {
+var len = 0, at = 0, i, j;
+for (i = 0; i < parts.length; i++) len += parts[i].length;
+var out = new Uint8Array(len);
+for (i = 0; i < parts.length; i++) for (j = 0; j < parts[i].chunks.length; j++) { out.set(parts[i].chunks[j], at); at += parts[i].chunks[j].length; }
+return out.buffer;
+}
+function download(url, bytes, onProgress, signal) {
+var total = 0, t0 = performance.now(), plan = planParts(bytes);
+var ctx = { signal: signal, onBytes: function (n) { total += n; if (onProgress) onProgress(total, bytes || 0); } };
+var single = function () { total = 0; return part(url, 0, null, ctx).then(function (p) { return join([p]); }); };
+var run;
+if (plan.length < 2) run = single();
+else {
+run = Promise.all(plan.map(function (pr) { return part(url, pr[0], pr[1], ctx); })).then(join, function (err) {
+if (err !== NO_RANGE) throw err;
+note("no-range", { url: url });
+return single();
+});
+}
+return run.then(function (buf) {
+var v = new DataView(buf);
+if (buf.byteLength < 20 || v.getUint32(0, true) !== 0x46546c67 || v.getUint32(8, true) !== buf.byteLength) throw new Error("model file is incomplete");
+note("done", { url: url, bytes: buf.byteLength, ms: Math.round(performance.now() - t0), parts: Math.max(1, plan.length) });
+return buf;
+});
+}
+var pending = new Map();
+function load(url, opts) {
+opts = opts || {};
+var hit = pending.get(url);
+if (hit) {
+if (opts.onProgress) { hit.listeners.push(opts.onProgress); if (hit.last) opts.onProgress(hit.last[0], hit.last[1]); }
+return hit.promise.then(function (b) { return b.slice(0); });
+}
+var entry = { keep: opts.keep !== false, listeners: [], last: null };
+var tell = function (n, total) { entry.last = [n, total]; entry.listeners.forEach(function (f) { f(n, total); }); };
+if (opts.onProgress) entry.listeners.push(opts.onProgress);
+entry.promise = cacheGet(url).then(function (cached) {
+if (cached) { note("cached", { url: url, bytes: cached.byteLength }); tell(cached.byteLength, cached.byteLength); return cached; }
+return download(url, opts.bytes || 0, tell, opts.signal).then(function (buf) { cachePut(url, buf); return buf; });
+});
+pending.set(url, entry);
+var settle = function () { if (!entry.keep || entry.failed) pending.delete(url); };
+entry.promise.then(settle, function () { entry.failed = true; pending.delete(url); });
+return entry.promise.then(function (b) { return b.slice(0); });
+}
+function blobUrl(url, opts) {
+var hit = pending.get(url);
+if (hit && hit.blob) {
+if (opts && opts.onProgress) { hit.listeners.push(opts.onProgress); if (hit.last) opts.onProgress(hit.last[0], hit.last[1]); }
+return hit.blob;
+}
+var p = load(url, Object.assign({ keep: true }, opts)).then(function (buf) { return URL.createObjectURL(new Blob([buf], { type: "model/gltf-binary" })); });
+var e = pending.get(url);
+if (e) e.blob = p;
+return p;
+}
+function early(url, bytes) {
+if (/[?&]model=full(&|$)/.test(location.search)) return;
+blobUrl(url, { bytes: bytes }).catch(function () {});
+}
+function useDecoder(ModelViewerElement) {
+var C = ModelViewerElement || (window.customElements && customElements.get("model-viewer"));
+if (C && !C.meshoptDecoderLocation) C.meshoptDecoderLocation = "/vendor/meshopt_decoder.js";
+}
+window.s3dModel = { manifest: manifest, pick: pick, resolve: resolve, load: load, blobUrl: blobUrl, early: early, useDecoder: useDecoder, log: log, HASHED: HASHED };
+manifest();
+})();
+s3dModel.early("/models/web/samsung-rs76cg80x0s9hl.e07808beb4.glb", 1687424);</script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -805,7 +972,7 @@ const parts = product.parts || [];
 const state = Object.fromEntries(parts.map((p) => [p.key, false]));
 // a colour chosen here goes into the address (addressFor, above), so the link people copy or share keeps it
 const onWall = product.placement === "wall";
-initRoom({ product, model: model(product.glb), parts, onWall, toast, openButton: $("btnRoom") });
+initRoom({ product, model: () => modelSrc, parts, onWall, toast, openButton: $("btnRoom") });
 $("btnRoom")?.addEventListener("click", () => track("ROOM"));
 
 document.title = `${product.brand} ${product.model} in 3D and AR`;
@@ -827,7 +994,26 @@ mv.cameraOrbit = orbit();
 mv.arPlacement = onWall ? "wall" : "floor";
 // a unit on the wall turns as far as its sides, not round to its flat back, which looked broken to a shopper
 if (onWall) { mv.maxCameraOrbit = "100deg 157.5deg 300%"; document.querySelector('.controls .view[data-view="back"]').classList.add("hide"); }
-mv.src = model(product.glb);
+// The light web file (models/web, made by pipeline/scripts/make_web.mjs; modelload.js): fetched so a stalled transfer
+// is picked up again on a new connection, and handed to model-viewer, the room view and the headsets as one blob.
+// A product that has none yet, or a browser that can't read it, gets the full GLB.
+let modelSrc = model(product.glb), lightSrc = null;
+const loadModel = async () => {
+  const S3 = window.s3dModel;
+  try {
+    const info = await S3.resolve(product, "web");
+    if (info.light && new URLSearchParams(location.search).get("model") !== "full") { // (?model=full: the full GLB, to compare)
+      const bar = $("progress").querySelector("i");
+      lightSrc = await S3.blobUrl(info.url, { bytes: info.bytes, onProgress: (n, total) => { if (total) bar.style.width = `${Math.min(92, Math.round((100 * n) / total))}%`; } });
+      modelSrc = lightSrc;
+      S3.useDecoder(await customElements.whenDefined("model-viewer"));
+    }
+  } catch (err) { console.warn("light model failed, using the full file", err); modelSrc = model(product.glb); lightSrc = null; }
+  mv.src = modelSrc;
+};
+// a file model-viewer can't open (no WebP or WebAssembly, or a file that didn't arrive whole): the full GLB, once
+mv.addEventListener("error", () => { if (lightSrc && mv.src === lightSrc) { console.warn("light model failed, using the full file"); lightSrc = null; modelSrc = model(product.glb); mv.src = modelSrc; } });
+loadModel();
 $("specs").innerHTML = product.specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
 $("credit").innerHTML = `3D model made for Sangeetha from ${esc(product.brand)}’s official photos and published size (${esc(product.size.w)} W × ${esc(product.size.h)} H × ${esc(product.size.d)} D). <a href="${esc(product.source)}" target="_blank" rel="noopener">${esc(product.brand)} product page</a> · Demo by Tanmay Agarwal`;
 $("brandLogo").src = product.brandLogo;
@@ -1767,7 +1953,7 @@ async function openHeadset(mode) {
     const [xr, s] = await Promise.all([loadXR(), sessionReq]);
     session = s;
     await xr.runXR(session, {
-      mode, product, src: model(product.glb), finishIndex, parts: { ...state },
+      mode, product, src: modelSrc, finishIndex, parts: { ...state },
       onEnd: async ({ parts: after, finishIndex: fi }) => {
         // carry the headset's door and finish state back to the page, one part at a time as on the page
         // (a part inside another waits for it, and the model has a clip only for one part moving)

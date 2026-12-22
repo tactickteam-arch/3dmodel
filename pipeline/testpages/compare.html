@@ -8,12 +8,26 @@
 // test page: renders a model from a given orbit, optionally posed at the end of a clip
 const q = new URLSearchParams(location.search);
 const mv = document.getElementById("mv");
+// the light web files are Meshopt-compressed; model-viewer loads the decoder when told where it is
+customElements.whenDefined("model-viewer").then((C) => { C.meshoptDecoderLocation = "/vendor/meshopt_decoder.js"; });
 mv.cameraOrbit = q.get("orbit") || "0deg 90deg auto";
+// fov=4deg and target="x y z" (metres) for a close-up
+if (q.get("fov")) { mv.fieldOfView = q.get("fov"); mv.minFieldOfView = "1deg"; mv.maxFieldOfView = "60deg"; }
+if (q.get("target")) mv.cameraTarget = q.get("target");
 if (q.get("w")) { document.getElementById("box").style.width = q.get("w") + "px"; document.getElementById("box").style.height = q.get("h") + "px"; }
-mv.src = q.get("src");
+// src may be a manifest entry ("web:<id>") as well as an address
+const src = q.get("src") || "";
+(async () => {
+  let url = src;
+  const m = /^(web|show):(.+)$/.exec(src);
+  if (m) { const man = await (await fetch("/models/manifest.json")).json(); const e = man[m[1]][m[2]]; url = `/models/${m[1]}/${m[2]}.${e[0]}.glb`; }
+  await customElements.whenDefined("model-viewer");
+  mv.src = url;
+})();
 mv.addEventListener("load", async () => {
-  const a = q.get("anim");
-  if (a) { mv.animationName = a; await mv.updateComplete; mv.currentTime = 0; mv.play({ repetitions: 1 }); await new Promise((r) => setTimeout(r, 1600)); }
+  // anim=<clip>[,<clip>...]: each played to its end in turn (a part that needs another opens after it)
+  for (const a of (q.get("anim") || "").split(",").filter(Boolean)) { mv.animationName = a; await mv.updateComplete; mv.currentTime = 0; mv.play({ repetitions: 1 }); await new Promise((r) => setTimeout(r, 1600)); }
+  if (q.get("fov") || q.get("target")) { mv.jumpCameraToGoal?.(); await new Promise((r) => setTimeout(r, 400)); }
   window.__ready = true;
 });
 </script>

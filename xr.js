@@ -9,6 +9,7 @@
 // that), then hands the session to runXR.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "/vendor/meshopt_decoder.mjs"; // the light web files are Meshopt-compressed
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { partAt, needsOf, hotspotShown } from "/site.js";
 
@@ -121,7 +122,7 @@ export async function runXR(session, { mode, product, src = product.glb, finishI
 
   // ── product ── (the page's own file and cache key, so it isn't fetched twice)
   let gltf;
-  try { gltf = await new GLTFLoader().loadAsync(src); }
+  try { gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(src); }
   catch (err) { renderer.dispose(); pmrem.dispose(); renderer.domElement.remove(); throw err; }
   const model = gltf.scene;
   // full anisotropic filtering: print, labels and grain stay sharp on a face seen at a slant (three.js's default is none)

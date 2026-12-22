@@ -3,7 +3,7 @@
 # the GLB from its builder (run on a copy of the product's entry), then an Apple file for each colour, plus the -free
 # copy for a floor product, each packed, validated and loaded in RealityKit.
 # --install then copies the GLB and the Apple files into models/, makes each colour's Android Scene Viewer file from that
-# GLB (models/android/<id>/, make_android.mjs), and copies the entry (with the zones the builder measured) back to
+# GLB (models/android/<id>/, make_android.mjs), makes its light web and showroom files (make_web.mjs), and copies the entry (with the zones the builder measured) back to
 # pipeline/entries/<id>.json. It never touches products.json: an entry goes in only at promotion (STANDARD.md step 10).
 # usage: pipeline/scripts/build_product.sh <id> <builder, e.g. make_lg_glt3426.mjs> [--install]
 set -euo pipefail
@@ -36,4 +36,6 @@ if [ "$INSTALL" = --install ]; then
   cp "$STAGE/entry.json" "$SITE/pipeline/entries/$ID.json"
   # Android without WebXR: each colour's Scene Viewer file, made from the GLB just installed (it reads that file's bytes)
   node "$SITE/pipeline/scripts/make_android.mjs" "$ID" --entry "$STAGE/entry.json"
+  # the light files the pages load (models/web, models/show) and models/manifest.json, made from the GLB just installed
+  node "$SITE/pipeline/scripts/make_web.mjs" "$ID"
 fi

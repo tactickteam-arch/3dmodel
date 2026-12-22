@@ -2,6 +2,11 @@
 // make_pages.mjs has written one (Vercel serves a file before it rewrites), otherwise product.html; a short link
 // under /id/ with no page of its own is the catalogue; /compare and /showroom are
 // their pages (cleanUrls), and so is any address under them (/showroom/<id> opens with that product in front).
+// Range requests are answered (206) as the real server does. NETSIM="ttfb=1200,rate=1500000,fast=1400000,slow=25000,p=1"
+// imitates the bad connection of 21 Dec 2026 for each file response: ttfb ms before the first byte, then `rate` bytes/s
+// for the first `fast` bytes of the response and `slow` bytes/s after that, in a share `p` (0..1) of the responses.
+// (only the .glb files under /models/ are slowed; pages, scripts and the manifest are not.)
+// NORANGE=1 ignores Range (sends 200 and everything), as a server or proxy without range support does.
 // usage: node serve.mjs <siteDir> <port> [extraDir mounted at /__test]
 import http from "node:http";
 import fs from "node:fs";
@@ -9,6 +14,38 @@ import path from "node:path";
 
 const [root, port, extra] = process.argv.slice(2);
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".glb": "model/gltf-binary", ".gltf": "model/gltf+json", ".usdz": "model/vnd.usdz+zip", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml" };
+const SIM = process.env.NETSIM ? Object.fromEntries(process.env.NETSIM.split(",").map((kv) => kv.split("="))) : null;
+const sim = SIM && { ttfb: +(SIM.ttfb || 0), rate: +(SIM.rate || 1.5e6), fast: +(SIM.fast || 1.4e6), slow: +(SIM.slow || 25000), p: SIM.p === undefined ? 1 : +SIM.p };
+function send(req, res, file, p) {
+  const size = fs.statSync(file).size, type = TYPES[path.extname(file)] || "application/octet-stream";
+  let start = 0, end = size - 1, status = 200;
+  const m = process.env.NORANGE ? null : /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || ""); // NORANGE=1: a server that ignores Range
+  if (m && (m[1] || m[2])) {
+    start = m[1] ? +m[1] : Math.max(0, size - +m[2]);
+    end = m[1] && m[2] ? Math.min(+m[2], size - 1) : size - 1;
+    if (start > end || start >= size) { res.writeHead(416, { "Content-Range": `bytes */${size}` }); res.end(); return; }
+    status = 206;
+  }
+  const headers = { "Content-Type": type, "Accept-Ranges": "bytes", "Content-Length": end - start + 1, "Cache-Control": "public, max-age=0, must-revalidate" };
+  if (status === 206) headers["Content-Range"] = `bytes ${start}-${end}/${size}`;
+  const slowed = sim && p.startsWith("/models/") && p.endsWith(".glb") && Math.random() < sim.p;
+  if (!slowed) { res.writeHead(status, headers); fs.createReadStream(file, { start, end }).pipe(res); return; }
+  setTimeout(() => {
+    if (res.destroyed) return;
+    res.writeHead(status, headers);
+    const data = fs.readFileSync(file).subarray(start, end + 1);
+    let at = 0;
+    const tick = () => {
+      if (res.destroyed || res.writableEnded) return;
+      const rate = at < sim.fast ? sim.rate : sim.slow, n = Math.min(at < sim.fast ? 16384 : 4096, data.length - at);
+      res.write(data.subarray(at, at + n));
+      at += n;
+      if (at >= data.length) { res.end(); return; }
+      setTimeout(tick, (n / rate) * 1000);
+    };
+    tick();
+  }, sim.ttfb);
+}
 http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
   let base = root;
@@ -24,6 +61,5 @@ http.createServer((req, res) => {
   else if (/^\/id(\/|$)/.test(p) && !p.endsWith(".html")) p = "/index.html";
   const file = path.join(base, path.normalize(p));
   if (!file.startsWith(base) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end("not found"); return; }
-  res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
-  fs.createReadStream(file).pipe(res);
+  send(req, res, file, p);
 }).listen(+port, () => console.log("serving", root, "on", port));

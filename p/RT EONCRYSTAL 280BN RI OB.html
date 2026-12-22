@@ -24,6 +24,8 @@
 <!-- speed: what every product needs starts downloading with the page (each product's own page adds its model) -->
 <link rel="preload" href="/products.json" as="fetch" crossorigin>
 <link rel="preload" href="/env/studio.hdr" as="fetch" crossorigin>
+<link rel="preload" href="/vendor/meshopt_decoder.js" as="script">
+<script src="/modelload.js"></script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -805,7 +807,7 @@ const parts = product.parts || [];
 const state = Object.fromEntries(parts.map((p) => [p.key, false]));
 // a colour chosen here goes into the address (addressFor, above), so the link people copy or share keeps it
 const onWall = product.placement === "wall";
-initRoom({ product, model: model(product.glb), parts, onWall, toast, openButton: $("btnRoom") });
+initRoom({ product, model: () => modelSrc, parts, onWall, toast, openButton: $("btnRoom") });
 $("btnRoom")?.addEventListener("click", () => track("ROOM"));
 
 document.title = `${product.brand} ${product.model} in 3D and AR`;
@@ -827,7 +829,26 @@ mv.cameraOrbit = orbit();
 mv.arPlacement = onWall ? "wall" : "floor";
 // a unit on the wall turns as far as its sides, not round to its flat back, which looked broken to a shopper
 if (onWall) { mv.maxCameraOrbit = "100deg 157.5deg 300%"; document.querySelector('.controls .view[data-view="back"]').classList.add("hide"); }
-mv.src = model(product.glb);
+// The light web file (models/web, made by pipeline/scripts/make_web.mjs; modelload.js): fetched so a stalled transfer
+// is picked up again on a new connection, and handed to model-viewer, the room view and the headsets as one blob.
+// A product that has none yet, or a browser that can't read it, gets the full GLB.
+let modelSrc = model(product.glb), lightSrc = null;
+const loadModel = async () => {
+  const S3 = window.s3dModel;
+  try {
+    const info = await S3.resolve(product, "web");
+    if (info.light && new URLSearchParams(location.search).get("model") !== "full") { // (?model=full: the full GLB, to compare)
+      const bar = $("progress").querySelector("i");
+      lightSrc = await S3.blobUrl(info.url, { bytes: info.bytes, onProgress: (n, total) => { if (total) bar.style.width = `${Math.min(92, Math.round((100 * n) / total))}%`; } });
+      modelSrc = lightSrc;
+      S3.useDecoder(await customElements.whenDefined("model-viewer"));
+    }
+  } catch (err) { console.warn("light model failed, using the full file", err); modelSrc = model(product.glb); lightSrc = null; }
+  mv.src = modelSrc;
+};
+// a file model-viewer can't open (no WebP or WebAssembly, or a file that didn't arrive whole): the full GLB, once
+mv.addEventListener("error", () => { if (lightSrc && mv.src === lightSrc) { console.warn("light model failed, using the full file"); lightSrc = null; modelSrc = model(product.glb); mv.src = modelSrc; } });
+loadModel();
 $("specs").innerHTML = product.specs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
 $("credit").innerHTML = `3D model made for Sangeetha from ${esc(product.brand)}’s official photos and published size (${esc(product.size.w)} W × ${esc(product.size.h)} H × ${esc(product.size.d)} D). <a href="${esc(product.source)}" target="_blank" rel="noopener">${esc(product.brand)} product page</a> · Demo by Tanmay Agarwal`;
 $("brandLogo").src = product.brandLogo;
@@ -1767,7 +1788,7 @@ async function openHeadset(mode) {
     const [xr, s] = await Promise.all([loadXR(), sessionReq]);
     session = s;
     await xr.runXR(session, {
-      mode, product, src: model(product.glb), finishIndex, parts: { ...state },
+      mode, product, src: modelSrc, finishIndex, parts: { ...state },
       onEnd: async ({ parts: after, finishIndex: fi }) => {
         // carry the headset's door and finish state back to the page, one part at a time as on the page
         // (a part inside another waits for it, and the model has a clip only for one part moving)

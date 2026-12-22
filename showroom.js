@@ -26,6 +26,7 @@ import { esc, cm, partAt, needsOf, CATEGORIES, finishPath, finishSlug } from "/s
 import { shownProducts } from "/live.js";
 import { radialTexture, roundRect, wrapText, makeTooltip, makeCard } from "/xr.js";
 import { loadPrices, mopOf, mopText } from "/prices.js";
+import { MeshoptDecoder } from "/vendor/meshopt_decoder.mjs"; // the light showroom files are Meshopt-compressed
 
 const NAVY = "#0E0E0F", COPPER = "#F58A29", COPPER_DK = "#B85A12", SLATE = "#5E6066", HAIR = "#E3E3E6";
 const FONT = "Outfit, Arial, sans-serif";
@@ -75,7 +76,9 @@ const NEAR = light ? 10 : 14, NEAR_XR = 8, HYST = 3;
 // boxes with their photos (each model would be a few dozen pixels), and spends its data on the ones you go to
 const SEE = light ? 12 : 26;
 const TEX_MAX = light || canVR ? 1024 : 4096;
-const PARALLEL = light ? 1 : 2;
+// downloads at once: a file is a few hundred KB and the server answers slowly (up to 2 s before the first byte), so
+// several at once is what fills the aisle quickly; parsing one after another happens in the browser anyway
+const PARALLEL = clamp(Math.round(+params.get("par") || (light ? 3 : 6)), 1, 8);
 
 // ── layout, in metres: x across the hall, z into it (the entrance is at z = 0, the hall runs to -D) ──
 const GAP = 0.34;      // between neighbours
@@ -1483,7 +1486,7 @@ function stepFades(now) {
 for (const s of slots) s.frontMat = s.box.material[1];
 
 // ── loading: the nearest models, CAP at most, one or two at a time ──
-const gltfLoader = new GLTFLoader();
+const gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const ldr = { cap: CAP, near: NEAR, inFlight: 0, maxSeen: 0, loads: 0, unloads: 0, log: [] };
 const busyCount = () => slots.reduce((n, s) => n + (s.model || s.loading ? 1 : 0), 0);
 const seen = () => { ldr.maxSeen = Math.max(ldr.maxSeen, busyCount()); };
@@ -1542,12 +1545,22 @@ function progress(wanted) {
 let planTimer = 0;
 const planSoon = () => { clearTimeout(planTimer); planTimer = setTimeout(planLoads, 60); };
 
+// The product's showroom file (models/show: a few hundred KB, no food, fixed parts merged), or its web file when the
+// fridge is to be filled, or its full GLB while it has neither (modelload.js)
+async function fetchGltf(s) {
+  const S3 = window.s3dModel;
+  try {
+    const info = await S3.resolve(s.p, s.filled ? "web" : "show");
+    if (info.light) return await gltfLoader.parseAsync(await S3.load(info.url, { bytes: info.bytes, keep: false }), "");
+  } catch (err) { console.warn("showroom: the light file of", s.p.id, "failed, using the full one", err); }
+  return gltfLoader.loadAsync(model(s.p.glb));
+}
 async function load(s) {
   s.loading = true;
   ldr.inFlight++; ldr.loads++;
   seen();
   try {
-    const gltf = await gltfLoader.loadAsync(model(s.p.glb));
+    const gltf = await fetchGltf(s);
     await prepare(s, gltf);
     // its shaders are made before it is shown, so the swap from the stand-in costs no frame
     await renderer.compileAsync(gltf.scene, xr ? xr.cam : camera, scene).catch(() => {});
@@ -1699,9 +1712,10 @@ function shrink(t) {
 function plainCopy(g) {
   const out = new THREE.BufferGeometry();
   for (const [name, a] of Object.entries(g.attributes)) {
-    const arr = new a.array.constructor(a.count * a.itemSize);
+    // floats, whatever the file stores (the light files keep positions and normals as 16-bit integers, normalized)
+    const arr = new Float32Array(a.count * a.itemSize);
     for (let i = 0; i < a.count; i++) for (let k = 0; k < a.itemSize; k++) arr[i * a.itemSize + k] = a.getComponent(i, k);
-    out.setAttribute(name, new THREE.BufferAttribute(arr, a.itemSize, a.normalized));
+    out.setAttribute(name, new THREE.BufferAttribute(arr, a.itemSize, false));
   }
   if (g.index) out.setIndex(new THREE.BufferAttribute(g.index.array.slice(), 1));
   return out;
@@ -1709,7 +1723,8 @@ function plainCopy(g) {
 function compact(root, movers) {
   root.updateMatrixWorld(true);
   const ownerOf = (o) => { for (let n = o.parent; n; n = n.parent) if (n === root || movers.has(n)) return n; return root; };
-  const layout = (g) => Object.entries(g.attributes).map(([k, a]) => `${k}:${a.itemSize}:${a.normalized}:${a.array?.constructor.name}:${a.gpuType}`).sort().join() + (g.index ? "|i" : "");
+  // (plainCopy makes every attribute plain floats, so only the names and sizes decide)
+  const layout = (g) => Object.entries(g.attributes).map(([k, a]) => `${k}:${a.itemSize}`).sort().join() + (g.index ? "|i" : "");
   const groups = new Map(), local = new THREE.Matrix4(), inv = new THREE.Matrix4();
   root.traverse((o) => {
     // see-through pieces that don't write depth (bins, frosted covers) blend the same in any order, so they merge too

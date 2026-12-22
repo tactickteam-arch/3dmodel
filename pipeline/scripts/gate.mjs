@@ -258,6 +258,29 @@ if (doc) {
   for (const r of res) record("android-sceneviewer", r.status === "PASS", `${r.key}: ${r.detail}`, r.status === "WARN");
 }
 
+// ── the light files the pages load (models/web and models/show, make_web.mjs): made from this GLB as it is now, and holding
+// the same product: its parts on the same nodes in the same places, every clip, name, extras and colour. The product page,
+// the room view, the headsets and Chrome's AR read the web file; the showroom reads the show file. A product with no
+// files still works (the pages fall back to its GLB) but loads slowly, so it doesn't pass.
+if (doc) {
+  const { check } = await import(`${SCR}/make_web.mjs`);
+  const wid = path.basename(entry.glb, ".glb");
+  const stale = check([wid]);
+  record("web-files", !stale.length, stale.length ? `${stale.join("; ")}. Run: node pipeline/scripts/make_web.mjs ${wid}` : "models/web and models/show are current");
+  if (!stale.length) {
+    const { checkProduct } = await import(`${SCR}/check_web.mjs`);
+    const { readManifest } = await import(`${SCR}/make_web.mjs`);
+    const man = readManifest();
+    for (const kind of ["web", "show"]) {
+      let r;
+      try { r = await checkProduct(wid, kind, { entry }); } catch (e) { r = { fails: [`the check failed to run: ${e.message}`], notes: [] }; }
+      record(`web-files-${kind}`, !r.fails.length, r.fails.length ? r.fails.slice(0, 3).join("; ") : r.notes.join("; "));
+      const mb = man[kind][wid].b / 1048576, limit = kind === "web" ? 1.2 : 0.4;
+      record(`${kind}-size`, mb <= limit, `${MB(man[kind][wid].b)} MB (aim ${limit} MB, at most ${limit * 2} MB)`, mb <= limit * 2);
+    }
+  }
+}
+
 // ── 4. the page tests, on a staging catalogue with only this product on show ──
 let server = null;
 if (!fast) {

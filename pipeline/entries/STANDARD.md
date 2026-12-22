@@ -40,7 +40,8 @@ The slug (folder names) is `<brand>_<short model>`, for example `lg_glt3426`. Th
 - a product is not done until every one of its item links opens that product in that colour on the live site.
 
 **Every product has:**
-- a GLB (web, Android, headsets);
+- a GLB (the full file: Android's Scene Viewer file, downloads and the gate are made from it);
+- its two light files, `models/web/<id>.<hash>.glb` (the product page, room view, headsets, Chrome's AR) and `models/show/<id>.<hash>.glb` (the showroom), made from the GLB by `make_web.mjs`, and its entry in `models/manifest.json`;
 - for each colour, a USDZ and a `-free` copy (floor products only);
 - a Quick Look banner, 4 photos and the brand logo;
 - a complete `products.json` entry and `p/<id>.html`.
@@ -63,6 +64,7 @@ From those, the page gives it the studio-lit 3D view, a button per moving part, 
 3. **Textures:** `pipeline/scripts/tex_<slug>.py` writes to `pipeline/tex/<slug>/`. Re-set all text sharp. Look at each texture next to its source.
 4. **Builder:** `pipeline/build3d/make_<slug>.mjs`, copied from its category's reference builder, writing `pipeline/entries/<id>.json`. Fridges stock through `stock_lg.mjs` and `food.mjs`, with `fit: true`. Never run a builder against the real `products.json`.
 5. **Apple files:** `make_usdz.mjs` then `package_usdz.py`, for each colour and its `-free` copy. `build_product.sh` does steps 4 and 5 (and the label, 5a) in one go.
+5-web. **Light files.** `node pipeline/scripts/make_web.mjs <id>` (run it after the GLB is installed, at the end of `build_product.sh --install`, and again after any change to the GLB) makes the two light files and rewrites `models/manifest.json` from the files. The pages ask the manifest for a product's files by its id and fall back to the full GLB when it isn't in it. The gate's `web-files` checks (`check_web.mjs`) hold each file to its GLB: same nodes, names, extras, colours, clips, every moving node's own pose, vertices within 0.1 mm (web) or 1 mm (show). Commit the new files, the product's old ones (deleted) and the manifest with the product; a ship script that commits one product at a time runs `make_web.mjs --manifest --tracked <id>` first, so the manifest lists only what is committed and this product.
 5a. **Energy label** (17 Nov 2026, Sangeetha: "stickers not showing"). Find this model's own BEE star label: the maker's gallery, Sangeetha's listing images, BEE's register (beestarlabel.com). Use it only if its Model line names this model (per colour when the colours have their own codes) and its label period is current. When none of those has it, a label image the brand put on a marketplace listing may be used if BEE's register confirms its figures (Haier HW70, 18 Nov); name only the brand in committed files.
     - Cut it out with `tex_bee_label.py` (64-colour PNG) into `pipeline/tex/<slug>/bee_label*.png`, or redraw it from the register with a same-series template only when the register has every field the label prints (`tex_godrej_eon366_label.py`).
     - Add `<id>` to `pipeline/entries/labels.json`: the part it sits on, size (fridge labels 90 mm wide, washer labels 64 mm, AC labels from the photo), and where. Put it where a maker, Sangeetha or store photo shows it; otherwise the top door's upper corner (fridge) or the front's top right clear of the door (washer), and say so in NOTES.md.
@@ -99,6 +101,7 @@ From those, the page gives it the studio-lit 3D view, a button per moving part, 
 | entry, specs, hotspots, parts, source | All entry fields are present. There are at least 8 spec rows, exactly 4 complete feature callouts, 1 to 5 parts (each door its own part; each with its node, axis or slide and zones, and one marked `hint`) and the maker's page as `source`. |
 | photos, files | 4 photos at 900 × 900, plus the model, thumbnail, logo, Quick Look banner and every Apple file, including the `-free` copies. |
 | glb-size, usdz-size | Within the budget (section 10). |
+| web-files, web-files-web, web-files-show, web-size, show-size | The light files exist, are made from this GLB as it is now, and hold the same product (`check_web.mjs`): parts, names, extras, colours, clips and places as the GLB's. The web file is within 1.2 MB (warning up to 2.4 MB, a fridge with its food is about 1.5 MB), the show file within 0.4 MB (warning up to 0.8 MB). |
 | gltf-valid | The GLB has 0 errors in the Khronos glTF validator, which reads it as Android's viewer and WebXR do. Missing tangents are only warnings. |
 | dims | No point is more than 3 mm outside the published W × H × D, and the body is no more than 3 mm short of it. Parts that really stick out are listed with their source (section 8). |
 | stands | Lowest point within 2 mm of the floor. A floor product is centred within 5 mm on x and 2 cm on z. A wall unit's back is at z 0. |

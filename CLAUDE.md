@@ -16,6 +16,7 @@ A static site that shows Sangeetha's appliances in 3D and AR:
   - `p/<id>.html`: product.html with each product's own title and link preview, made by `pipeline/scripts/make_pages.mjs`. Edit product.html, never these; run it after changing product.html or a product's name, summary, photo or `hidden` flag.
   - `products.json`
   - `models/` (GLB, plus USDZ in `models/usdz/`), `photos/`, `logos/`, `banners/` (the Quick Look banners)
+  - `models/web/`, `models/show/` and `models/manifest.json`: the light files the pages load, made from each GLB by `pipeline/scripts/make_web.mjs <id>` (never edit them); `modelload.js` fetches them (parallel Range requests, stall pickup, Cache Storage); `vendor/` holds the Meshopt decoder. The full GLB, `models/usdz/` and `models/android/` are what AR uses and stay as they are.
 - **`pipeline/`** (not deployed):
   - `build3d/` holds the Node and three.js builders, one per product, plus `lib.mjs` and `make_usdz.mjs`.
   - `scripts/` holds textures, packaging, the local server and the browser tests.

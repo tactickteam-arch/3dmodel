@@ -7,6 +7,9 @@
 //    later, so a shared /p/<id> link otherwise showed "Product in 3D and AR" with no picture.
 //    Vercel serves /p/<id> from p/<id>.html (cleanUrls); any other id still falls through to product.html
 //    (vercel.json), and so does serve.mjs locally.
+//    The light web file (models/manifest.json, made by make_web.mjs) is started with the page too: modelload.js is
+//    put into the head as it is, with a call that begins that product's download at once, so it is under way before
+//    the page's own scripts have loaded. A product with no light file yet preloads its full GLB, as before.
 // 2. Short links by Sangeetha's Product ID, for the store app's AR link field and QR codes. Each is a tiny page
 //    that sends the visitor on, keeping the query string (?embed and the rest):
 //      id/<Sangeetha Product ID>.html → /p/<id>, for each product on show whose sangeethaUrl ends in its ID, and
@@ -50,6 +53,11 @@ export function checkSite(site) {
   return site;
 }
 
+// modelload.js without its comments and indentation, to sit in every product page's head
+function minify(js) {
+  return js.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("//")).map((l) => l.replace(/\s\/\/ [^"'`]*$/, "")).join("\n");
+}
+
 // a page that sends a short link on to its page here, with the visitor's query string and #part
 const redirect = (to) => `<!doctype html>
 <!-- made by pipeline/scripts/make_pages.mjs: a short link, sent on to its page here -->
@@ -88,7 +96,8 @@ export function productIds(shown) {
 // What every made file should hold, as a map of path (from the site's root) → text, plus notes for the person
 // running it. It reads and writes nothing, so the tests can call it with a made-up config.
 // compareHtml and showroomHtml are left alone when not given.
-export function build({ site, products, productHtml, indexHtml, compareHtml, showroomHtml, vercelJson }) {
+// manifest and modelLoad (the text of modelload.js) are optional: without them a page preloads the full GLB
+export function build({ site, products, productHtml, indexHtml, compareHtml, showroomHtml, vercelJson, manifest = null, modelLoad = null }) {
   const ORIGIN = site.publicOrigin;
   const files = new Map(), notes = [], taken = new Set(); // taken: lower-case paths (the Mac's disk ignores case, the server doesn't)
   const shown = products.filter((p) => !p.hidden);
@@ -99,7 +108,12 @@ export function build({ site, products, productHtml, indexHtml, compareHtml, sho
   const modelV = productHtml.match(/const model = \(url\) => `\$\{url\}\?v=(\w+)`;/)?.[1];
   if (!modelV) throw new Error("product.html: the model address (const model = ...?v=) has changed; update make_pages.mjs");
   if (!productHtml.includes('<model-viewer id="viewer"\n')) throw new Error("product.html: the <model-viewer id=\"viewer\" line has changed; update make_pages.mjs");
+  const LOAD_TAG = '<script src="/modelload.js"></script>';
+  if (modelLoad && !productHtml.includes(LOAD_TAG)) throw new Error("product.html: the modelload.js script line has changed; update make_pages.mjs");
+  const loadText = modelLoad && minify(modelLoad);
   const page = (p, at, model) => {
+    const web = manifest?.web?.[p.glb.replace(/^.*\//, "").replace(/\.glb$/, "")];
+    const webUrl = web ? `/models/web/${p.glb.replace(/^.*\//, "").replace(/\.glb$/, "")}.${web[0]}.glb` : null;
     const url = `${ORIGIN}/p/${encodeURI(at)}`;
     const tags = [
       `<title>${attr(`${p.brand} ${model} in 3D and AR`)}</title>`,
@@ -114,7 +128,7 @@ export function build({ site, products, productHtml, indexHtml, compareHtml, sho
       `<meta property="og:image:alt" content="${attr(p.name)}">`,
       `<meta name="twitter:card" content="summary">`, // the photos are square
       // speed: the model and its photo start downloading with the page, not after its scripts and products.json
-      `<link rel="preload" href="${attr(`${p.glb}?v=${modelV}`)}" as="fetch" crossorigin>`,
+      ...(webUrl ? [] : [`<link rel="preload" href="${attr(`${p.glb}?v=${modelV}`)}" as="fetch" crossorigin>`]),
       `<link rel="preload" href="${attr(p.thumb)}" as="image">`,
     ];
     const f = `p/${at}.html`;
@@ -124,6 +138,7 @@ export function build({ site, products, productHtml, indexHtml, compareHtml, sho
     files.set(f, productHtml
       .replace("<!doctype html>\n", "<!doctype html>\n<!-- made from product.html by pipeline/scripts/make_pages.mjs: edit product.html, then run it -->\n")
       .replace(HEAD, tags.join("\n") + "\n")
+      .replace(LOAD_TAG, () => (webUrl && loadText ? `<script>${loadText}\ns3dModel.early(${JSON.stringify(webUrl)}, ${web[1]});</script>` : LOAD_TAG))
       // the photo shows in the viewer from the first paint until the model is in
       .replace('<model-viewer id="viewer"\n', `<model-viewer id="viewer" poster="${attr(p.thumb)}"\n`));
   };
@@ -178,6 +193,8 @@ async function main() {
     compareHtml: read("compare.html"),
     showroomHtml: read("showroom.html"),
     vercelJson: read("vercel.json"),
+    manifest: fs.existsSync(path.join(root, "models/manifest.json")) ? JSON.parse(read("models/manifest.json")) : null,
+    modelLoad: read("modelload.js"),
   });
   const stale = [...files].filter(([f, text]) => !fs.existsSync(path.join(root, f)) || read(f) !== text).map(([f]) => f);
   const extra = OWNED.flatMap((d) => (fs.existsSync(path.join(root, d)) ? fs.readdirSync(path.join(root, d), { recursive: true }) : [])

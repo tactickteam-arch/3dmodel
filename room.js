@@ -405,7 +405,7 @@ export function initRoom({ product, model, parts, onWall, toast, openButton }) {
     if (S.mv) S.mv.remove();
     const mv = document.createElement("model-viewer");
     mv.className = `room-model${onWall ? " wall" : ""}`;
-    mv.setAttribute("src", model);
+    mv.setAttribute("src", typeof model === "function" ? model() : model);
     mv.setAttribute("alt", `${product.brand} ${product.model} placed in your photo`);
     mv.setAttribute("environment-image", "neutral");
     mv.setAttribute("shadow-intensity", "0");

@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<script src="/modelload.js"></script>
 <script src="/track.js" defer></script>
 <script type="module" src="/store-bridge.js"></script>
 <style>
@@ -332,7 +333,17 @@ function makeSide(side, p) {
     swatches.querySelectorAll(".swatch").forEach((b, i) => b.addEventListener("click", () => applyFinish(i, true)));
   }
   applyFinish(finishIndex, false);
-  mv.src = model(p.glb);
+  // the light web file (modelload.js), or the full GLB for a product that has none yet or a browser that can't read it
+  (async () => {
+    let src = model(p.glb);
+    try {
+      const info = await window.s3dModel.resolve(p, "web");
+      if (info.light) { src = await window.s3dModel.blobUrl(info.url, { bytes: info.bytes }); window.s3dModel.useDecoder(await customElements.whenDefined("model-viewer")); }
+    } catch (err) { console.warn("light model failed, using the full file", err); }
+    const light = src !== model(p.glb);
+    mv.addEventListener("error", () => { if (light && mv.src === src) mv.src = model(p.glb); });
+    mv.src = src;
+  })();
 
   // ── moving parts: the model carries one clip per change of state, named S<bits>_<bits> (as product.html) ──
   const parts = p.parts || [];

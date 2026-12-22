@@ -680,7 +680,8 @@ b.close();
   check(!(await r4sr(br, "tour()")).on && await br.evalJS("document.getElementById('tourbar').classList.contains('hide')"), "and the cross ends it");
 
   console.log("\n[the card: colour, food, compare, share]");
-  const MF = products.find((p) => (p.finishes || []).length > 1 && p.category === "Refrigerator") || products.find((p) => (p.finishes || []).length > 1);
+  // a fridge with colours other than X, which the compare check below picks second (X itself has colours now)
+  const MF = products.find((p) => p.id !== X.id && (p.finishes || []).length > 1 && p.category === "Refrigerator") || products.find((p) => p.id !== X.id && (p.finishes || []).length > 1);
   await br.evalJS(`document.querySelector('.chip[data-id="${MF.id}"]').click()`);
   await r4settle(br);
   await br.waitFor(`window.__showroom.slots().find((s) => s.id === "${MF.id}").loaded`, 120000);
@@ -786,8 +787,10 @@ b.close();
 
   console.log("\n[a model that won't load]");
   const Z = products.find((p) => p.id !== X.id && p.category === "Refrigerator" && !p.glb.includes(X.id)) || products[1];
+  // every file of Z fails: its full GLB and its light copies (models/web and models/show, make_web.mjs), which the showroom loads first
+  const zFile = (u) => u.includes(Z.glb) || new RegExp(`/models/(web|show)/${Z.id}\\.[0-9a-f]{10}\\.glb`).test(u);
   br = await r4open(`${base}/showroom?focus=${Z.id}`, { before: async (x) => {
-    x.on("Fetch.requestPaused", (e) => (x.block && e.request.url.includes(Z.glb) ? x.send("Fetch.failRequest", { requestId: e.requestId, errorReason: "Failed" }) : x.send("Fetch.continueRequest", { requestId: e.requestId })));
+    x.on("Fetch.requestPaused", (e) => (x.block && zFile(e.request.url) ? x.send("Fetch.failRequest", { requestId: e.requestId, errorReason: "Failed" }) : x.send("Fetch.continueRequest", { requestId: e.requestId })));
     x.block = true;
     await x.send("Fetch.enable", { patterns: [{ urlPattern: "*.glb*" }] });
   } });
