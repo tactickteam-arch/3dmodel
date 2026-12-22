@@ -49,6 +49,21 @@ function rrect(x0, x1, z0, z1, [rBL, rBR, rFR, rFL], n = 8) {
   arc(x1 - rBR, z0 + rBR, rBR, 0, -Math.PI / 2);
   return pts;
 }
+// points on an ellipse arc about (cx, cz), radii rx x rz, from angle a0 to a1 (the same formula wherever an arc is shared, so
+// the points match to the last bit)
+const arcPts = (cx, cz, rx, rz, a0, a1, n) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + rx * Math.cos(a), cz + rz * Math.sin(a)]; });
+// rrect with elliptical corners ([rx, rz] each, order back-left, back-right, front-right, front-left) and `ns` extra points along
+// each straight side; with ns = 0 it has the same point count and order as rrect, so the two loft together
+function erect(x0, x1, z0, z1, [cBL, cBR, cFR, cFL], n = 8, ns = 0) {
+  const side = (ax, az, bx, bz) => Array.from({ length: ns }, (_, i) => [ax + (bx - ax) * (i + 1) / (ns + 1), az + (bz - az) * (i + 1) / (ns + 1)]);
+  const a1 = arcPts(x0 + cBL[0], z0 + cBL[1], cBL[0], cBL[1], -Math.PI / 2, -Math.PI, n);
+  const a2 = arcPts(x0 + cFL[0], z1 - cFL[1], cFL[0], cFL[1], Math.PI, Math.PI / 2, n);
+  const a3 = arcPts(x1 - cFR[0], z1 - cFR[1], cFR[0], cFR[1], Math.PI / 2, 0, n);
+  const a4 = arcPts(x1 - cBR[0], z0 + cBR[1], cBR[0], cBR[1], 0, -Math.PI / 2, n);
+  const last = (a) => a[a.length - 1];
+  return [...a1, ...side(...last(a1), ...a2[0]), ...a2, ...side(...last(a2), ...a3[0]), ...a3, ...side(...last(a3), ...a4[0]), ...a4,
+    ...side(...last(a4), ...a1[0])];
+}
 const inset = (x0, x1, z0, z1, r, d, n) => rrect(x0 + d, x1 - d, z0 + d, z1 - d, r.map((v) => Math.max(v - d, 0.002)), n);
 const PB = (w, d, rb, rf = rb) => rrect(-w / 2, w / 2, -d / 2, d / 2, [rb, rb, rf, rf]);
 const at = (pts, y) => pts.map(([x, z]) => [x, typeof y === "function" ? y(x, z) : y, z]);
@@ -111,7 +126,11 @@ const disc = (name, r, m, x, y, z, seg = 72) => {
 // ── the cabinet: the burgundy base (a lip at its top), the white body widening upward, the burgundy band, the white deck side ──
 // (g1: the body 756 wide at its foot, 798 at the band; DZ-9: the base's top 285 mm up, the band 724-750, the deck side to 800)
 const B1 = PB(0.756, 0.441, 0.05), LIP = PB(0.766, 0.451, 0.055);
-const W1 = PB(0.798, 0.468, 0.055), BAND = PB(0.806, 0.476, 0.058), DECK = PB(0.806, 0.478, 0.022);
+// the deck's and the band's front corners are wide, shallow arcs (ESTIMATED, LG's top photos DZ-3 and DZ-4: the outline leaves the
+// side about 65 mm short of the front and meets the front about 110 mm in from the side), where the body below keeps its round ones
+const DCR = [0.115, 0.07];
+const W1 = PB(0.798, 0.468, 0.055), BAND = erect(-0.403, 0.403, -0.238, 0.238, [[0.058, 0.058], [0.058, 0.058], DCR, DCR]),
+  DECK = erect(-0.403, 0.403, -0.239, 0.239, [[0.022, 0.022], [0.022, 0.022], DCR, DCR]);
 const Y_LIP = 0.285, Y_BAND = 0.724, Y_DECK = 0.80;
 cab.add(mesh("BodyShell", loft([at(B1, Y_LIP + 0.014), at(W1, Y_BAND - 0.002)]), bodyM));
 cab.add(mesh("Band", loft([at(W1, Y_BAND - 0.002), at(BAND, Y_BAND), at(BAND, 0.75), at(DECK, 0.752)]), bandM));
@@ -260,45 +279,112 @@ const faceQ = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().m
   root.add(nz);
 }
 
-// ── the lids: translucent burgundy windows on opaque burgundy rims, a white end piece at each outer end (g1, g4); their tops
-// slope from 830 mm at the front up to the console's foot at 875 (ESTIMATED); at the front the rim runs down over the deck side
-// to the band (g1) ──
-const LZ0 = -0.113, LZ1 = 0.241, XO = 0.405, XE = 0.36, SPLIT = 0.05;      // 810 wide over the lids
-const ytop = (x, z) => 0.83 + (LZ1 - z) / (LZ1 - LZ0) * 0.045;
+// ── the lids: LG's are smooth domes (g1, g3, DZ-3, DZ-9). Each is a translucent burgundy shell that rises from the level of the white
+// end pieces (Yw) at its front and outer edges to a crown about 75 mm higher, rolling over like a quarter ellipse (DZ-9: the front
+// rolls down over the last ~85 mm in a near-circular arc; the sides roll in ~50 mm), with a big sweeping arc at each outer front
+// corner (DZ-3: the lid's outline leaves the side about 210 mm short of the front and meets the front about 140 mm in from the
+// side). The white end pieces fill what is left to the body's outline: flat on top at Yw, widening round the front corners to
+// ~80 mm (g1: ~135 mm across the front face). The two lids meet at the split as one continuous dome. All of it ESTIMATED from the
+// photos (+-10 mm; the photos are not metrically consistent, see NOTES.md). ──
+const LZ0 = -0.113, LZ1 = 0.241, XO = 0.405, XL = 0.36, SPLIT = 0.05;      // 810 wide over the lids, the lids' own outline 720
+const RX = 0.14, RZ = 0.21;                // the lids' outer front corner arcs
+const WX = 0.117, WZ = 0.072;             // the white ends' outer front corner arcs (2 mm outside the deck's)
+const Yw = 0.815, YE = 0.825;              // the lids' edge, and the white ends' top (a 10 mm step up from the lid)
+const R_FRONT = 0.085, R_SIDE = 0.06;      // how far in the roll reaches (DZ-9, DZ-3)
+const NC = 14, NS = 6;                     // samples per corner arc, extra points along each straight side
 const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
-const ybot = (x, z) => Y_DECK + 0.001 - 0.049 * smooth((z - 0.17) / 0.06);
-// one piece of a lid, in world coordinates
-function lidPiece(name, x0, x1, radii, wallM, topM, gr, [d1, d2] = [0.006, 0.016]) {
-  const P = rrect(x0, x1, LZ0, LZ1, radii), I1 = inset(x0, x1, LZ0, LZ1, radii, d1), I2 = inset(x0, x1, LZ0, LZ1, radii, d2);
-  const g = loft([at(P, ybot), at(P, (x, z) => ytop(x, z) - 0.015), at(I1, (x, z) => ytop(x, z) - 0.003), at(I2, ytop)]);
-  gr.add(mesh(`${name}Rim`, g, wallM));
-  gr.add(mesh(`${name}Top`, cap(I2, ytop), topM));
+// the crown's height along the lid: the console's foot level at the hinge (so the lid can swing back past the console: the top may
+// rise from the hinge at 45 deg at most), rising to ~892 mm and easing down a little towards the front
+const crown = (z) => 0.875 + 0.012 * smooth((z - LZ0) / 0.08) - 0.006 * smooth((z - 0.03) / 0.2);
+// the lids' common outline on its front and outer sides (not the back, which meets the console, nor the split): a polyline, each
+// segment with its inward normal, to measure the distance to the nearest edge
+const EDGE = (() => {
+  const pts = [[-XL, LZ0], ...arcPts(-XL + RX, LZ1 - RZ, RX, RZ, Math.PI, Math.PI / 2, 40), ...arcPts(XL - RX, LZ1 - RZ, RX, RZ, Math.PI / 2, 0, 40), [XL, LZ0]];
+  return pts.slice(0, -1).map((a, i) => {
+    const b = pts[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz);
+    return { a, dx, dz, L, nx: dz / L, nz: -dx / L };
+  }).filter((e) => e.L > 1e-9);
+})();
+// the distance from (x, z) to the nearest roll edge, and that edge's roll width
+function edgeDist(x, z) {
+  let best = 1e9, R = R_SIDE;
+  for (const e of EDGE) {
+    const t = Math.min(1, Math.max(0, ((x - e.a[0]) * e.dx + (z - e.a[1]) * e.dz) / (e.L * e.L)));
+    const d = Math.hypot(x - e.a[0] - t * e.dx, z - e.a[1] - t * e.dz);
+    if (d < best) { best = d; R = R_SIDE + (R_FRONT - R_SIDE) * e.nz * e.nz; }
+  }
+  return [best, R];
 }
+// the lid's top at (x, z)
+const lidY = (x, z) => { const [d, R] = edgeDist(x, z); return Yw + (crown(z) - Yw) * Math.sin(Math.PI / 2 * Math.min(1, d / R)); };
+// the lid's lower edge (the front skirt runs down over the deck side to the band, g1)
+const ybot = (x, z) => Y_DECK + 0.001 - 0.049 * smooth((z - 0.17) / 0.06);
+// the rings of a lid's top, from its outline in to its middle, closer together near the edge where the roll is
+const SCALES = [1, 0.985, 0.96, 0.93, 0.895, 0.855, 0.81, 0.76, 0.705, 0.645, 0.58, 0.51, 0.44, 0.36, 0.28, 0.2, 0.12, 0.05, 0];
+// the white end piece's plan: the body's outline side (outer path) and the lid's arc (inner path), from the back to the front
+// (sgn -1 on the left, +1 on the right). Both end at the front edge, the outer at the white's own corner, the inner at the lid's.
+function endPaths(sgn) {
+  const f = (x) => sgn * x;
+  const along = (a, b, k) => Array.from({ length: k }, (_, i) => [a[0] + (b[0] - a[0]) * (i + 1) / (k + 1), a[1] + (b[1] - a[1]) * (i + 1) / (k + 1)]);
+  const A = [f(XL), LZ0], B = [f(XO), LZ0], C = [f(XO), LZ1 - WZ];
+  const arcO = sgn < 0 ? arcPts(-XO + WX, LZ1 - WZ, WX, WZ, Math.PI, Math.PI / 2, NC) : arcPts(XO - WX, LZ1 - WZ, WX, WZ, Math.PI / 2, 0, NC).reverse();
+  const E = sgn < 0 ? [-XL + RX, LZ1] : [XL - RX, LZ1];
+  const outer = [A, B, ...along(B, C, 6), ...arcO, ...along(arcO[arcO.length - 1], E, 3), E];
+  // the lid's own arc: from the front edge round to where the lid's side starts (the same samples as the lid's outline)
+  const arcL = sgn < 0 ? arcPts(-XL + RX, LZ1 - RZ, RX, RZ, Math.PI, Math.PI / 2, NC) : arcPts(XL - RX, LZ1 - RZ, RX, RZ, Math.PI / 2, 0, NC).reverse();
+  const inner = sgn < 0 ? [...arcL].reverse() : [...arcL].reverse();     // front edge -> side
+  const S = [f(XL), LZ1 - RZ];
+  return { outer, inner: [...inner, ...along(S, A, 4), A] };
+}
+// a lid: its top (the dome), its rim (the wall round the outline, down to ybot) and, on its outer end, its white end piece
 function lid(name, pivot, xs, outerLeft) {
   const gr = group(name, ...pivot);
   const inner = group(`${name}Geo`, -pivot[0], -pivot[1], -pivot[2]);
-  const [xa, xb] = xs;
-  if (outerLeft) {
-    lidPiece(`${name}End`, -XO, -XE, [0.02, 0.002, 0.002, 0.022], lidEndM, lidEndM, inner, [0.005, 0.011]);
-    lidPiece(`${name}Window`, -XE + 0.0005, xb, [0.002, 0.004, 0.004, 0.002], lidEdgeM, lidTopM, inner);
-  } else {
-    lidPiece(`${name}Window`, xa, XE - 0.0005, [0.004, 0.002, 0.002, 0.004], lidEdgeM, lidTopM, inner);
-    lidPiece(`${name}End`, XE, XO, [0.002, 0.02, 0.022, 0.002], lidEndM, lidEndM, inner, [0.005, 0.011]);
-  }
+  const [xa, xb] = xs, small = [0.004, 0.004], big = [RX, RZ];
+  const P = erect(xa, xb, LZ0, LZ1, outerLeft ? [[0.005, 0.005], small, small, big] : [small, [0.005, 0.005], big, small], NC, NS);
+  const cx = P.reduce((a, p) => a + p[0], 0) / P.length, cz = P.reduce((a, p) => a + p[1], 0) / P.length;
+  const rings = SCALES.map((s) => at(P.map(([x, z]) => [cx + (x - cx) * s, cz + (z - cz) * s]), lidY));
+  const top = loftAs(rings, 1, [0, 1, 0]);
+  inner.add(mesh(`${name}Top`, top, lidTopM));
+  inner.add(mesh(`${name}Rim`, loft([at(P, ybot), at(P, lidY)]), lidEdgeM));
+  const { outer, inner: lidArc } = endPaths(outerLeft ? -1 : 1);
+  // the white end: flat on top, its wall down to the lid's lower edge round the outer path
+  const poly = [...outer.slice(0, -1), ...lidArc.slice(0, -1)], sg = outerLeft ? -1 : 1;
+  inner.add(mesh(`${name}End`, cap(poly, YE), lidEndM));
+  // and the step from the white end down to the lid's edge, facing the lid
+  inner.add(mesh(`${name}EndStep`, strip(lidArc.map(([x, z]) => [x, YE, z]), lidArc.map(([x, z]) => [x, lidY(x, z), z]), [sg * (XO - 0.01), 0.8, 0]), lidEndM));
+  inner.add(mesh(`${name}EndWall`, strip(outer.map(([x, z]) => [x, YE, z]), outer.map(([x, z]) => [x, ybot(x, z), z]), [(xa + xb) / 2, 0.8, (LZ0 + LZ1) / 2]), lidEndM));
   gr.add(inner);
   root.add(gr);
   return [gr, inner];
 }
+// a wall between two open paths of [x, y, z] points (top, bottom), its faces looking away from `inside`
+function strip(top, bot, inside) {
+  const n = top.length, pos = [], idx = [];
+  for (let i = 0; i < n; i++) pos.push(...top[i], ...bot[i]);
+  for (let i = 0; i < n - 1; i++) { const a = 2 * i, b = a + 1, c = a + 2, d = a + 3; idx.push(a, b, c, c, b, d); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  const k = Math.floor(n / 2), nr = g.attributes.normal;
+  const out = (top[k][0] - inside[0]) * nr.getX(2 * k) + (top[k][2] - inside[2]) * nr.getZ(2 * k);
+  if (out < 0) inward(g);
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2).fill(0.5), 2));
+  return g;
+}
 // the wash lid: hinged at its left end, low by the band (g4, DZ-4: it folds over and hangs down the left side), so its
 // skirt swings out and never into the body
-const [washLid, washGeo] = lid("WashLid", [-XO, 0.752, 0], [-XO, SPLIT - 0.0015], true);
+const [washLid, washGeo] = lid("WashLid", [-XO, 0.752, 0], [-XL, SPLIT - 0.0015], true);
 // the spin lid: hinged along its back edge at the console's foot (g4: it stands up), the WindJetDry badge on it (DZ-3: a
 // chrome ring 190 mm across, its centre 225 mm right of the middle, 30 mm in front of it)
-const [spinLid, spinGeo] = lid("SpinLid", [0, CON.yf, LZ0], [SPLIT + 0.0015, XO], false);
+const [spinLid, spinGeo] = lid("SpinLid", [0, CON.yf, LZ0], [SPLIT + 0.0015, XL], false);
 const BADGE = { x: 0.225, z: 0.03, r: 0.095, h: 0.007 };
+// the lid's top under the badge, and how it slopes
+const badgeY = lidY(BADGE.x, BADGE.z), badgeTilt = Math.atan2(lidY(BADGE.x, BADGE.z - 0.01) - lidY(BADGE.x, BADGE.z + 0.01), 0.02);
 {
-  const b = group("WindJetDry", BADGE.x, ytop(0, BADGE.z) - 0.001, BADGE.z);
-  b.rotation.x = Math.atan2(0.045, LZ1 - LZ0);
+  const b = group("WindJetDry", BADGE.x, badgeY - 0.003, BADGE.z);
+  b.rotation.x = badgeTilt;
   b.add(ylathe("BadgeRing", [[BADGE.r, 0], [BADGE.r, BADGE.h - 0.002], [BADGE.r - 0.003, BADGE.h]], chromeM, true, 72));
   b.add(disc("BadgeFace", BADGE.r - 0.003, tex("WindJetDry", { rough: 0.3 }), 0, BADGE.h, 0));
   spinGeo.add(b);
@@ -307,11 +393,14 @@ const BADGE = { x: 0.225, z: 0.03, r: 0.095, h: 0.007 };
 // over its lighter lip; redrawn by tex_lg_p8035.py (lidfront) from g1's own colours, on a flat face 0.9 mm off the skirt, from the
 // skirt's foot by the band (752 mm) to its top edge (815 mm). One picture: the wash lid's front on top, the spin lid's below.
 const lidFrontM = tex("LidFront", { rough: 0.3 });
-for (const [gr, x0, x1, v0, v1, us] of [[washGeo, -0.3573, 0.0445, 0, 248 / 504, 1], [spinGeo, 0.0555, 0.3575, 256 / 504, 1, 1208 / 1607]]) {
-  const g = flipV(new THREE.PlaneGeometry(x1 - x0, 0.062));
+// (only the straight part of the front: the lids' corners sweep back from it, and LG's cells stop at its white ends too)
+// texture x range of each picture: the wash lid's -357.3 .. 44.5 mm, the spin lid's 55.5 .. 357.5 mm (the picture's 1208 of 1607 px)
+for (const [gr, x0, x1, v0, v1, u0, u1] of [[washGeo, -(XL - RX), 0.0445, 0, 248 / 504, (-(XL - RX) + 0.3573) / 0.4018, 1],
+  [spinGeo, 0.0555, XL - RX, 256 / 504, 1, 0, (1208 / 1607) * (XL - RX - 0.0555) / 0.302]]) {
+  const g = flipV(new THREE.PlaneGeometry(x1 - x0, 0.0625));
   const uv = g.attributes.uv;
-  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * us, v0 + uv.getY(i) * (v1 - v0));
-  gr.add(mesh("LidFront", g, lidFrontM, (x0 + x1) / 2, 0.7525 + 0.031, LZ1 + 0.0009));
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, u0 + uv.getX(i) * (u1 - u0), v0 + uv.getY(i) * (v1 - v0));
+  gr.add(mesh("LidFront", g, lidFrontM, (x0 + x1) / 2, 0.7525 + 0.03125, LZ1 + 0.0009));
 }
 // the spin tub's clear inner lid under the spin lid, with its fan grille (g4), hinged at the back of the spin opening
 const COV = { x0: SC.x - 0.15, x1: SC.x + 0.15, z0: SC.z - 0.152, z1: SC.z + 0.148, y: Y_DECK + 0.004 };
@@ -382,7 +471,7 @@ backQuad("BackPlinth", Y_CUT, Y_STEP - 0.002, 0.7219, 0.7307, 0.385, 0.385, 0.03
 const parts = productParts(PRODUCTS, ID);
 root.updateMatrixWorld(true);
 const v3 = (v) => v.toArray().map((n) => +n.toFixed(4));
-console.log("hotspots: pulsator", [WC.x, 0.4175, WC.z], "badge", v3(new THREE.Vector3(BADGE.x, ytop(0, BADGE.z) + BADGE.h + 0.001, BADGE.z)),
+console.log("hotspots: pulsator", [WC.x, 0.4175, WC.z], "badge", v3(new THREE.Vector3(BADGE.x, badgeY + BADGE.h - 0.002, BADGE.z)), "badge normal", v3(new THREE.Vector3(0, Math.cos(badgeTilt), Math.sin(badgeTilt))),
   "wash knob", v3(faceAt(FACE.knobs[1][0], FACE.knobs[1][1], 0.03)), "normal", v3(nrm), "base front z at 0.16", +((0.405 + (0.441 - 0.405) * (0.16 - Y_STEP - 0.003) / (Y_LIP - Y_STEP - 0.005)) / 2).toFixed(4));
 const clips = stateClips(root, parts);
 saveZones(PRODUCTS, ID, root, parts);
