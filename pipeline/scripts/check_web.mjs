@@ -25,7 +25,7 @@ const { NodeIO, Logger } = await load("@gltf-transform/core");
 const { ALL_EXTENSIONS } = await load("@gltf-transform/extensions");
 const { MeshoptDecoder } = await load("meshoptimizer");
 const { partsMotion } = await import(`${SITE}/pipeline/scripts/parts_motion.mjs`);
-const { readManifest } = await import(`${SITE}/pipeline/scripts/make_web.mjs`);
+const { readManifest, backLift } = await import(`${SITE}/pipeline/scripts/make_web.mjs`);
 await MeshoptDecoder.ready;
 const io = () => new NodeIO().setLogger(new Logger(Logger.Verbosity.SILENT)).registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.decoder": MeshoptDecoder });
 
@@ -196,12 +196,19 @@ export async function checkProduct(id, kind, { entry = null, quiet = true } = {}
   const inUse = new Set(); // materials the original's non-stock meshes use
   for (const n of ra.listNodes()) { if (show && isStock(n)) continue; for (const p of n.getMesh()?.listPrimitives() || []) { if (p.getMaterial()) inUse.add(p.getMaterial().getName()); for (const m of p.getExtension("KHR_materials_variants")?.listMappings() || []) inUse.add(m.getMaterial().getName()); } }
   for (const m of show ? inUse : names(ra, "listMaterials")) if (!matB.has(m)) bad(`material "${m}" is missing`);
-  // material values: the same factors and extras
+  // material values: the same factors, self-light and extras; a fridge's back (make_web.mjs, web_backs.json) has exactly
+  // the lift make_web.mjs gives it and nothing else changed
   const mbn = new Map(rb.listMaterials().map((m) => [m.getName(), m]));
+  const lift = backLift(id);
+  if (lift && !mbn.has(lift.material)) bad(`material "${lift.material}" (web_backs.json) is missing`);
   for (const m of ra.listMaterials()) {
     const o = mbn.get(m.getName());
     if (!o) continue;
-    if (dist(m.getBaseColorFactor(), o.getBaseColorFactor()) > 1e-6 || m.getAlphaMode() !== o.getAlphaMode() || m.getDoubleSided() !== o.getDoubleSided() || Math.abs(m.getRoughnessFactor() - o.getRoughnessFactor()) > 1e-6 || Math.abs(m.getMetallicFactor() - o.getMetallicFactor()) > 1e-6) bad(`material "${m.getName()}" has other factors`);
+    const lifted = !!lift && m.getName() === lift.material;
+    const want = lifted ? lift : { rough: m.getRoughnessFactor(), metal: m.getMetallicFactor(), emissive: m.getEmissiveFactor() };
+    if (dist(m.getBaseColorFactor(), o.getBaseColorFactor()) > 1e-6 || m.getAlphaMode() !== o.getAlphaMode() || m.getDoubleSided() !== o.getDoubleSided() || Math.abs(want.rough - o.getRoughnessFactor()) > 1e-6 || Math.abs(want.metal - o.getMetallicFactor()) > 1e-6) bad(`material "${m.getName()}" has other factors${lifted ? " than its back lift" : ""}`);
+    if (dist(want.emissive, o.getEmissiveFactor()) > 1e-6) bad(`material "${m.getName()}" has another self-light${lifted ? " than its back lift" : ""}`);
+    if (lifted ? !o.getEmissiveTexture() || o.getEmissiveTexture() !== o.getBaseColorTexture() : (m.getEmissiveTexture() ? 1 : 0) !== (o.getEmissiveTexture() ? 1 : 0)) bad(`material "${m.getName()}" ${lifted ? "is not lit by its own picture" : "lost or gained a self-light picture"}`);
     if (JSON.stringify(m.getExtras()) !== JSON.stringify(o.getExtras())) bad(`material "${m.getName()}" has other extras`);
     if ((m.getBaseColorTexture() ? 1 : 0) !== (o.getBaseColorTexture() ? 1 : 0) || (m.getNormalTexture() ? 1 : 0) !== (o.getNormalTexture() ? 1 : 0)) bad(`material "${m.getName()}" lost or gained a picture`);
   }

@@ -13,7 +13,7 @@
 //   - Pictures: WebP (EXT_texture_webp) at the pixel size they have now, each at the lowest quality that still
 //     matches its source (PSNR and worst-pixel limits below), lossless or the original picture when that is smaller.
 //   - Everything else is kept as it is: node, mesh and material names, extras, the stock tags, KHR_materials_variants,
-//     every animation clip.
+//     every animation clip. One exception, a fridge's back (pipeline/scripts/web_backs.json, below).
 //   The show file also drops the fridge's food (one empty node tagged `stock` stays, so the showroom still offers
 //     Fill, which loads the web file), merges the fixed meshes that share a material inside each moving part and the
 //     body, and holds pictures of at most 1024 px (showroom.js TEX_MAX on phones and headsets).
@@ -71,6 +71,23 @@ const SHOW_MAX = { color: 1024, data: 512, stock: 512 };
 const SHOW_DENSITY = { color: 1500, data: 800, stock: 1000 };
 const COLOR_SLOTS = /^(baseColor|emissive|sheenColor|specularColor|attenuation)/i;
 const sha = (b, n = 10) => crypto.createHash("sha1").update(b).digest("hex").slice(0, n);
+
+// ── fridge backs: in the light files only ──
+// A fridge's back faces away from the page's studio key light, which lights it at about 0.7 of its colour, so a back
+// made from the maker's rear photo reads mid grey on the product page and in the showroom, where Quick Look (RealityKit)
+// shows it within 10% of the photo. For each product in web_backs.json the web and show files give that one material
+// metal 0, roughness 0.6, and its own rear photo as its self-light at `strength` (the same picture, so no extra bytes):
+// the photo then shows at about the maker's tone and its darks (the compressor bay, grommets, the coil) stay dark,
+// where a flat grey would wash them out. The full GLB, its USDZ and its Android files keep the physical material
+// (Quick Look, Scene Viewer); Chrome WebXR shows the web file. check_web.mjs checks the lift is exactly this.
+const BACKS_FILE = JSON.parse(fs.readFileSync(`${SITE}/pipeline/scripts/web_backs.json`, "utf8"));
+const BACKS = BACKS_FILE.products;
+export function backLift(id) {
+  const e = BACKS[id];
+  if (!e) return null;
+  const k = BACKS_FILE.strength;
+  return { material: e.material, metal: 0, rough: 0.6, emissive: [k, k, k] };
+}
 
 // ── pictures ──
 const texCache = path.join(SITE, ".work/perf/texcache");
@@ -440,12 +457,22 @@ function ioFor() {
 }
 
 // One product, one kind of file → { data (Buffer), notes }
-export async function buildFile(srcFile, kind, { moverNames = new Set(), jobs = 4, log, srcId = "" } = {}) {
+export async function buildFile(srcFile, kind, { moverNames = new Set(), jobs = 4, log, srcId = "", lift = null } = {}) {
   await MeshoptEncoder.ready; await MeshoptDecoder.ready;
   const io = ioFor();
   const doc = await io.read(srcFile);
   const notes = [];
   const lg = (s) => { notes.push(s); log?.(s); };
+  if (lift) { // a fridge's back (web_backs.json, above)
+    const ms = doc.getRoot().listMaterials().filter((m) => m.getName() === lift.material);
+    if (ms.length !== 1) throw new Error(`web_backs.json: ${ms.length} materials named "${lift.material}" in ${srcFile}`);
+    const photo = ms[0].getBaseColorTexture();
+    if (!photo) throw new Error(`web_backs.json: "${lift.material}" in ${srcFile} has no picture to light it by`);
+    ms[0].setMetallicFactor(lift.metal).setRoughnessFactor(lift.rough).setEmissiveFactor(lift.emissive).setEmissiveTexture(photo);
+    const a = ms[0].getBaseColorTextureInfo(), b = ms[0].getEmissiveTextureInfo();
+    b.setTexCoord(a.getTexCoord()).setWrapS(a.getWrapS()).setWrapT(a.getWrapT()).setMagFilter(a.getMagFilter()).setMinFilter(a.getMinFilter());
+    lg(`back lifted (${lift.material})`);
+  }
   if (kind === "show") {
     const r = showFile(doc, { moverNames });
     await doc.transform(prune({ propertyTypes: [PropertyType.MESH, PropertyType.ACCESSOR, PropertyType.MATERIAL, PropertyType.TEXTURE], keepLeaves: true, keepAttributes: true, keepIndices: true, keepSolidTextures: true })); // (a plain-colour picture stays a picture: prune would fold it into the material's colour, the same look but not the same material)
@@ -510,7 +537,7 @@ export function dropStale(m) {
   const dropped = [];
   for (const kind of ["web", "show"]) for (const [id, e] of Object.entries(m[kind])) {
     const src = `${SITE}/models/${id}.glb`;
-    if (!fs.existsSync(src) || e.s !== srcHash(src) + "." + GEN_VERSION) { delete m[kind][id]; dropped.push(`${kind}/${id}`); }
+    if (!fs.existsSync(src) || e.s !== sourceId(id, src)) { delete m[kind][id]; dropped.push(`${kind}/${id}`); }
   }
   return dropped;
 }
@@ -521,6 +548,8 @@ export function writeManifest(m = scan(), { keepStale = false } = {}) {
   if (!fs.existsSync(MANIFEST) || fs.readFileSync(MANIFEST, "utf8") !== text) fs.writeFileSync(MANIFEST, text);
 }
 const srcHash = (file) => sha(fs.readFileSync(file), 12);
+// what a light file is made from: the full GLB, this script's version, and the product's back lift if it has one
+const sourceId = (id, src) => srcHash(src) + "." + GEN_VERSION + (BACKS[id] ? ".b" + sha(JSON.stringify(backLift(id)), 4) : "");
 
 // the part nodes products.json names (xr.js and the showroom find them by name), for any product that has an entry
 function moverNamesOf(id) {
@@ -538,13 +567,13 @@ export async function makeProduct(id, { kinds = ["web", "show"], force = false, 
   const src = `${SITE}/models/${id}.glb`;
   if (!fs.existsSync(src)) throw new Error(`models/${id}.glb not found`);
   const man = scan();
-  const sh = srcHash(src) + "." + GEN_VERSION;
+  const sh = sourceId(id, src);
   const results = {};
   for (const kind of kinds) {
     const have = man[kind][id];
     if (!force && have && have.s === sh && fs.existsSync(`${OUT[kind]}/${id}.${have.h}.glb`)) { results[kind] = { skipped: true, ...have }; continue; }
     const t0 = Date.now();
-    const { data, notes } = await buildFile(src, kind, { moverNames: moverNamesOf(id), jobs, srcId: sh, log: log && ((s) => log(`${id} ${kind}: ${s}`)) });
+    const { data, notes } = await buildFile(src, kind, { moverNames: moverNamesOf(id), jobs, srcId: sh, lift: backLift(id), log: log && ((s) => log(`${id} ${kind}: ${s}`)) });
     const h = sha(data, 10);
     fs.mkdirSync(OUT[kind], { recursive: true });
     for (const f of fs.readdirSync(OUT[kind])) if (f.startsWith(`${id}.`) && /^[0-9a-f]{10}\.glb$/.test(f.slice(id.length + 1))) fs.unlinkSync(`${OUT[kind]}/${f}`); // older versions of this product's file
@@ -561,7 +590,7 @@ export function check(ids) {
   const onDisk = fs.existsSync(MANIFEST) ? fs.readFileSync(MANIFEST, "utf8") : "";
   for (const id of ids) {
     const src = `${SITE}/models/${id}.glb`;
-    const sh = fs.existsSync(src) ? srcHash(src) + "." + GEN_VERSION : null;
+    const sh = fs.existsSync(src) ? sourceId(id, src) : null;
     for (const kind of ["web", "show"]) {
       const e = man[kind][id];
       if (!e) bad.push(`${id}: no ${kind} file in the manifest`);

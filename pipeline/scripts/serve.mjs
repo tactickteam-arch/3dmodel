@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const [root, port, extra] = process.argv.slice(2);
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".glb": "model/gltf-binary", ".gltf": "model/gltf+json", ".usdz": "model/vnd.usdz+zip", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript", ".mjs": "application/octet-stream" /* as the live server (nginx) sends it: a page must never import a .mjs, the browser refuses it there */, ".json": "application/json", ".glb": "model/gltf-binary", ".gltf": "model/gltf+json", ".usdz": "model/vnd.usdz+zip", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml" };
 const SIM = process.env.NETSIM ? Object.fromEntries(process.env.NETSIM.split(",").map((kv) => kv.split("="))) : null;
 const sim = SIM && { ttfb: +(SIM.ttfb || 0), rate: +(SIM.rate || 1.5e6), fast: +(SIM.fast || 1.4e6), slow: +(SIM.slow || 25000), p: SIM.p === undefined ? 1 : +SIM.p };
 function send(req, res, file, p) {
