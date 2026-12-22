@@ -1,7 +1,17 @@
 {
+ "steel_door": {
+  "top_row": 474,
+  "px_per_mm_x": 1.647,
+  "px_per_mm_y": 1.677
+ },
+ "wine_door": {
+  "top_row": 478,
+  "px_per_mm_x": 1.649,
+  "px_per_mm_y": 1.54
+ },
  "logo_mm": [
-  48,
-  22.1
+  54,
+  24.8
  ],
  "wine": {
   "side": [

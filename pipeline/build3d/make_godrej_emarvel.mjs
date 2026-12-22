@@ -1,5 +1,5 @@
 // Godrej Edge Marvel single doors, direct cool: RD EMARVEL 207BN (184 L, Steel finish, on legs) and RD EMARVEL 230DN (207 L, Wine
-// finish, on a plinth with a chrome strip). One builder, two bodies, chosen by the entry's id.
+// finish, on a wine-coloured moulded plinth, no chrome). One builder, two bodies, chosen by the entry's id.
 // Godrej shows no page for either code. Built from its closest sibling pages (owner's rule of 20 Dec 2026, NOTES.md):
 //   230DN: the 230CN / 230EN pages (207 L, 1.42 m x 57.5 cm x 66.4 cm, plinth body), Fusion Wine front, open picture, rear.
 //   207BN: the 207CN page (184 L, 1.19 m x 57.5 cm x 66.4 cm, body on legs), its open pictures and rear; the Steel door is
@@ -23,14 +23,14 @@ const C = JSON.parse(fs.readFileSync(`${T}/colours.json`, "utf8"));
 // heights are metres up from the floor, read off Godrej's open pictures (ESTIMATED); bins: y = floor above the door's foot
 const VARS = {
   "godrej-rd-emarvel-207bn": {
-    H: 1.19, plinth: false, legs: 0.049, doorBot: 0.053, floorIn: 0.101, ceil: 1.153, finish: "steel", handle: { w: 0.035, l: 0.342, x: 0.018, top: 0.082, pr: 0.018 },
-    fbBot: 0.907, fbTop: 1.101, rackBot: 0.823, rackTop: 0.891, drainY: 0.771, s1: 0.691, s2: 0.502, coverY: 0.337, logoY: 0.111,
+    H: 1.19, plinth: false, legs: 0.049, doorBot: 0.053, floorIn: 0.101, ceil: 1.153, finish: "steel", handle: { w0: 0.0364, w1: 0.0285, l: 0.356, x: 0.017, top: 0.0417, pr: 0.018, ks: 4, flute: 0 },
+    fbBot: 0.907, fbTop: 1.101, rackBot: 0.823, rackTop: 0.891, drainY: 0.771, s1: 0.691, s2: 0.502, coverY: 0.337, logoY: 0.081,
     BK: { top: { y: 0.969, d: 0.085, h: 0.064 }, jar: { y: 0.817, d: 0.085, h: 0.063 }, big: { y: 0.373, d: 0.10, h: 0.105 }, bottle: { y: 0.055, d: 0.10, h: 0.115 } },
     rear: "rear_207.jpg", rearH: 1103,
   },
   "godrej-rd-emarvel-230dn": {
-    H: 1.42, plinth: true, legs: 0, doorBot: 0.184, floorIn: 0.200, ceil: 1.385, finish: "wine", handle: { w: 0.042, l: 0.376, x: 0.017, top: 0.083, pr: 0.022 },
-    fbBot: 1.102, fbTop: 1.326, rackBot: 1.012, rackTop: 1.090, drainY: 0.952, s1: 0.860, s2: 0.649, coverY: 0.458, logoY: 0.122,
+    H: 1.42, plinth: true, legs: 0, doorBot: 0.184, floorIn: 0.200, ceil: 1.385, finish: "wine", handle: { w0: 0.031, w1: 0.0255, l: 0.370, x: 0.0182, top: 0.0545, pr: 0.022, ks: 6, flute: 0.0011 },
+    fbBot: 1.102, fbTop: 1.326, rackBot: 1.012, rackTop: 1.090, drainY: 0.952, s1: 0.860, s2: 0.649, coverY: 0.458, logoY: 0.081,
     BK: { top: { y: 1.049, d: 0.085, h: 0.078 }, jar: { y: 0.882, d: 0.085, h: 0.072 }, big: { y: 0.385, d: 0.10, h: 0.114 }, bottle: { y: 0.014, d: 0.10, h: 0.125 } },
     rear: "rear_230.jpg", rearH: 1305,
   },
@@ -71,7 +71,7 @@ const rgb = (a) => (a[0] << 16) | (a[1] << 8) | a[2];
 const COL = C[V.finish];
 
 // ── materials ──
-const doorFace = mat("DoorFace", 0xffffff, STEEL ? { metal: 0.2, rough: 0.5 } : { metal: 0.0, rough: 0.28 });
+const doorFace = mat("DoorFace", 0xffffff, STEEL ? { metal: 0.2, rough: 0.5 } : { metal: 0.0, rough: 0.95 });
 const doorEdge = mat("DoorEdge", rgb(COL.side), { metal: 0.15, rough: 0.55 });
 const sidePaint = mat("SidePaint", rgb(COL.side), { metal: 0.3, rough: 0.45 });
 const topPaint = mat("TopPaint", rgb(COL.side), { metal: 0.15, rough: 0.6 });
@@ -81,9 +81,19 @@ const rearM = mat("RearPlate", 0xffffff, { metal: 0.3, rough: 0.55 });
 const bayM = mat("Bay", 0xffffff, { rough: 0.7 });
 const bayDark = mat("BayDark", 0x141518, { rough: 0.85 });
 const chrome = mat("Chrome", 0xd4d7db, { metal: 1, rough: 0.14 });
+const handleM = mat("HandleChrome", 0xeceef2, { metal: 1, rough: 0.07 });
+const plinthDark = mat("PlinthRecess", rgb(COL.plinth.map((v) => Math.round(v * 0.38))), { metal: 0.1, rough: 0.5 });
+const legM = mat("HandleLeg", STEEL ? 0x15161a : rgb(COL.side.map((v) => Math.round(v * 0.55))), { rough: 0.6 });
+const chillerM = mat("ChillerTray", 0xb9c2cc, { rough: 0.15, opacity: 0.55, side: THREE.DoubleSide });
+const blueM = mat("CrisperBlue", 0x9fc6f2, { rough: 0.12, opacity: 0.5, side: THREE.DoubleSide });
+const blueRim = mat("CrisperBlueRim", 0xa9cdf6, { rough: 0.2, opacity: 0.85, side: THREE.DoubleSide });
+const hingeM = mat("FlapHinge", 0xb3b7bd, { metal: 0.8, rough: 0.35 });
 const dark = mat("DarkPlastic", 0x1d1e21, { rough: 0.7 });
-const liner = mat("Liner", 0xf1f4f8, { rough: 0.6 });
-const linerSide = mat("LinerSide", 0xe6eaf0, { rough: 0.65 });
+// the inside reads lavender-white in Godrej's open picture (back wall 225, 235, 254; side walls 210, 223, 254; ceiling band 246, 252, 254)
+const liner = mat("Liner", 0xe8f0fd, { rough: 0.6 });
+const linerTop = mat("LinerTop", 0xf3f9fe, { rough: 0.6 });
+const linerBack = mat("LinerBack", 0xffffff, { rough: 0.6 });
+const linerSide = mat("LinerSide", 0xcfddfb, { rough: 0.65 });
 const linerDk = mat("LinerGrey", 0xd5d9de, { rough: 0.6 });
 const gasket = mat("Gasket", 0xd9ccb8, { rough: 0.85 });
 const white = mat("WhitePlastic", 0xf6f7f8, { rough: 0.45 });
@@ -135,11 +145,60 @@ function tris(name, list, m, uvOf) {
   return mesh(name, g, m);
 }
 
+// a prism standing on the floor plan `pts` ([x, z] pairs), from height y0 to y1
+function prism(name, pts, y0, y1, m) {
+  const sh = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)));
+  const g = new THREE.ExtrudeGeometry(sh, { depth: y1 - y0, bevelEnabled: false, curveSegments: 1 });
+  g.rotateX(-Math.PI / 2);                    // shape (x, y, depth) -> (x, depth, -y)
+  g.translate(0, y0, 0);
+  return mesh(name, g, m);
+}
+// a closed solid swept along `path` ([y, z, ny, nz] points with their outward normals) over `rings` of [fraction across, offset
+// along the normal] pairs; `width(i)` is the width at path point i, `xc` the centre line. Faces are flat, so every facet catches the light
+function sweep(name, path, ring, width, xc, m) {
+  const R = path.map((q, i) => ring.map(([f, o]) => new THREE.Vector3(xc + f * width(i), q[0] + q[2] * o, q[1] + q[3] * o)));
+  const cen = R.map((r) => r.reduce((a, v) => a.add(v), new THREE.Vector3()).multiplyScalar(1 / r.length));
+  const tan = path.map((_, j) => {
+    const p0 = path[Math.max(j - 1, 0)], p1 = path[Math.min(j + 1, path.length - 1)];
+    return new THREE.Vector3(0, p1[0] - p0[0], p1[1] - p0[1]).normalize();
+  });
+  const pos = [], nor = [];
+  const push = (p, n) => { pos.push(p.x, p.y, p.z); nor.push(n.x, n.y, n.z); };
+  // the side normal of ring edge i at ring j: flat across the section, smooth along the path
+  const edgeN = (j, i) => {
+    const i2 = (i + 1) % ring.length, e = R[j][i2].clone().sub(R[j][i]);
+    const n = new THREE.Vector3().crossVectors(e, tan[j]).normalize();
+    const mid = R[j][i].clone().add(R[j][i2]).multiplyScalar(0.5).sub(cen[j]);
+    return n.dot(mid) < 0 ? n.negate() : n;
+  };
+  for (let j = 0; j < R.length - 1; j++) for (let i = 0; i < ring.length; i++) {
+    const i2 = (i + 1) % ring.length, a = R[j][i], b = R[j][i2], c = R[j + 1][i2], d = R[j + 1][i];
+    const n0 = edgeN(j, i), n1 = edgeN(j + 1, i);
+    const tri = (p, q, r, np, nq, nr) => {
+      const g = new THREE.Vector3().crossVectors(q.clone().sub(p), r.clone().sub(p)), want = np.clone().add(nq).add(nr);
+      if (g.dot(want) < 0) { push(p, np); push(r, nr); push(q, nq); } else { push(p, np); push(q, nq); push(r, nr); }
+    };
+    tri(a, b, c, n0, n0, n1); tri(a, c, d, n0, n1, n1);
+  }
+  for (const [j, sg] of [[0, -1], [R.length - 1, 1]]) {
+    const n = tan[j].clone().multiplyScalar(sg);
+    for (let i = 1; i < ring.length - 1; i++) {
+      const p = R[j][0], q = R[j][i], r = R[j][i + 1], g = new THREE.Vector3().crossVectors(q.clone().sub(p), r.clone().sub(p));
+      if (g.dot(n) < 0) { push(p, n); push(r, n); push(q, n); } else { push(p, n); push(q, n); push(r, n); }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(new Array(pos.length / 3 * 2).fill(0), 2));
+  return mesh(name, g, m);
+}
+
 const root = group("GodrejEdgeMarvel");
 const cab = group("Cabinet");
 root.add(cab);
 
-// ── underneath: legs (207) or a plinth with a chrome strip (230) ──
+// ── underneath: legs (207) or the moulded wine plinth (230) ──
 {
   const xF = W / 2 - 0.05;
   if (!V.plinth) {
@@ -147,12 +206,29 @@ root.add(cab);
       cab.add(cyl(n, 0.02, 0.025, V.legs, dark, x, V.legs / 2, z, 20));
   } else {
     const zPl = zDoor + T_ - 0.03;                    // the plinth's front 30 mm behind the door's face (3/4 view, ESTIMATED)
-    const pb = 0.010, ph = standTop - pb;
-    cab.add(box("Plinth", W - 0.012, ph, zPl - zB, plinthM, 0, pb + ph / 2, (zPl + zB) / 2));
+    // Godrej's wine pictures (front_wine, iso_wine, open_230): the base is the body's own wine, a moulded pedestal whose front bows
+    // forward and has a recess across its upper part (slanted at both ends) with a slim curved lip hanging at its top. No chrome.
+    const pb = 0.010, yS = 0.105, hx = W / 2 - 0.006, bow = 0.010, rec = 0.016, NP = 48;
+    const zBow = (x) => zPl - bow * Math.pow(x / hx, 2);
+    const tRec = (x) => Math.min(1, Math.max(0, (0.245 - Math.abs(x)) / 0.045));
+    const zUp = (x) => (zPl - rec) * tRec(x) + zBow(x) * (1 - tRec(x));
+    const outline = (fz) => {
+      const pts = [[-hx, zB], [hx, zB]];
+      for (const sg of [1, -1]) {
+        const cs = sg === 1 ? [[hx, 0.028], [hx - 0.004, 0.011], [hx - 0.012, 0.003]] : [[-(hx - 0.012), 0.003], [-(hx - 0.004), 0.011], [-hx, 0.028]];
+        if (sg === 1) for (const [x, d] of cs) pts.push([x, fz(x) - d]);
+        else {
+          for (let i = NP - 1; i >= 1; i--) { const x = -hx + (2 * hx * i) / NP; if (Math.abs(x) <= hx - 0.012) pts.push([x, fz(x)]); }
+          for (const [x, d] of cs) pts.push([x, fz(x) - d]);
+        }
+      }
+      return pts;
+    };
+    cab.add(prism("PlinthLower", outline(zBow), pb, yS, plinthM));
+    cab.add(prism("PlinthUpper", outline(zUp), yS, standTop, plinthM));
+    cab.add(box("PlinthRecess", 0.40, standTop - yS - 0.004, 0.0012, plinthDark, 0, (standTop + yS) / 2, zPl - rec + 0.0008));
+    cab.add(prism("PlinthLip", [[-0.215, zPl - rec + 0.0008], [0.215, zPl - rec + 0.0008], [0.197, zPl - 0.003], [-0.197, zPl - 0.003]], standTop - 0.016, standTop - 0.004, plinthM));
     for (const sx of [-1, 1]) for (const [n, z] of [["FootFront", zPl - 0.04], ["FootRear", zB + 0.04]]) cab.add(cyl(n, 0.016, 0.018, pb, dark, sx * (W / 2 - 0.04), pb / 2, z, 16));
-    // the recess and the chrome strip across it (front view: strip 477 mm wide, 31 mm tall, 148 mm up; recess 170-113 mm)
-    cab.add(box("PlinthRecess", 0.50, 0.057, 0.002, dark, 0, 0.1415, zPl + 0.001));
-    cab.add(box("PlinthStrip", 0.462, 0.028, 0.006, chrome, 0, 0.150, zPl + 0.003));
   }
   cab.add(box("BasePlate", W - 0.01, 0.004, zFront - zB - 0.01, dark, 0, standTop + 0.002, (zFront + zB) / 2));
 }
@@ -168,9 +244,9 @@ function sideWall(name, mats, inner, x) {
 }
 cab.add(sideWall("SideLeft", [linerSide, sidePaint, topPaint, dark, sidePaint, dark], 0, -W / 2 + wall / 2));
 cab.add(sideWall("SideRight", [sidePaint, linerSide, topPaint, dark, sidePaint, dark], 1, W / 2 - wall / 2));
-cab.add(faced("Top", inW, cabTop - ceil, Dc, [topPaint, topPaint, topPaint, liner, sidePaint, dark], 0, (cabTop + ceil) / 2, zMid));
+cab.add(faced("Top", inW, cabTop - ceil, Dc, [topPaint, topPaint, topPaint, linerTop, sidePaint, dark], 0, (cabTop + ceil) / 2, zMid));
 cab.add(faced("Base", inW, floorIn - standTop, zFront - stepZ, [liner, liner, liner, dark, liner, dark], 0, standTop + (floorIn - standTop) / 2, (zFront + stepZ) / 2));
-cab.add(faced("BackWall", inW, ceil - stepTop, zIn - zB - 0.003, [liner, liner, liner, liner, liner, dark], 0, (ceil + stepTop) / 2, (zIn + zB + 0.003) / 2));
+cab.add(mesh("BackWall", flipV(new THREE.BoxGeometry(inW, ceil - stepTop, zIn - zB - 0.003)), [liner, liner, liner, liner, linerBack, dark], 0, (ceil + stepTop) / 2, (zIn + zB + 0.003) / 2));
 cab.add(faced("Hump", inW, stepTop - bayTop, stepZ - zB - 0.003, [liner, liner, liner, bayDark, liner, dark], 0, (stepTop + bayTop) / 2, (stepZ + zB + 0.003) / 2));
 cab.add(faced("HumpFront", inW, bayTop - floorIn, 0.03, [liner, liner, liner, liner, liner, bayDark], 0, (bayTop + floorIn) / 2, stepZ - 0.015));
 // the back: Godrej's rear picture (the sheet with its wire condenser), 3.2 mm narrower than the body (exporter separation)
@@ -181,8 +257,8 @@ cab.add(mesh("RearPlate", flipV(new THREE.BoxGeometry(W - 0.0032, cabTop - bayTo
   cab.add(box("BayCeiling", bw, 0.006, bayD, bayDark, 0, bayTop - 0.003, zB + bayD / 2));
 }
 // hinges on the right: the cover on the cabinet's top behind the door and the bottom bracket in the gap under the door
-cab.add(box("HingeCoverTop", 0.06, 0.010, 0.05, dark, W / 2 - 0.035, cabTop + 0.005, zFront - 0.03));
-cab.add(box("HingeBottom", 0.04, 0.004, 0.075, chrome, W / 2 - 0.022, doorBot - 0.0035, zFront + 0.036));
+cab.add(box("HingeCoverTop", 0.05, 0.005, 0.04, topPaint, W / 2 - 0.035, cabTop + 0.0025, zFront - 0.03));   // low, in the body colour: Godrej's open pictures show only a small pin there
+cab.add(box("HingeBottom", 0.04, 0.004, 0.05, hingeM, W / 2 - 0.022, doorBot - 0.0035, zFront + 0.02));
 // the power cord: from the connector into a tied coil hung inside the open bay, the plug under it (route and coil ESTIMATED)
 {
   const P3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -215,40 +291,56 @@ cab.add(mesh("VentSlots", mergeGeometries([...Array(7)].map((_, i) => new THREE.
   cab.add(box("FreezerFloorPlate", fbX1 - fbX0 - 2 * wt, 0.003, d - 0.03, evapM, cxb, fbBot + wt + 0.0015, zc - 0.01));
   cab.add(box("FreezerFrameTop", fbX1 - fbX0, 0.008, 0.012, white, cxb, fbTop - 0.004, fbZ1 - 0.006));
   cab.add(box("FreezerFrameBot", fbX1 - fbX0, 0.012, 0.012, white, cxb, fbBot + 0.006, fbZ1 - 0.006));
-  // the thermostat dial: round, 34 mm, on the box's right end near its top (open pictures)
-  const k = cyl("TempDial", 0.017, 0.017, 0.010, white, fbX1 - 0.03, fbTop - 0.045, fbZ1 - 0.012, 28);
-  k.rotation.x = Math.PI / 2;
-  cab.add(k);
-  const kr = cyl("TempDialRing", 0.0185, 0.0185, 0.003, linerDk, fbX1 - 0.03, fbTop - 0.045, fbZ1 - 0.018, 28);
-  kr.rotation.x = Math.PI / 2;
-  cab.add(kr);
 }
-// the freezer flap: clear plastic in a frosted rim, a grip tab at its lower right, hinged on its LEFT edge (the stocked picture shows
-// the box's contents through a clear front, with a small tab at its lower right; the hinge side and the 90 degrees are ESTIMATED)
+// the freezer flap (open_230, loaded_207 and their close-ups): a white frame round a clear window, a small hinge on its left edge, a
+// grip recess at its lower right and the round thermostat button on the frame's right-hand column; it opens on its LEFT hinges (the
+// 90 degrees is ESTIMATED; the picture shows it shut, so the swing is read from the hinge side only)
 const flap = group("FreezerFlap");
 cab.add(flap);
 {
   const zF = fbZ1 + 0.006, x0 = fbX0, x1 = fbX1, y0 = fbBot, y1 = fbTop, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  flap.add(box("FlapPanel", x1 - x0 - 0.008, y1 - y0 - 0.008, 0.003, clearLight, cx, cy, zF - 0.0015));
-  flap.add(box("FlapRimT", x1 - x0, 0.006, 0.008, frosted, cx, y1 - 0.003, zF - 0.002));
-  flap.add(box("FlapRimB", x1 - x0, 0.006, 0.008, frosted, cx, y0 + 0.003, zF - 0.002));
-  flap.add(box("FlapRimL", 0.006, y1 - y0 - 0.012, 0.008, frosted, x0 + 0.003, cy, zF - 0.002));
-  flap.add(box("FlapRimR", 0.006, y1 - y0 - 0.012, 0.008, frosted, x1 - 0.003, cy, zF - 0.002));
-  flap.add(box("FlapTab", 0.03, 0.014, 0.008, frosted, x1 - 0.03, y0 + 0.014, zF + 0.004));
+  const fd = 0.010, zc = zF - 0.003, barH = 0.022, lw = 0.016, rw = 0.075, colX = x1 - rw / 2;
+  flap.add(box("FlapFrameT", x1 - x0, barH, fd, white, cx, y1 - barH / 2, zc));
+  flap.add(box("FlapFrameB", x1 - x0, barH, fd, white, cx, y0 + barH / 2, zc));
+  flap.add(box("FlapFrameL", lw, y1 - y0 - 2 * barH, fd, white, x0 + lw / 2, cy, zc));
+  flap.add(box("FlapFrameR", rw, y1 - y0 - 2 * barH, fd, white, colX, cy, zc));
+  flap.add(box("FlapWindow", x1 - x0 - lw - rw + 0.004, y1 - y0 - 2 * barH + 0.004, 0.003, clearLight, (x0 + lw + x1 - rw) / 2, cy, zc));
+  // the hinge pieces on the left edge (grey metal, as the close-ups show)
+  for (const [n, f] of [["FlapHingeLow", 0.32], ["FlapHingeHigh", 0.8]]) flap.add(box(n, 0.008, 0.017, 0.012, hingeM, x0 - 0.002, y0 + f * (y1 - y0), zc));
+  // the grip recess at the lower right: a pale pocket in a raised border
+  const gy = y0 + barH + 0.034;
+  flap.add(box("FlapGripBorder", 0.046, 0.060, 0.002, white, colX, gy, zF + 0.002 + 0.001));
+  flap.add(box("FlapGripPocket", 0.036, 0.050, 0.002, linerDk, colX, gy, zF + 0.002 + 0.0016));
+  const kd = cyl("TempDial", 0.017, 0.017, 0.008, white, colX, y1 - barH - 0.034, zF + 0.002 + 0.004, 28);
+  kd.rotation.x = Math.PI / 2;
+  flap.add(kd);
+  const kr = cyl("TempDialRing", 0.0185, 0.0185, 0.002, linerDk, colX, y1 - barH - 0.034, zF + 0.002 + 0.001, 28);
+  kr.rotation.x = Math.PI / 2;
+  flap.add(kr);
   const pivot = new THREE.Vector3(x0, cy, zF);
   for (const c of flap.children) c.position.sub(pivot);
   flap.position.copy(pivot);
 }
-// the wire rack under the freezer box: two rails, cross rods and a raised grip bar at its front (open pictures)
+// under the freezer box (open_230, loaded_207 and the close-ups): a clear grey chiller tray with a moulded loop handle on its front,
+// riding on a wire basket frame (two rails, cross rods and a front rod)
 {
   const z0 = zIn + 0.02, z1 = frontFridge - 0.012, gs = [];
   const rodW = inW - 0.03;
   for (const sx of [-1, 1]) gs.push(new THREE.BoxGeometry(0.005, 0.005, z1 - z0).translate(sx * (rodW / 2), rackBot + 0.004, (z0 + z1) / 2));
   for (let i = 0; i < 9; i++) gs.push(new THREE.BoxGeometry(rodW, 0.003, 0.003).translate(0, rackBot + 0.004, z0 + i * (z1 - z0) / 8));
-  gs.push(new THREE.BoxGeometry(0.2, 0.004, 0.004).translate(0, rackTop, z1 - 0.004));
-  for (const sx of [-1, 1]) gs.push(new THREE.BoxGeometry(0.004, rackTop - rackBot - 0.004, 0.004).translate(sx * 0.1, (rackTop + rackBot) / 2, z1 - 0.004));
+  for (const sx of [-1, 1]) gs.push(new THREE.BoxGeometry(0.003, 0.016, 0.003).translate(sx * (rodW / 2), rackBot + 0.012, z1 - 0.002));
   cab.add(mesh("WireRack", mergeGeometries(gs), chrome));
   for (const sx of [-1, 1]) cab.add(box("RackLug", 0.008, 0.008, z1 - z0, linerDk, sx * (inW / 2 - 0.004), rackBot, (z0 + z1) / 2));
+  const tw = rodW - 0.012, tz0 = z0 + 0.01, tz1 = z1 - 0.004, tD = tz1 - tz0, tzm = (tz0 + tz1) / 2, tb = rackBot + 0.0075, th = Math.min(0.046, rackTop - rackBot - 0.026);
+  cab.add(box("ChillerFloor", tw, 0.003, tD, chillerM, 0, tb + 0.0015, tzm));
+  cab.add(box("ChillerBack", tw, th, 0.003, chillerM, 0, tb + th / 2, tz0 + 0.0015));
+  for (const sx of [-1, 1]) cab.add(box("ChillerSide", 0.003, th, tD, chillerM, sx * (tw / 2 - 0.0015), tb + th / 2, tzm));
+  cab.add(box("ChillerFront", tw, th * 0.72, 0.003, chillerM, 0, tb + th * 0.36, tz1 - 0.0015));
+  cab.add(box("ChillerRim", tw, 0.004, 0.006, frosted, 0, tb + th - 0.002, tz0 + 0.003));
+  // the moulded loop handle at the front's middle
+  const hh = rackTop - tb - th * 0.72 - 0.004;
+  for (const sx of [-1, 1]) cab.add(box("ChillerGripPost", 0.005, hh, 0.005, frosted, sx * 0.058, tb + th * 0.72 + hh / 2, tz1 + 0.0005));
+  cab.add(box("ChillerGripBar", 0.121, 0.005, 0.005, frosted, 0, tb + th * 0.72 + hh - 0.0025, tz1 + 0.0005));
 }
 // the drain spout on the back wall under the rack, left of the middle
 cab.add(box("DrainCup", 0.03, 0.04, 0.025, white, -0.085, V.drainY + 0.02, zIn + 0.0125));
@@ -274,22 +366,37 @@ shelf("Shelf2", s2);
   rails("CrisperCoverRail", coverY - 0.006, zIn, frontFridge - 0.012);
 }
 const vbW = inW - 0.016, vbZ0 = stepZ + 0.008, vbZ1 = frontFridge, vbD = vbZ1 - vbZ0, vbZ = (vbZ0 + vbZ1) / 2;
+// the vegetable drawer (open_230): clear blue, with a moulded grip pocket pressed back into the middle of its front
 {
-  const hh = vbTop - vbBot;
-  trays.add(box("FzBoxFloor", vbW, 0.004, vbD, clear, 0, vbBot + 0.002, vbZ));
-  trays.add(box("FzBoxBack", vbW, hh, 0.004, clear, 0, vbBot + hh / 2, vbZ0 + 0.002));
-  trays.add(box("FzBoxL", 0.004, hh, vbD, clear, -vbW / 2 + 0.002, vbBot + hh / 2, vbZ));
-  trays.add(box("FzBoxR", 0.004, hh, vbD, clear, vbW / 2 - 0.002, vbBot + hh / 2, vbZ));
-  trays.add(box("FzBoxFront", vbW, hh - 0.012, 0.004, clearLight, 0, vbBot + (hh - 0.012) / 2, vbZ1 - 0.002));
-  trays.add(box("FzBoxRim", vbW + 0.006, 0.012, 0.008, frosted, 0, vbTop - 0.006, vbZ1 - 0.002));
-  trays.add(box("FzBoxGrip", 0.2, 0.012, 0.01, frosted, 0, vbTop - 0.04, vbZ1 + 0.003));
+  const hh = vbTop - vbBot, pd = 0.008, fz = vbZ1 - 0.004;
+  trays.add(box("FzBoxFloor", vbW, 0.004, vbD, blueM, 0, vbBot + 0.002, vbZ));
+  trays.add(box("FzBoxBack", vbW, hh, 0.004, blueM, 0, vbBot + hh / 2, vbZ0 + 0.002));
+  trays.add(box("FzBoxL", 0.004, hh, vbD, blueM, -vbW / 2 + 0.002, vbBot + hh / 2, vbZ));
+  trays.add(box("FzBoxR", 0.004, hh, vbD, blueM, vbW / 2 - 0.002, vbBot + hh / 2, vbZ));
+  trays.add(box("FzBoxRim", vbW + 0.006, 0.012, 0.008, blueRim, 0, vbTop - 0.006, vbZ1 - 0.002));
+  // front wall with the trapezoid pocket cut out: 17 cm wide at the bottom, 13 cm at the top, up to 38 % of the wall below its rim
+  const yb = 0.014, yt = (hh - 0.012) * 0.62, wb = 0.085, wt2 = 0.065;
+  const outer = new THREE.Shape([[-vbW / 2, 0], [vbW / 2, 0], [vbW / 2, hh - 0.012], [-vbW / 2, hh - 0.012]].map(([x, y]) => new THREE.Vector2(x, y)));
+  outer.holes.push(new THREE.Path([[-wb, yb], [wb, yb], [wt2, yt], [-wt2, yt]].map(([x, y]) => new THREE.Vector2(x, y))));
+  const fg = new THREE.ExtrudeGeometry(outer, { depth: 0.004, bevelEnabled: false, curveSegments: 1 });
+  trays.add(mesh("FzBoxFront", fg, blueM, 0, vbBot, fz));
+  const P3 = (x, y, z) => new THREE.Vector3(x, vbBot + y, z);
+  const zb = fz - pd, ctr = P3(0, (yb + yt) / 2, fz - pd / 2);
+  const F = [P3(-wb, yb, fz), P3(wb, yb, fz), P3(wt2, yt, fz), P3(-wt2, yt, fz)], Bk = [P3(-wb, yb, zb), P3(wb, yb, zb), P3(wt2, yt, zb), P3(-wt2, yt, zb)];
+  const list = [];
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4, mid = F[i].clone().add(F[j]).add(Bk[i]).add(Bk[j]).multiplyScalar(0.25), want = mid.sub(ctr);
+    list.push([F[i], F[j], Bk[j], want], [F[i], Bk[j], Bk[i], want]);
+  }
+  list.push([Bk[0], Bk[1], Bk[2], new THREE.Vector3(0, 0, -1)], [Bk[0], Bk[2], Bk[3], new THREE.Vector3(0, 0, -1)]);
+  trays.add(tris("FzBoxGrip", list, blueM));
 }
 
 // ── stock: vegetarian South Indian food, eggs, juices, water and soft drinks (stock_lg.mjs, food.mjs) ──
 stock.shelves(trays, {
   zIn1: zIn, inW, inD: frontFridge - zIn, s1: s1 - 0.0005, s2: s2 - 0.0005, s3: s3 - 0.0005, fz: vbBot + 0.004, fit: true, vz0: vbZ0 + 0.02, vk: 0.5,
   shelfB: { hw: inW / 2 - 0.03, z0: zIn + 0.022, z1: frontFridge - 0.015 },
-  drawerB: { hw: vbW / 2 - 0.014, z0: vbZ0 + 0.02, z1: vbZ1 - 0.008, y0: vbBot + 0.004 },
+  drawerB: { hw: vbW / 2 - 0.014, z0: vbZ0 + 0.02, z1: vbZ1 - 0.016, y0: vbBot + 0.004 },
   drawerCeil: coverY - 0.005 - 0.01 - (vbBot + 0.004),
 });
 const bbox = (o) => { o.updateWorldMatrix(true, true); return new THREE.Box3().setFromObject(o); };
@@ -375,7 +482,7 @@ trays.getObjectByName("Cauliflower")?.traverse((m) => {
   if (car) row([car], xr, x1, zb + dCO + 0.008 + dT + 0.008);
   row(chi, x0, xr, zb + dep(cauli) + 0.008);
   for (const o of keep) { const b = bbox(o); o.position.y += vbBot + 0.004 + 0.0005 - b.min.y; }
-  leaveOut(v, [B3(-1, 0, -1, 1, 3, vbZ0 + 0.004), B3(-1, 0, vbZ1 - 0.006, 1, 3, 1), B3(-1, coverY - 0.005 - 0.01, -1, 1, 3, 1)], "past the vegetable tray's back or front, or under 1 cm from its cover");
+  leaveOut(v, [B3(-1, 0, -1, 1, 3, vbZ0 + 0.004), B3(-1, 0, vbZ1 - 0.012, 1, 3, 1), B3(-1, coverY - 0.005 - 0.01, -1, 1, 3, 1)], "past the vegetable tray's back, or into its grip pocket at the front, or under 1 cm from its cover");
 }
 // the freezer box: the tubs and the frozen packs across its floor
 {
@@ -439,16 +546,24 @@ const surfZ = (x) => Te + sag * (1 - Math.pow(Math.abs((x + pw / 2) / (pw / 2)),
   fridgeDoor.add(tris("DoorSides", list, doorEdge));
   const bl = new THREE.Vector3(-pw, 0, 0), br = new THREE.Vector3(0, 0, 0), tr = new THREE.Vector3(0, dh, 0), tl = new THREE.Vector3(-pw, dh, 0);
   fridgeDoor.add(tris("DoorBack", [[bl, br, tr, new THREE.Vector3(0, 0, -1)], [bl, tr, tl, new THREE.Vector3(0, 0, -1)]], linerSide));
-  // Godrej's script: 48 mm wide on a 60 x 30 mm picture, on the door's middle
+  // Godrej's script: 54 mm wide on a 60 x 30 mm picture, centred 81 mm under the door's top (measured on front_wine and front_steel);
+  // the door's picture has its own script painted out, so this sharp one is the only one
   fridgeDoor.add(plane("GodrejLogoDecal", 0.060, 0.030, markM, -pw / 2, dh - V.logoY, T_ + 0.0008));
-  // the handle: a chrome bar standing `pr` off the door at its left edge, held by a bracket at each end
+  // the handle (front_wine, front_steel, iso_wine, iso_steel): a slim tapered chrome blade standing `pr` off the door, its front
+  // faceted so each facet catches the light, its top bending back into the door in a rounded bridge, a dark plastic leg behind its
+  // left edge. Measured on the pictures: offset from the door's left edge, widths at top and bottom, length, distance under the top.
   {
-    const h = V.handle, hx = -pw + h.x + h.w / 2, top = dh - h.top, bot = top - h.l, zbar = T_ + pr - 0.006;
-    fridgeDoor.add(box("HandleBar", h.w, h.l, 0.012, chrome, hx, (top + bot) / 2, zbar));
-    for (const [n, y] of [["HandleBracketTop", top - 0.014], ["HandleBracketBot", bot + 0.014]]) {
-      const zs = surfZ(hx), len = zbar - 0.006 - zs + 0.004;
-      fridgeDoor.add(box(n, h.w * 0.6, 0.016, len, chrome, hx, y, zs + len / 2 - 0.002));
-    }
+    const h = V.handle, yt = dh - h.top, yb = yt - h.l, bt = 0.009, R = 0.03;
+    const xL = -pw + h.x, xcn = xL + h.w0 / 2, zf = T_ + h.pr, zm = zf - bt / 2, yc = yt - R - bt / 2;
+    const path = [[yb, zm, 0, 1], [yc, zm, 0, 1]];
+    for (let k = 1; k <= 16; k++) { const th = (k / 16) * Math.PI / 2; path.push([yc + R * Math.sin(th), zm - R + R * Math.cos(th), Math.sin(th), Math.cos(th)]); }
+    path.push([yc + R, zm - R - 0.012, 1, 0]);
+    const ring = [];
+    for (let i = 0; i <= h.ks; i++) { const f = -0.5 + i / h.ks; ring.push([f, bt / 2 - 0.003 * Math.pow(2 * f, 2) + (i % 2 === 0 ? h.flute : -h.flute)]); }
+    ring.push([0.5, -bt / 2], [-0.5, -bt / 2]);
+    fridgeDoor.add(sweep("HandleBlade", path, ring, (i) => (i === 0 ? h.w1 : h.w0), xcn, handleM));
+    const lx = xL + 0.0055, zs = surfZ(lx), zLo = zs - 0.003, zHi = zf - bt + 0.001;
+    fridgeDoor.add(box("HandleLeg", 0.009, yc - yb - 0.004, zHi - zLo, legM, lx, (yb + 0.004 + yc) / 2, (zLo + zHi) / 2));
   }
   // inside: the gasket ring (cream, as the open pictures show it) and the liner the pockets hang on
   const ly0 = floorIn - doorBot + 0.004, ly1 = ceil - doorBot - 0.004;
@@ -495,11 +610,12 @@ root.add(fridgeDoor);
 const parts = productParts(PRODUCTS, ID);
 const clips = stateClips(root, parts);
 saveZones(PRODUCTS, ID, root, parts);
-const textures = { DoorFace: `${T}/door_${V.finish}.jpg`, RearPlate: `${T}/${V.rear}`, Bay: `${T}/bay.jpg`, GodrejLogo: `${T}/logo.png` };
+const textures = { DoorFace: `${T}/door_${V.finish}.jpg`, LinerBack: `${T}/liner_back_${V.finish}.png`, RearPlate: `${T}/${V.rear}`, Bay: `${T}/bay.jpg`, GodrejLogo: `${T}/logo.png` };
 Object.assign(textures, stock.textures());
 { const used = new Set(); root.traverse((o) => o.isMesh && [].concat(o.material).forEach((m) => used.add(m.name))); for (const k of Object.keys(textures)) if (!used.has(k)) delete textures[k]; }
 // Grain (BENCHMARK 10): the Steel door is brushed across, under a light clear coat; the Wine door is a printed film with no grain
-// (its clear coat is added after the export); the painted sides, top and the door's edge a soft peel
+// (its clear coat is added after the export: a thin sharp one over a near-matt base, because the old 0.8 / 0.1 coat over rough 0.28 washed
+// a broad milky band over the print; Godrej's wine door is deep, with only small glints at its edges); the painted sides, top and the door's edge a soft peel
 const grain = { SidePaint: { type: "peel_soft" }, TopPaint: { type: "peel_soft" }, DoorEdge: { type: "peel_soft" } };
 if (STEEL) grain.DoorFace = { type: "hairline_soft", dir: "h", clearcoat: [0.35, 0.2] };
 await exportGLB(root, clips, OUT, textures, { dir: `${TEX}/grain`, materials: grain });
@@ -509,7 +625,7 @@ if (!STEEL) {
   const ext = doc.getRoot().listExtensionsUsed().find((e) => e.extensionName === "KHR_materials_clearcoat") || doc.createExtension(KHRMaterialsClearcoat);
   const m = doc.getRoot().listMaterials().find((x) => x.getName() === "DoorFace");
   if (!m) throw new Error("DoorFace not found");
-  m.setExtension("KHR_materials_clearcoat", ext.createClearcoat().setClearcoatFactor(0.8).setClearcoatRoughnessFactor(0.1));
+  m.setExtension("KHR_materials_clearcoat", ext.createClearcoat().setClearcoatFactor(0.12).setClearcoatRoughnessFactor(0.02));
   fs.writeFileSync(OUT, await io.writeBinary(doc));
 }
 console.log(OUT, (fs.statSync(OUT).size / 1048576).toFixed(2), "MB");

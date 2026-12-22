@@ -88,41 +88,125 @@ def script_out(a, cx, cy, rx, ry):
     a[cy - ry:cy + ry, cx - rx:cx + rx] = cv2.inpaint(box, m, 5, cv2.INPAINT_TELEA)
 
 
-def door(front, key, hmm, handle):
+def first_full_row(al, xl, xr, y0):
+    """the door's top is an arch in the picture: the first row that is opaque across the whole width (above it the corners
+    are the white backdrop, which showed as a white band along the top of the 3D door)"""
+    for y in range(y0, y0 + 260):
+        if (al[y, xl:xr] > 200).mean() >= 0.995:
+            return y
+    raise SystemExit("no full row")
+
+
+def chrome_mask(rgb, x0, y0, w, h, kind):
+    """the handle's chrome (bright, not the wine / dark steel) inside a box, as a mask over the whole picture"""
+    reg = rgb[y0:y0 + h, x0:x0 + w].astype(int)
+    mx, mn = reg.max(2), reg.min(2)
+    m = ((mn > 90) & (mx - mn < 70)) if kind == "wine" else ((mx > 100) & (mx - mn < 25))
+    m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
+    nl, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    k = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+    full = np.zeros(rgb.shape[:2], np.uint8)
+    full[y0:y0 + h, x0:x0 + w] = (lab == k)
+    return full
+
+
+def inpaint_soft(a, m, radius=9, scale=4):
+    """fill the masked pixels from their surroundings (smooth print), feathered at the mask's edge"""
+    ys, xs = np.where(m > 0)
+    y0, y1, x0, x1 = max(ys.min() - 40, 0), ys.max() + 40, max(xs.min() - 40, 0), xs.max() + 40
+    box = a[y0:y1, x0:x1].clip(0, 255).astype(np.uint8)
+    mm = m[y0:y1, x0:x1]
+    sm = cv2.resize(box, None, fx=1 / scale, fy=1 / scale, interpolation=cv2.INTER_AREA)
+    ms = cv2.resize(mm, (sm.shape[1], sm.shape[0]), interpolation=cv2.INTER_NEAREST)
+    fill = cv2.inpaint(sm, ms, radius, cv2.INPAINT_TELEA)
+    fill = cv2.resize(fill, (box.shape[1], box.shape[0]), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    soft = cv2.GaussianBlur(mm.astype(np.float32), (0, 0), 6)[..., None].clip(0, 1)
+    a[y0:y1, x0:x1] = a[y0:y1, x0:x1] * (1 - soft) + fill * soft
+
+
+def door(front, key, hmm, logo_xy):
     rgb, al = photo(front)
     ys, xs = np.where(al > 128)
-    top, bot = int(ys.min()) + 6, 2388
-    xl, xr = door_edges(al, int(ys.min()), bot)
+    mid = np.where(al[1200] > 128)[0]
+    xl, xr = int(mid.min()), int(mid.max())
+    top = first_full_row(al, xl, xr, int(ys.min())) + 6
+    bot = 2388
     xl += 8; xr -= 8
     wpx = xr - xl
     print(f"   {key}: door x {xl}-{xr} ({wpx} px), rows {top}-{bot} ({bot - top} px)")
     a = rgb.astype(np.float32)
-    sx, sy = wpx / 575.0, (bot - top) / (hmm + 0.0)      # picture px per mm across and down at the published size
-    sy = (bot - top) / 1240.0                              # the 230 picture's door is 1240 mm (1420 less its 180 mm plinth)
-    # the handle (a chrome bar): x 17-59 mm from the left edge, y 83-459 mm under the top (measured on this picture)
-    hx0, hx1 = xl + int(6 * sx), xl + int(70 * sx)
-    hy0, hy1 = top + int(70 * sy), top + int(470 * sy)
+    sx = wpx / 575.0
+    sy = (bot - top) / float(hmm)
+    # the handle (chrome) with the dark recess it sits in: painted out of the print, the builder puts a 3D handle back
+    hm = chrome_mask(rgb, xl, top + 40, 300, int(hmm * sy * 0.6), key)
+    hy, hx = np.where(hm > 0)
+    print(f"   {key}: handle x {hx.min()}-{hx.max()} y {hy.min()}-{hy.max()}")
+    hm = cv2.dilate(hm, np.ones((41, 41), np.uint8))
+    # the recess's shadow falls to the right and below: widen the mask there
+    extra = np.zeros_like(hm)
+    extra[hy.min() - 10:hy.max() + 30, hx.min() - 25:hx.max() + 45] = 1
+    hm = np.maximum(hm, extra)
     if key == "steel":
-        patch_cols(a, hx0, hy0, hx1, hy1, int(80 * sx))
-        patch_rows(a, int(xl + wpx / 2 - 45 * sx), top + int(105 * sy), int(xl + wpx / 2 + 45 * sx), top + int(145 * sy))
+        # the hairline runs across: copy the same rows from the right (clear of the shadow)
+        x0, x1 = int(hx.min()) - 25, int(hx.max()) + 45
+        y0, y1 = int(hy.min()) - 10, int(hy.max()) + 30
+        src = a[y0:y1, x0 + (x1 - x0) + 8:x1 + (x1 - x0) + 8].copy()
+        m = np.zeros((y1 - y0, x1 - x0), np.float32)
+        m[10:-10, 10:-10] = 1
+        m = cv2.GaussianBlur(m, (0, 0), 6)[..., None]
+        a[y0:y1, x0:x1] = a[y0:y1, x0:x1] * (1 - m) + src * m
+        # the print's own edge shading (door edge) must stay: restore the left strip where the mask touched it
     else:
-        patch_cols(a, hx0, hy0, hx1, hy1, int(70 * sx))
-        script_out(a, int(xl + wpx / 2), top + int(122 * sy), int(45 * sx), int(22 * sy))
+        # the print around the handle is a smooth dark wine: fill each row between its clean left and right sides
+        # (the right side is ignored where a leaf of the print touches it, so the leaf's pink never bleeds in)
+        x0, x1 = int(hx.min()) - 22, int(hx.max()) + 40
+        y0, y1 = int(hy.min()) - 46, int(hy.max()) + 52
+        L = np.median(a[y0:y1, x0 - 7:x0 - 2], 1)
+        R = np.median(a[y0:y1, x1 + 2:x1 + 7], 1)
+        bad = np.abs(R - L).sum(1) > 70
+        R[bad] = L[bad]
+        L = cv2.GaussianBlur(L[:, None, :], (0, 0), 6)[:, 0]
+        R = cv2.GaussianBlur(R[:, None, :], (0, 0), 6)[:, 0]
+        t = np.linspace(0, 1, x1 - x0)[None, :, None]
+        fill = L[:, None, :] * (1 - t) + R[:, None, :] * t
+        m = np.zeros((y1 - y0, x1 - x0), np.float32)
+        m[10:-10, 10:-10] = 1
+        m = cv2.GaussianBlur(m, (0, 0), 6)[..., None]
+        a[y0:y1, x0:x1] = a[y0:y1, x0:x1] * (1 - m) + fill * m
+    # Godrej's script: painted out (a sharp one is laid over it in 3D, so the picture must carry no trace of it)
+    lx, ly, lw, lh = logo_xy
+    cx, cy = lx, ly
+    rx, ry = int(40 * sx), int(22 * sy)
+    box = a[cy - ry:cy + ry, cx - rx:cx + rx].copy().astype(np.uint8)
+    if key == "steel":
+        h = ry
+        src = a[cy + ry + 8:cy + ry + 8 + 2 * ry, cx - rx:cx + rx].copy()
+        m = np.zeros((2 * ry, 2 * rx), np.float32)
+        m[8:-8, 8:-8] = 1
+        m = cv2.GaussianBlur(m, (0, 0), 5)[..., None]
+        a[cy - ry:cy + ry, cx - rx:cx + rx] = a[cy - ry:cy + ry, cx - rx:cx + rx] * (1 - m) + src * m
+    else:
+        gs = cv2.cvtColor(box, cv2.COLOR_RGB2GRAY)
+        med = cv2.medianBlur(gs, 31)
+        m = (((gs.astype(np.int16) - med.astype(np.int16)) > 14) | (box.min(2) > 120)).astype(np.uint8) * 255
+        m = cv2.dilate(m, np.ones((13, 13), np.uint8))
+        a[cy - ry:cy + ry, cx - rx:cx + rx] = cv2.inpaint(box, m, 6, cv2.INPAINT_TELEA)
     crop = a[top:bot, xl:xr]
     out = cv2.resize(crop, (int(575 * PX_MM), int(hmm * PX_MM)), interpolation=cv2.INTER_AREA)
     save(Image.fromarray(out.clip(0, 255).astype(np.uint8)), f"door_{key}.jpg", q=88)
+    info[f"{key}_door"] = {"top_row": top, "px_per_mm_x": round(sx, 3), "px_per_mm_y": round(sy, 3)}
     return rgb, al
 
 
-rgb_s, al_s = door("front_steel.webp", "steel", 1141, None)
-rgb_w, al_w = door("front_wine.webp", "wine", 1240, None)
+rgb_s, al_s = door("front_steel.webp", "steel", 1141, (1436, 604, 92, 45))
+rgb_w, al_w = door("front_wine.webp", "wine", 1240, (1447, 597, 90, 45))
 
 # ── the Godrej script, white (the pictures' script is near white), 48 mm wide, on a 60 x 30 mm picture at 12 px per mm ──
 logo = Image.open(os.path.join(SITE, "logos/godrej.png")).convert("RGBA")
 ink = Image.new("RGBA", logo.size, (244, 244, 246, 0))
 ink.putalpha(logo.getchannel("A").point(lambda v: int(v * 0.97)))
 ink = ink.crop(ink.getchannel("A").getbbox())
-LW = 48
+LW = 54
 ink = ink.resize((LW * 12, int(LW * 12 * ink.size[1] / ink.size[0])), Image.LANCZOS)
 cv_ = Image.new("RGBA", (60 * 12, 30 * 12), (244, 244, 246, 0))
 cv_.alpha_composite(ink, ((cv_.width - ink.width) // 2, (cv_.height - ink.height) // 2))
@@ -173,5 +257,24 @@ r230 = np.vstack([rez(top_part, w_out, int(top_part.shape[0] * scale)), rez(mid_
 save(Image.fromarray(r230), "rear_230.jpg", q=86)
 save(Image.fromarray(rez(bay_part, w_out, int(bay_part.shape[0] * scale))), "bay.jpg", q=86)
 info["rear"] = {"bay_frac": 0.18, "w": w_out, "h207": rear207.shape[0], "h230": r230.shape[0], "hbay": int(bay_part.shape[0] * scale)}
+
+# ── the back wall's shading: Godrej's open picture shows the inside lavender-white (225, 235, 254), darkest right under the
+# chiller tray (184, 195, 230) and clearing over about 17 cm; one picture per body, a vertical gradient from the ceiling down ──
+def back_wall(key, ceil, step_top, rack_bot):
+    n = 512
+    ys = ceil - (np.arange(n) + 0.5) / n * (ceil - step_top)
+    lit, dark, floor = np.array([225, 235, 254.0]), np.array([184, 195, 230.0]), np.array([221, 233, 252.0])
+    t = np.clip((rack_bot - ys) / 0.17, 0, 1)[:, None]
+    t = t * t * (3 - 2 * t)
+    col = dark * (1 - t) + lit * t
+    low = np.clip((0.55 - ys) / 0.3, 0, 1)[:, None]
+    col = col * (1 - low) + floor * low
+    col[ys > rack_bot] = dark
+    img = np.repeat(col[:, None, :], 8, 1).astype(np.uint8)
+    save(Image.fromarray(img), f"liner_back_{key}.png")
+
+
+back_wall("wine", 1.385, 0.28, 1.012)
+back_wall("steel", 1.153, 0.28, 0.823)
 json.dump(info, open(os.path.join(OUT, "colours.json"), "w"), indent=1)
 print(json.dumps(info))
