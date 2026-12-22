@@ -19,7 +19,7 @@ const [PRODUCTS, TEX, OUT] = process.argv.slice(2);
 const ID = "godrej-ws-edge-rio-100-5-0";
 const T = `${TEX}/godrej_rio100`;
 
-const BODY_HEX = 0x404042;       // Slate Grey: the plain body in the photos is 54-62 grey, raised for the light's fall-off ESTIMATED
+const BODY_HEX = 0x2c2c2e;       // Slate Grey: the plain body in the photos is 54-62 grey; the studio lights the front about 1.4 x, so 0x40 read 81 and this reads the photo's 56 (22 Dec) ESTIMATED
 
 // ── sizes (metres). VERIFIED: W 920 (deck 904 + 2 side tabs of 8), H 1060, D 565 (Godrej). The rest read off the photos. ──
 const HZ = 0.2812;               // half the deck's depth; the lids' bars stand 2.5 mm out in front of it, making 565 in all
