@@ -74,7 +74,7 @@
           "label": "trays",
           "text": ["Take out trays", "Put trays back"],
           "node": "FridgeTrays",
-          "slide": [0, 0, 0.3],
+          "slide": [0, 0, 0.2],
           "needs": "fridge",
           "zone": {
             "closed": [
@@ -82,8 +82,8 @@
               [0.261, 1.07, 0.184]
             ],
             "open": [
-              [-0.261, 0.113, 0.004],
-              [0.261, 1.07, 0.484]
+              [-0.261, 0.113, -0.096],
+              [0.261, 1.07, 0.384]
             ]
           }
         }
