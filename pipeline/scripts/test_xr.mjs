@@ -63,13 +63,7 @@ async function enter(button, label, shoot) {
   await sleep(300);
   const r = await b.evalJS(`(() => { const r = document.getElementById('${button}').getBoundingClientRect(); return [r.left + r.width/2, r.top + r.height/2]; })()`);
   await b.click(r[0], r[1]);
-  // the AR button shows the guide first; its Open button starts the session
-  if (await b.waitFor("!!document.getElementById('sheetGo') && !document.getElementById('sheet').classList.contains('hide')", 3000)) {
-    await sleep(400);
-    if (shoot && !noShots) { log(`${label} guide:`, await b.evalJS("document.getElementById('sheetTitle').textContent")); await b.shot(`${out}/${label}-guide.png`); }
-    const g = await b.evalJS("(() => { const r = document.getElementById('sheetGo').getBoundingClientRect(); return [r.left + r.width/2, r.top + r.height/2]; })()");
-    await b.click(g[0], g[1]);
-  }
+  // the tap itself starts the session: a headset gets no guide first
   const ok = await b.waitFor("!!window.__xrDebug && !!window.__xrDebug.info()", 30000);
   await b.evalJS("window.__dev.position.set(0, 1.6, 0); window.__dev.quaternion.set(0, 0, 0, 1)");
   await aim("left", [-0.3, 1.1, -0.2], [-0.6, 3, -0.5]); // the left hand points up, at nothing
@@ -235,26 +229,27 @@ for (const [name, ua, f, platform] of devices) {
     ${f.noxr ? `Object.defineProperty(navigator, "xr", { value: undefined, configurable: true });` : ""}
     ${f.vr ? `Object.defineProperty(navigator, "xr", { value: { isSessionSupported: async (m) => m === "immersive-vr", requestSession: async () => { throw new Error("emulated"); }, addEventListener() {} }, configurable: true });` : ""}
     window.__ql = null;
-    HTMLAnchorElement.prototype.click = function () { if (this.rel === "ar") window.__ql = { href: this.href, img: !!this.querySelector("img") }; };` });
+    window.__intent = null;
+    HTMLAnchorElement.prototype.click = function () { if (this.rel === "ar") window.__ql = { href: this.href, img: !!this.querySelector("img") }; if (/^intent:/.test(this.href)) window.__intent = this.href; };` });
   await d.go(`${base}/p/${X.id}`);
   await d.waitFor("document.querySelector('model-viewer')?.loaded === true", 90000);
   await sleep(800);
   const got = await d.evalJS("window.__demo.caps.platform");
+  // straight into AR where it can open (iPhone, iPad, Vision Pro, Android with Scene Viewer); the guide elsewhere
+  const direct = ["ios", "visionos", "android"].includes(platform);
   await d.evalJS("document.getElementById('btnAR').click()");
-  await d.waitFor("!document.getElementById('sheet').classList.contains('hide')", 4000);
-  await sleep(500);
-  const sheet = await d.evalJS(`({ title: document.getElementById("sheetTitle")?.textContent, go: !!document.getElementById("sheetGo"), alt: document.getElementById("sheetAlt")?.textContent || null, copy: !!document.getElementById("sheetCopy"), qr: !!document.querySelector(".g-qr svg"), note: document.querySelector(".g-note")?.textContent || "" })`);
+  if (!direct) await d.waitFor("!document.getElementById('sheet').classList.contains('hide')", 4000);
+  await sleep(direct ? 800 : 500);
+  const sheet = await d.evalJS(`({ open: !document.getElementById("sheet").classList.contains("hide"), vr: !document.getElementById("btnVR").classList.contains("hide"), title: document.getElementById("sheetTitle")?.textContent, go: !!document.getElementById("sheetGo"), alt: document.getElementById("sheetAlt")?.textContent || null, copy: !!document.getElementById("sheetCopy"), qr: !!document.querySelector(".g-qr svg"), note: document.querySelector(".g-note")?.textContent || "" })`);
   if (platform === "ios" || platform === "visionos") {
-    await d.evalJS("document.getElementById('sheetGo').click()");
-    await sleep(600);
     const ql = await d.evalJS("window.__ql");
     const u = ql && new URL(ql.href);
     const file = u?.pathname, hash = u ? new URLSearchParams(u.hash.slice(1)) : null;
     const head = file ? await fetch(`${base}${file}`, { method: "HEAD" }) : null;
-    check(got === platform && sheet.go && ql?.img && file === X.finishes[0].usdz && head?.ok && hash.get("allowsContentScaling") === "0" && new URL(hash.get("canonicalWebPageURL")).pathname.startsWith("/p/") && (platform !== "visionos" || sheet.alt),
-      `${name}: "${sheet.title}", then Apple's AR view with ${file} (${head?.status}), real size locked, a link back to ${hash && new URL(hash.get("canonicalWebPageURL")).pathname}${platform === "visionos" ? `, and "${sheet.alt}"` : ""}`);
+    check(got === platform && !sheet.open && ql?.img && file === X.finishes[0].usdz && head?.ok && hash.get("allowsContentScaling") === "0" && new URL(hash.get("canonicalWebPageURL")).pathname.startsWith("/p/") && (platform !== "visionos" || sheet.vr),
+      `${name}: straight into Apple's AR view with ${file} (${head?.status}), no guide first, real size locked, a link back to ${hash && new URL(hash.get("canonicalWebPageURL")).pathname}${platform === "visionos" ? `, and the "See it alone in VR" button ${sheet.vr ? "shown" : "MISSING"}` : ""}${sheet.open ? ` (a guide opened: "${sheet.title}")` : ""}`);
   } else if (platform === "ios-inapp") check(got === platform && !sheet.go && sheet.copy && /Safari/.test(sheet.title), `${name}: "${sheet.title}", with Copy link and no dead AR button`);
-  else if (platform === "android") check(got === expect && sheet.go && /real size/.test(sheet.title), `${name}: "${sheet.title}", opening Google's AR view (Scene Viewer)`);
+  else if (platform === "android") { const it = await d.evalJS("window.__intent"); check(got === expect && !sheet.open && /^intent:\/\/arvr\.google\.com\/scene-viewer\//.test(it || ""), `${name}: straight into Google's AR view (Scene Viewer), no guide first${sheet.open ? ` (a guide opened: "${sheet.title}")` : ""}${it ? "" : " (no Scene Viewer link)"}`); }
   else if (platform === "android-none") check(got === expect && !sheet.go && sheet.copy && /isn’t available/.test(sheet.title) && /Chrome/.test(sheet.note), `${name}: "${sheet.title}" (${sheet.note.trim().slice(0, 70)}…), with Copy link and no dead AR button`);
   else check(got === platform && !sheet.go && sheet.qr && sheet.copy, `${name}: "${sheet.title}", with a QR code and Copy link`);
   if (!noShots) await d.shot(`${out}/device-${platform}.png`);

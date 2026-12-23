@@ -3,7 +3,7 @@
 // .messageHandlers), what relList.supports("ar") answers, Chrome's own script object, and WebXR for Vision Pro. The
 // <a rel="ar"> the page clicks is caught, not followed. For every product given (all on show by default):
 //  - every colour's link (/p/<item code>, /p/<item code>/<colour>, finishPath in site.js) opens Apple's AR view of that
-//    colour's own .usdz, through the help sheet's button and, once the sheet is turned off, straight from AR;
+//    colour's own .usdz with one tap on View in AR (no guide first), and again on a second tap;
 //  - picking each colour on the page, then AR, opens that colour's file; ?ql=free opens its -free copy (floor products);
 //  - every link: rel="ar" with one <img> (Safari needs both), the file served as model/vnd.usdz+zip and a zip, the
 //    size locked (#allowsContentScaling=0), the banner from the public site (custom=<public origin>/banners/<id>,
@@ -12,7 +12,7 @@
 //  - track("AR", "ios" | "visionos") is recorded for each opening;
 //  - the browsers: Safari on iPhone; Safari and Chrome on iPad asking for the desktop site (a Mac user agent, MacIntel,
 //    touch); Chrome, Edge and Firefox on iPhone (web views that answer "no" to rel=ar since iOS 16 and open Quick Look
-//    themselves) all get Apple's AR view; Vision Pro gets its own sheet; Instagram, Facebook, a shop app's web view and
+//    themselves) and Vision Pro all go straight into Apple's AR view; Instagram, Facebook, a shop app's web view and
 //    any web view that can't open it get "Open in Safari" (x-safari-https:) and Copy link, never a dead button.
 // With "all" (or no ids) the browsers are tried on one product of each kind (floor, wall); with ids, on each.
 // usage: node test_quicklook.mjs <base url> <out dir> [ids...|all]   (PORT: the browser's debugging port)
@@ -142,21 +142,19 @@ async function linkProblems(p, i, l, free) {
   return bad;
 }
 
-const STORE = "ar-guide-skip";
 const kinds = new Set();
 const tryBrowsers = all ? products.filter((p) => { const k = `${p.placement || "floor"}`; if (kinds.has(k)) return false; kinds.add(k); return true; }) : products;
 
-// ── 1. each Apple browser: the right sheet, and from it Apple's AR view or the way to Safari ──
+// ── 1. each Apple browser: Safari and Vision Pro go straight into Apple's AR view; an in-app browser gets the way to Safari ──
 for (const p of tryBrowsers) {
   log(`\n[${p.id}: the browsers]`);
   for (const br of BROWSERS) {
     await as(br);
     await open(`${base}${linkFor(p, 0)}`);
-    await b.evalJS(`localStorage.removeItem(${JSON.stringify(STORE)})`);
     const got = await b.evalJS("window.__demo?.caps?.platform");
     await b.evalJS("document.getElementById('btnAR').click()");
     await sleep(350);
-    const sheet = await b.evalJS("({ title: document.getElementById('sheetTitle')?.textContent, go: !!document.getElementById('sheetGo'), safari: !!document.getElementById('sheetSafari'), copy: !!document.getElementById('sheetCopy') })");
+    const sheet = await b.evalJS("({ open: !document.getElementById('sheet').classList.contains('hide'), title: document.getElementById('sheetTitle')?.textContent, go: !!document.getElementById('sheetGo'), safari: !!document.getElementById('sheetSafari'), copy: !!document.getElementById('sheetCopy') })");
     if (br.want === "ios-inapp") {
       await b.evalJS("document.getElementById('sheetSafari')?.click()");
       await sleep(200);
@@ -165,14 +163,11 @@ for (const p of tryBrowsers) {
       check(got === "ios-inapp" && sheet.safari && sheet.copy && !sheet.go && /^x-safari-https:\/\//.test(l?.href || "") && l.rel !== "ar" && !tr.length,
         `${br.name}: "${sheet.title}", Open in Safari (${l?.href?.slice(0, 60) || "nothing"}) and Copy link (platform ${got})`);
     } else {
-      await b.evalJS("document.getElementById('sheetGo')?.click()");
-      await sleep(250);
       const l = await b.evalJS("window.__links.at(-1) || null");
       const bad = await linkProblems(p, 0, l);
       const tr = await b.evalJS("JSON.stringify(window.__tracked.filter((t) => t[0] === 'AR'))");
-      const wantTitle = br.want === "visionos" ? /Vision Pro/ : /real size/;
-      check(got === br.want && sheet.go && wantTitle.test(sheet.title || "") && !bad.length && tr === JSON.stringify([["AR", p.id, br.want]]),
-        `${br.name}: platform ${got}, "${sheet.title}", then Apple's AR view${bad.length ? `: ${bad.join("; ")}` : ""}${tr === JSON.stringify([["AR", p.id, br.want]]) ? "" : `; tracked ${tr}`}`);
+      check(got === br.want && !sheet.open && !bad.length && tr === JSON.stringify([["AR", p.id, br.want]]),
+        `${br.name}: platform ${got}, one tap straight into Apple's AR view${sheet.open ? ` (a guide opened first: "${sheet.title}")` : ""}${bad.length ? `: ${bad.join("; ")}` : ""}${tr === JSON.stringify([["AR", p.id, br.want]]) ? "" : `; tracked ${tr}`}`);
     }
   }
   const e = errors();
@@ -188,19 +183,16 @@ for (const p of products) {
   const ban = bannerOk(p);
   check(!ban, ban || `banners/${p.id}.html names it and its size`);
   for (let i = 0; i < n; i++) {
-    // the colour's own link, through the help sheet the first time, straight to AR once it is turned off
+    // the colour's own link: one tap straight into AR, and again on a second tap (back from Apple's view)
     await open(`${base}${linkFor(p, i)}`);
-    await b.evalJS(`localStorage.removeItem(${JSON.stringify(STORE)})`);
     await b.evalJS("document.getElementById('btnAR').click()");
     await sleep(300);
-    await b.evalJS("document.getElementById('sheetSkip') && (document.getElementById('sheetSkip').checked = true); document.getElementById('sheetGo')?.click()");
-    await sleep(250);
-    const viaSheet = await b.evalJS("window.__links.at(-1) || null");
-    await sleep(350); // the sheet's closing animation
+    const first = await b.evalJS("window.__links.at(-1) || null");
+    const sheetOpen = await b.evalJS("!document.getElementById('sheet').classList.contains('hide')");
     await b.evalJS("document.getElementById('btnAR').click()");
     await sleep(250);
-    const direct = await b.evalJS("window.__links.length === 2 ? window.__links[1] : null");
-    const bad = [...await linkProblems(p, i, viaSheet), ...(await linkProblems(p, i, direct)).map((x) => `with the sheet off: ${x}`)];
+    const again = await b.evalJS("window.__links.length === 2 ? window.__links[1] : null");
+    const bad = [...(sheetOpen ? ["a guide opened instead of Apple's AR view"] : []), ...await linkProblems(p, i, first), ...(await linkProblems(p, i, again)).map((x) => `second tap: ${x}`)];
     const shownIdx = await b.evalJS("[...document.querySelectorAll('#swatches .swatch')].findIndex((s) => s.getAttribute('aria-pressed') === 'true')");
     const tr = await b.evalJS("window.__tracked.filter((t) => t[0] === 'AR').length");
     check(!bad.length && (n < 2 || shownIdx === i) && tr === 2, `${linkFor(p, i)}: "${p.finishes[i].name}"${n > 1 ? ` (swatch ${shownIdx + 1} pressed)` : ""} opens ${p.finishes[i].usdz.split("/").pop()}${bad.length ? `: ${bad.join("; ")}` : ""}${tr === 2 ? "" : `; AR tracked ${tr} times, not 2`}`);
@@ -208,7 +200,6 @@ for (const p of products) {
   // picking each colour on the page, then AR
   if (n > 1) {
     await open(`${base}${linkFor(p, 0)}`);
-    await b.evalJS(`localStorage.setItem(${JSON.stringify(STORE)}, "1")`);
     const bad = [];
     for (const i of [...Array(n).keys()].slice(1).concat(0)) {
       await b.evalJS(`window.__links = []; document.querySelectorAll('#swatches .swatch')[${i}].click()`);
@@ -224,7 +215,7 @@ for (const p of products) {
   }
   // ?ql=free: the copy without the floor anchor (a wall unit has only the one file)
   await open(`${base}${linkFor(p, 0)}${linkFor(p, 0).includes("?") ? "&" : "?"}ql=free`);
-  await b.evalJS(`localStorage.setItem(${JSON.stringify(STORE)}, "1"); window.__links = []`);
+  await b.evalJS("window.__links = []");
   await b.evalJS("document.getElementById('btnAR').click()");
   await sleep(200);
   const fl = await b.evalJS("window.__links.at(-1) || null");

@@ -90,7 +90,7 @@ for (const [label, ua] of [["iphone", IPHONE], ["android", ANDROID]]) {
       await b.evalJS("document.getElementById('btnAR').click()");
       await sleep(500);
       log("  guide:", await b.evalJS("document.getElementById('sheetTitle')?.textContent"), "|", await b.evalJS("[...document.querySelectorAll('.g-row b')].map(x=>x.textContent).join(', ')"));
-      await b.evalJS("document.getElementById('sheetGo').click()");
+      await b.evalJS("document.getElementById('sheetGo')?.click()"); // only if a guide opened (it doesn't on an iPhone now)
       await sleep(300);
       log("  quick look:", await b.evalJS("JSON.stringify(window.__quickLook)"));
       const href = await b.evalJS("window.__quickLook?.href");

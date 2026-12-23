@@ -1,8 +1,8 @@
 // Android without WebXR AR, on every product page: what a phone gets when the browser can't run the page's own AR
 // (Chrome without WebXR, Samsung Internet, an in-app browser such as WhatsApp, Instagram, Facebook or a shop's app).
 // For every product:
-//   - every colour, opened at its own item-code link in Chrome on Android with no WebXR: the AR guide gives Google's
-//     Scene Viewer steps (no "Place here"), and its button opens Scene Viewer with that colour's own file
+//   - every colour, opened at its own item-code link in Chrome on Android with no WebXR: one tap on View in AR opens
+//     Google's Scene Viewer straight away (no guide first) with that colour's own file
 //     (androidFile in site.js; its resources all load), AR first, real size (resizable=false), on the wall for a wall
 //     unit and never for a floor one, the product's name and colour as title, a link back to that colour's page and a
 //     fallback page; the visit is counted as AR on Android;
@@ -94,6 +94,13 @@ async function pressAR() {
   await b.waitFor("!document.getElementById('sheet').classList.contains('hide')", 5000);
   return sheetOf();
 }
+// where AR can open, the tap goes straight there: no guide, and the Scene Viewer link is caught at once
+async function pressARDirect() {
+  await b.evalJS("document.getElementById('btnAR').click()");
+  await b.waitFor("window.__intents.length > 0", 5000);
+  await sleep(300);
+  return b.evalJS("!document.getElementById('sheet').classList.contains('hide')");
+}
 const fetchOk = async (u) => { try { const r = await fetch(u); return r.ok ? new Uint8Array(await r.arrayBuffer()) : null; } catch { return null; } };
 
 // the Scene Viewer link for product p, colour i: everything it must hold, and its file and the file's resources load
@@ -142,11 +149,9 @@ for (const id of ids) {
     if (!(await open(p, i))) { check(false, `${label}: the page didn't start`); continue; }
     if (realModel && !(await b.waitFor("document.querySelector('model-viewer').loaded === true", 120000))) check(false, `${label}: the model didn't load`);
     const st = await b.evalJS(`({ platform: window.__demo.caps.platform, can: document.querySelector('model-viewer').canActivateAR, path: location.pathname, pressed: [...document.querySelectorAll('#swatches .swatch')].findIndex((s) => s.getAttribute('aria-pressed') === 'true') })`);
-    const sheet = await pressAR();
-    const ok = st.platform === "android" && st.can && sheet.go && /real size/.test(sheet.title) && !/Place here/.test(sheet.text) && (p.finishes.length < 2 || st.pressed === i) && st.path === linkOf(p, i);
-    check(ok, `${label}: ${st.path} opens that colour; the guide "${sheet.title}" gives Scene Viewer's steps${ok ? "" : ` (platform ${st.platform}, AR ${st.can}, Go ${sheet.go}, colour ${st.pressed}, "Place here" ${/Place here/.test(sheet.text)})`}`);
-    await b.evalJS("document.getElementById('sheetGo')?.click()");
-    await b.waitFor("window.__intents.length > 0", 3000);
+    const guideOpened = await pressARDirect();
+    const ok = st.platform === "android" && st.can && !guideOpened && (p.finishes.length < 2 || st.pressed === i) && st.path === linkOf(p, i);
+    check(ok, `${label}: ${st.path} opens that colour, and View in AR goes straight into Scene Viewer${ok ? "" : ` (platform ${st.platform}, AR ${st.can}, guide opened ${guideOpened}, colour ${st.pressed})`}`);
     const [intents, tracked, page] = await Promise.all([b.evalJS("window.__intents"), b.evalJS("window.__tracked"), b.evalJS("location.origin + location.pathname + location.search")]);
     await checkIntent(p, i, intents[0], page, label);
     check(intents.length === 1 && tracked.some(([k, pid, d]) => k === "AR" && pid === p.id && d === "android"), `${label}: one link opened, counted as AR on Android (${JSON.stringify(tracked.filter(([k]) => k === "AR"))})`);
@@ -209,12 +214,6 @@ for (const [app, ua] of Object.entries(INAPP)) {
   const after = await b.evalJS("({ hash: location.hash, path: location.pathname, toast: document.getElementById('toast').textContent })");
   check(after.hash === "" && after.path === before && /Google app/.test(after.toast), `no Google app: the address is put back and the page says "${after.toast}"`);
   errors("Samsung Internet");
-  // "Don't show this again" ticked earlier (in Chrome, say) must not skip the offer of Chrome here
-  await open(X, xi);
-  await b.evalJS("localStorage.setItem('ar-guide-skip', '1')");
-  const again = await pressAR();
-  check(/Chrome/.test(again.title) && !!again.chrome, `Samsung Internet with "Don't show again" set: the guide still offers Chrome ("${again.title}")`);
-  await b.evalJS("localStorage.removeItem('ar-guide-skip')");
 }
 {
   await device(FIREFOX, NO_XR);
@@ -227,9 +226,7 @@ for (const [app, ua] of Object.entries(INAPP)) {
   await device(CHROME, BROKEN_XR);
   await open(X, xi);
   await b.waitFor("window.__demo.caps.xrAR === true", 5000);
-  await b.evalJS("document.getElementById('btnAR').click()");
-  await b.waitFor("!document.getElementById('sheet').classList.contains('hide')", 5000);
-  await b.evalJS("document.getElementById('sheetGo')?.click()");
+  await b.evalJS("document.getElementById('btnAR').click()"); // straight into WebXR, which fails here
   await b.waitFor("window.__intents.length > 0", 8000);
   await checkIntent(X, xi, (await b.evalJS("window.__intents"))[0], await b.evalJS("location.origin + location.pathname + location.search"), "WebXR fails to start, model-viewer falls back");
   // model-viewer reports the failed session itself; anything else is an error of the page

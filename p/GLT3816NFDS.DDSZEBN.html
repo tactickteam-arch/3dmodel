@@ -699,7 +699,7 @@ s3dModel.early("/models/web/lg-glt3816nfds.2e24fba666.glb", 1628212);</script>
     <div class="ar-box" id="arBox">
       <button class="cta" id="btnAR">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
-        <span id="btnARLabel">View in your room</span>
+        <span id="btnARLabel">View in AR</span>
       </button>
       <button class="cta secondary hide" id="btnVR">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="4"/><circle cx="8" cy="12.5" r="2"/><circle cx="16" cy="12.5" r="2"/></svg>
@@ -980,7 +980,6 @@ $("eyebrow").textContent = `${product.brand} · ${product.category}`;
 $("productName").textContent = product.name;
 $("modelNo").textContent = `Model ${product.model}`;
 $("productBlurb").textContent = product.summary;
-$("btnARLabel").textContent = product.arLabel;
 mv.alt = `${product.brand} ${product.name} in 3D`;
 mv.poster = product.thumb;
 // wide products need the camera further back on a portrait phone screen
@@ -2197,9 +2196,7 @@ $("arMove").addEventListener("click", () => pin.mode === "placed" && aim());
 // a tap on these buttons is not also a touch on the AR scene
 $("arUi").addEventListener("beforexrselect", (e) => e.preventDefault());
 
-// ── the guide shown before AR ──
-const GUIDE_KEY = "ar-guide-skip";
-const skipGuide = () => { try { return localStorage.getItem(GUIDE_KEY) === "1"; } catch { return false; } };
+// ── the guide, only where AR can't open straight away (laptop, in-app browser, another Android browser) ──
 const step = (n, title, text) => `<div class="g-row step"><div class="ic">${n}</div><div><b>${esc(title)}</b><span>${esc(text)}</span></div></div>`;
 const row = (icon, title, text, key = false) => `<div class="g-row${key ? " key" : ""}"><div class="ic">${icon}</div><div><b>${esc(title)}</b><span>${esc(text)}</span></div></div>`;
 const openTitle = parts.length ? `Open the ${parts.filter((p) => !p.text).map((p) => p.label).join(" or ")}` : "";
@@ -2253,7 +2250,7 @@ function guide() {
       title: "Open in Chrome to open the doors in AR", sub: name,
       steps: [
         step(1, "Tap Open in Chrome", "This page opens in Chrome on this phone"),
-        step(2, "Tap View in your room there", `It stands at real size in your room: ${size}`),
+        step(2, "Tap View in AR there", `It stands at real size in your room: ${size}`),
         step(3, "Open it like the real one", product.arTip),
       ],
       note: "This browser can only show it closed. Quick view here places it at real size, but its doors and drawers stay shut: open them on this page instead.",
@@ -2339,11 +2336,9 @@ function openGuide() {
     ${g.alt ? `<button class="alt" id="sheetAlt">${esc(g.alt)}</button>` : ""}
     ${g.chrome && !g.goAlt ? `<a class="go" id="sheetChrome" href="${esc(chromeIntent(shareUrl))}">${I.ar}<span>Open in Chrome</span></a>` : ""}
     ${g.safari ? `<button class="go" id="sheetSafari">${I.ar}<span>Open in Safari</span></button>` : ""}
-    ${g.copy ? `<button class="${g.go || g.chrome || g.safari ? "alt" : "go"}" id="sheetCopy">${g.go || g.chrome || g.safari ? "" : I.link}<span>Copy link</span></button>` : ""}
-    ${g.go && !g.goAlt ? `<label><input type="checkbox" id="sheetSkip"> Don’t show this again on this device</label>` : ""}`;
+    ${g.copy ? `<button class="${g.go || g.chrome || g.safari ? "alt" : "go"}" id="sheetCopy">${g.go || g.chrome || g.safari ? "" : I.link}<span>Copy link</span></button>` : ""}`;
   $("sheetClose").addEventListener("click", closeGuide);
   $("sheetGo")?.addEventListener("click", () => {
-    if ($("sheetSkip")?.checked) { try { localStorage.setItem(GUIDE_KEY, "1"); } catch {} }
     launchAR(); // still inside the tap, as AR requires
     closeGuide();
   });
@@ -2366,9 +2361,10 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("shee
 
 $("btnAR").addEventListener("click", () => {
   if (framed) return void window.open(shareUrl, "_blank", "noopener");
-  // another Android browser always gets the guide, so Chrome (doors open in AR) is offered even after "Don't show again"
+  // straight into AR wherever it can open (Tanmay, 23 Dec); the guide only where it can't: a laptop (QR code), an
+  // in-app browser (Safari or Chrome), or another Android browser that would show the doors shut (Chrome first)
   const canLaunch = ["ios", "visionos", "quest"].includes(platform) || (platform === "android" && mv.canActivateAR && (xrAR || androidChrome || !parts.length));
-  if (canLaunch && skipGuide()) return launchAR();
+  if (canLaunch) return launchAR();
   openGuide();
 });
 $("btnVR").addEventListener("click", () => openHeadset("vr"));

@@ -27,7 +27,7 @@ for (const [name, w, h, mobile] of [["iphone", 390, 844, true], ["android", 390,
   await b.shot(`${out}/${name}-2-guide.png`);
   console.log(name, await b.evalJS("JSON.stringify(window.__demo.caps)"), "| sheet:", await b.evalJS("document.getElementById('sheetTitle')?.textContent"));
   if (name === "iphone") {
-    await b.evalJS("document.getElementById('sheetGo').click()");
+    await b.evalJS("document.getElementById('sheetGo')?.click()");
     await sleep(300);
     console.log("  quick look href:", await b.evalJS("window.__quickLook"));
   }
