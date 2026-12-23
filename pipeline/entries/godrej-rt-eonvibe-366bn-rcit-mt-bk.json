@@ -22,7 +22,8 @@
           "swatchColor": "#26272c",
           "usdz": "/models/usdz/godrej-rt-eonvibe-366bn-rcit-mt-bk-matt-black.usdz",
           "variant": "Matt Black",
-          "code": "RT EONVIBE 366BN RCIT MT BK"
+          "code": "RT EONVIBE 366BN RCIT MT BK",
+          "itemCode": "EONVIBE 366BN"
         },
         {
           "name": "Champagne Gold",
@@ -97,7 +98,7 @@
           "label": "trays",
           "text": ["Take out trays", "Put trays back"],
           "node": "FridgeTrays",
-          "slide": [-0.03, 0, 0.62],
+          "slide": [0, 0, 0.2],
           "needs": "fridge",
           "zone": {
             "closed": [
@@ -105,8 +106,8 @@
               [0.273, 1.026, 0.156]
             ],
             "open": [
-              [-0.303, 0.105, 0.331],
-              [0.243, 1.026, 0.776]
+              [-0.273, 0.105, -0.089],
+              [0.273, 1.026, 0.356]
             ]
           }
         }
@@ -121,17 +122,17 @@
         ["Total capacity", "330 L"],
         ["Type", "Frost free, double door"],
         ["Convertible", "4 in 1 Convertible Technology"],
-        ["Energy rating", "2 star, 230 kWh energy consumption"],
+        ["Energy rating", "2 star, 239 units a year (BEE's register; Godrej's page says 230)"],
         ["Compressor", "Inverter, powered by AI"],
         ["Refrigerant", "R600a"],
         ["Shelves", "3, toughened glass"],
         ["Cooling", "Patented Cool Shower Technology"],
-        ["Vegetable tray", "33 litres"],
+        ["Vegetable tray", "33 L"],
         ["Extras", "Movable Ice Maker, Nano Shield Technology, Bright LED Prism Lens"],
         ["Cooling retention", "Up to 12 hours"],
         ["Colours", "Matt Black, Champagne Gold, Steel Rush"],
         ["Weight", "64 kg"],
-        ["Warranty", "1 year comprehensive, 10 years compressor"]
+        ["Warranty", "1 year comprehensive, 10 years on the compressor"]
       ],
       "source": "https://www.godrejenterprises.com/home-appliances/refrigerators/double-door-frost-free/p/rt-eonvibe-366-bn-rcit-mt-bk",
       "hotspots": [

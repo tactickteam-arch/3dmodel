@@ -21,7 +21,8 @@
           "name": "Onyx Black",
           "swatchColor": "#121315",
           "usdz": "/models/usdz/godrej-rt-eoncrystal-280bn-ri-ob-onyx-black.usdz",
-          "code": "RT EONCRYSTAL 280BN RI OB"
+          "code": "RT EONCRYSTAL 280BN RI OB",
+          "itemCode": "EONCRYSTAL 280BN"
         }
       ],
       "parts": [
@@ -82,7 +83,7 @@
           "label": "trays",
           "text": ["Take out trays", "Put trays back"],
           "node": "FridgeTrays",
-          "slide": [-0.03, 0, 0.55],
+          "slide": [0, 0, 0.2],
           "needs": "fridge",
           "zone": {
             "closed": [
@@ -90,8 +91,8 @@
               [0.254, 1.003, 0.137]
             ],
             "open": [
-              [-0.284, 0.115, 0.278],
-              [0.224, 1.003, 0.687]
+              [-0.254, 0.115, -0.072],
+              [0.254, 1.003, 0.337]
             ]
           }
         }
@@ -106,12 +107,12 @@
         ["Total capacity", "244 L"],
         ["Type", "Frost free, double door"],
         ["Doors", "Toughened glass, Onyx Black"],
-        ["Energy rating", "2 star, 230 kWh energy consumption"],
+        ["Energy rating", "2 star, 230 units a year"],
         ["Compressor", "Inverter, powered by AI"],
         ["Refrigerant", "R600a"],
         ["Shelves", "3, toughened glass"],
         ["Cooling", "Patented Cool Shower Technology, Cool Balance Technology"],
-        ["Vegetable tray", "27 litres"],
+        ["Vegetable tray", "27 L"],
         ["Extras", "Movable Ice Maker, Nano Shield Technology, Wide Storage Shelf, Bright LED Prism Lens"],
         ["Weight", "56 kg"],
         ["Warranty", "1 year comprehensive, 10 years on the compressor"]
