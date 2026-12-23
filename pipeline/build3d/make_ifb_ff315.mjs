@@ -1,6 +1,7 @@
 // IFB IFBFF-315AIBST: Eco-Cool 265 L (gross 285 L) 1 star frost-free double door with 10-in-1 Convertible, Grey Hairline,
 // 594 W x 1652 H x 670 D mm (IFB's page). Everything is in ifb_ff_lib.mjs; these are this size's numbers, read off IFB's
-// open-door photo of this code (private/research/ifb_ff315/NOTES.md). Inside heights ESTIMATED.
+// open-door photo of this code (private/research/ifb_ff315/NOTES.md). Inside heights ESTIMATED. The trays slide 0.20 m (22 Dec 2026): the bottom
+// bin overlaps the crisper in height, so a longer pull sweeps the crisper through the door's hinge-side bin ends.
 // usage: node make_ifb_ff315.mjs <entry .json, never products.json> <tex dir> <out.glb>
 import { build } from "./ifb_ff_lib.mjs";
 

@@ -57,7 +57,7 @@ const BK = {
   top: { y: 1.016, d: 0.08, h: 0.094 },
   half: { y: 0.836, d: 0.07, h: 0.056 },               // two side by side on the rib
   halfL: { y: 0.662, d: 0.07, h: 0.054 },              // one, on the hinge side
-  big: { y: 0.330, d: 0.10, h: 0.133 },
+  big: { y: 0.316, d: 0.10, h: 0.133 },                // ESTIMATED from the open-door photo; 14 mm lower (22 Dec 2026) so its top is under the lowest glass shelf, which slid through its hinge-side end
   bottle: { y: 0.048, d: 0.09, h: 0.121 },
 };
 const zLiner = zDoor - linerFace;

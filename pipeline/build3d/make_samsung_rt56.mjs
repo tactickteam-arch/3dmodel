@@ -44,8 +44,10 @@ const bbBottom = 0.090, bbTop = 0.335;                        // the Big Box
 const fzShelfTop = 1.594;                                     // the freezer's plastic shelf
 // door bins, ESTIMATED on the open-door photo as fractions of each door's height (the fridge door's top bin at 0.88, the jar bin
 // at 0.66, the bottle bin at 0.29; the freezer door's two at 0.08 and 0.39): the top bin is the egg bin (Samsung: egg tray)
+// 22 Dec 2026: the bottle bin 355 -> 320 mm and the jar bin 800 -> 780 mm above the door's foot (the open-door photo reads about 285 and 715 mm), so the vegetable
+// shelf and the Easy Slide shelf's lip slide out above / below them instead of through them; the trays now slide straight out.
 const BINS = {
-  FridgeDoor: [{ f: 0.355, h: 0.15, d: 0.10 }, { f: 0.80, h: 0.09, d: 0.085 }, { f: 1.07, h: 0.075, d: 0.06, twin: true }],
+  FridgeDoor: [{ f: 0.32, h: 0.15, d: 0.10 }, { f: 0.78, h: 0.09, d: 0.085 }, { f: 1.07, h: 0.075, d: 0.06, twin: true }],
   FreezerDoor: [{ f: 0.045, h: 0.085, d: 0.085 }, { f: 0.225, h: 0.10, d: 0.075 }],
 };
 const linerFace = 0.016;                                      // the door liner's face, behind the door's back edge

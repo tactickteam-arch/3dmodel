@@ -5,8 +5,8 @@
 import { build } from "./ifb_ff_lib.mjs";
 
 const FD = [
-  { f: 1.039, h: 0.09, d: 0.085, x0: 0.02, x1: 0.49, cover: true },                     // dairy zone with its flap (hinge side)
-  { f: 1.039, h: 0.055, d: 0.0852, x0: 0.49, x1: 0.99, eggs: true },                      // multi-use half bin with the egg tray
+  { f: 1.059, h: 0.09, d: 0.085, x0: 0.02, x1: 0.49, cover: true },                     // dairy zone with its flap (hinge side)
+  { f: 1.059, h: 0.055, d: 0.0852, x0: 0.49, x1: 0.99, eggs: true },                      // multi-use half bin with the egg tray
   { f: 0.785, h: 0.06, d: 0.0854, x0: 0.02, x1: 0.98 },                                  // shallow full bin
   { f: 0.66, h: 0.06, d: 0.0856, x0: 0.02, x1: 0.49, print: "utility", pw: 0.062 },      // utility bin (hinge side)
   { f: 0.354, h: 0.12, d: 0.1, x0: 0.02, x1: 0.98, print: "xlbottle", pw: 0.112 },       // XL bottle bin

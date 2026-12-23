@@ -1,15 +1,17 @@
 // IFB IFBFF-291BIBCT (Coral Joy Blue, a flower print under glass) and the same body in IFBFF-291BIBS (Grey Hairline): Eco-Cool
 // 241 L (gross 260 L) 2 star frost-free double door, 594 W x 1544 H x 670 D mm (IFB's pages). Everything is in ifb_ff_lib.mjs;
 // these are this size's numbers, read off IFB's open-door photos of these codes (private/research/ifb_ff291/NOTES.md).
-// Inside heights ESTIMATED.
+// Inside heights ESTIMATED. 22 Dec 2026: the dairy / multi-use bins 10 mm higher (clear of the Slide 'N' Store shelf's front trim) and the XL bottle bin
+// 10 mm higher (floor over the crisper's top edge) and the utility half bin 10 mm higher (the 311 mm bottles keep their clearance under it), all still within what the open-door photo allows; the trays slide 0.20 m (the bottom bin
+// and the crisper overlap in height, so a longer pull sweeps the crisper through the door's hinge-side bin ends).
 // usage: node make_ifb_ff291.mjs <entry .json, never products.json> <tex dir> <out.glb>
 import { build } from "./ifb_ff_lib.mjs";
 
 const FD = [
-  { f: 0.816, h: 0.09, d: 0.085, x0: 0.02, x1: 0.49, cover: true },                     // dairy zone with its flap (hinge side)
-  { f: 0.811, h: 0.055, d: 0.0852, x0: 0.49, x1: 0.99, eggs: true },                      // multi-use half bin with the egg tray
-  { f: 0.695, h: 0.055, d: 0.0854, x0: 0.5, x1: 0.98 },                                  // utility half bin (free side)
-  { f: 0.362, h: 0.12, d: 0.1, x0: 0.02, x1: 0.98, print: "xlbottle", pw: 0.112 },       // XL bottle bin
+  { f: 0.826, h: 0.09, d: 0.085, x0: 0.02, x1: 0.49, cover: true },                     // dairy zone with its flap (hinge side)
+  { f: 0.821, h: 0.055, d: 0.0852, x0: 0.49, x1: 0.99, eggs: true },                      // multi-use half bin with the egg tray
+  { f: 0.705, h: 0.055, d: 0.0854, x0: 0.5, x1: 0.98 },                                  // utility half bin (free side)
+  { f: 0.372, h: 0.12, d: 0.1, x0: 0.02, x1: 0.98, print: "xlbottle", pw: 0.112 },       // XL bottle bin
   { f: 0.043, h: 0.098, d: 0.09, x0: 0.02, x1: 0.98 },                                   // bottom bin
 ];
 await build({

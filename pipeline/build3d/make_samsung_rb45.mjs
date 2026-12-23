@@ -42,8 +42,8 @@ const D1 = { top: 0.49, bottom: 0.30 }, D2 = { top: 0.285, bottom: 0.095 };
 const pw = W - 0.002, bw = pw - 0.13;
 const linerFace = 0.016;                                      // the door liner's face, behind the door's back edge
 const BINS = [
-  { f: 0.22, h: 0.11, d: 0.10, x0: 0.03, x1: pw - 0.03, key: "wide" },                    // the wide bottle pocket
-  { f: 0.60, h: 0.09, d: 0.085, x0: 0.02, x1: 0.395, key: "jar" },                         // second row, free-edge side (jars)
+  { f: 0.28, h: 0.11, d: 0.10, x0: 0.03, x1: pw - 0.03, key: "wide" },                    // the wide bottle pocket (ESTIMATED: its floor reads 0.28-0.29 m on the open-door photo; was 0.22 until 22 Dec 2026, which put it through the Fresh Box's lid)
+  { f: 0.61, h: 0.09, d: 0.085, x0: 0.02, x1: 0.395, key: "jar" },                         // second row, free-edge side (jars); 10 mm higher on 22 Dec 2026 so the 311 mm bottles under it keep their clearance
   { f: 0.55, h: 0.09, d: 0.06, x0: 0.405, x1: pw - 0.02, key: "r2" },                      // second row, hinge side, a little lower
   { f: 0.76, h: 0.08, d: 0.06, x0: 0.02, x1: 0.395, key: "l1" },                           // top row, free-edge side
   { f: 0.79, h: 0.08, d: 0.06, x0: 0.405, x1: pw - 0.02, key: "r1" },                      // top row, hinge side, a little higher
