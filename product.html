@@ -2226,8 +2226,26 @@ function openForAR() {
   if (w) { try { w.opener = null; } catch {} return; }
   try { window.top.location.href = page.href; } catch { location.href = page.href; }
 }
+// iPhone in a frame: Quick Look straight from here, one tap as on the page itself (Tanmay, 24 Dec: "as soon as I press
+// View in AR it should start", Connect too). Safari opens a rel="ar" link from inside a frame (WebKit bug 284100: only a
+// link sending the top page to the file fails). Should nothing open (Safari's view didn't take the screen within 3 s),
+// the card offers the product on its own page, where AR opens for certain.
+function quickLookFromFrame() {
+  openQuickLook();
+  let left = false;
+  const went = () => { left = true; };
+  window.addEventListener("blur", went, { once: true });
+  document.addEventListener("visibilitychange", went, { once: true });
+  window.addEventListener("pagehide", went, { once: true });
+  const t0 = Date.now();
+  setTimeout(() => {
+    window.removeEventListener("blur", went); document.removeEventListener("visibilitychange", went); window.removeEventListener("pagehide", went);
+    // a timer that fires late was held while Safari's view was up: it opened
+    if (!left && !document.hidden && Date.now() - t0 < 4500) showARPrompt("AR didn’t open here?", "Open it on its own page and it opens there.", "Open AR", openForAR);
+  }, 3000);
+}
 function onARButton() {
-  if (framed && !arInFrame) return openForAR();
+  if (framed && !arInFrame) return platform === "ios" && !appClipTest ? quickLookFromFrame() : openForAR();
   // straight into AR wherever it can open (Tanmay, 23 Dec); the guide only where it can't: a laptop (QR code), an
   // in-app browser (Safari or Chrome), or another Android browser that would show the doors shut (Chrome first)
   const canLaunch = iosXR || ["ios", "visionos", "quest"].includes(platform) || (platform === "android" && mv.canActivateAR && (xrAR || androidChrome || !parts.length));
@@ -2239,16 +2257,21 @@ $("btnAR").addEventListener("click", onARButton);
 // on its own with AR one tap away, which also works in an app that can't open tabs
 $("embedOpen").addEventListener("click", (e) => { e.preventDefault(); onARButton(); });
 // arrived with #ar (from a frame, or the App Clip): a phone starts AR only from a tap on this page, so the tap is asked for
+let promptGo = null;
+function showARPrompt(title, text, go, fn) {
+  $("arPromptTitle").textContent = title;
+  $("arPromptText").textContent = text;
+  $("arPromptGo").querySelector("span").textContent = go;
+  promptGo = fn;
+  $("arPrompt").classList.remove("hide");
+  $("arPromptGo").focus();
+}
+const closePrompt = () => $("arPrompt").classList.add("hide");
+$("arPromptGo").addEventListener("click", () => { closePrompt(); promptGo?.(); });
+$("arPromptLater").addEventListener("click", closePrompt);
 if (location.hash === "#ar") {
   history.replaceState(history.state, "", location.pathname + location.search);
-  if (!framed && platform !== "desktop") {
-    $("arPromptTitle").textContent = `${product.brand} ${product.shortName}`;
-    const close = () => $("arPrompt").classList.add("hide");
-    $("arPromptGo").addEventListener("click", () => { close(); onARButton(); });
-    $("arPromptLater").addEventListener("click", close);
-    $("arPrompt").classList.remove("hide");
-    $("arPromptGo").focus();
-  }
+  if (!framed && platform !== "desktop") showARPrompt(`${product.brand} ${product.shortName}`, "See it at real size where it will stand.", "View in AR", onARButton);
 }
 $("btnVR").addEventListener("click", () => openHeadset("vr"));
 

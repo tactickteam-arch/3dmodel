@@ -6,6 +6,7 @@
 //    frame allows camera AR and full screen; otherwise the product opens in a new tab with AR one tap away, and in an
 //    app that can't open tabs (window.open gives nothing) the app's own page moves to the product;
 //  - iPhone inside Needle's App Clip (WebXR on ARKit; here the stand-in with an iPhone user agent): the same point-and-place;
+//  - iPhone Safari in a frame: Quick Look straight from the frame; if nothing took the screen, a card offers the page;
 //  - iPhone Safari: ?ar=appclip goes to the App Clip with this page and #ar; the normal link opens Quick Look as before.
 // usage: node test_ar_entry.mjs <site base url> <second origin of the same server, for the frames> <out dir> [product id]
 //   e.g. node serve.mjs <repo> 8783 <repo>/pipeline/testpages, then http://localhost:8783 http://127.0.0.1:8783
@@ -104,6 +105,29 @@ await b.go(`${base}${at}#ar`); await loaded(); await sleep(1500);
 check(await b.evalJS("!document.getElementById('arPrompt').classList.contains('hide')") === true, "opened from the App Clip link: the View in AR card shows");
 await b.evalJS("document.getElementById('arPromptGo').click()");
 await placeFlow("iphone-appclip");
+
+console.log("\n[iPhone Safari inside the store app's frame: Quick Look straight from the frame, one tap]");
+const RELAR0 = "(() => { const s = DOMTokenList.prototype.supports; DOMTokenList.prototype.supports = function (t) { return t === 'ar' || s.call(this, t); }; const c = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.rel === 'ar') window.__ql = this.href; else c.call(this); }; })();";
+await setup(IPHONE, [RELAR0]);
+opened.length = 0;
+await b.go(`${alt}/__test/frame-plain.html?src=${encodeURIComponent(`${base}/p/${id}?embed`)}`);
+{
+  const f = await childFrame();
+  let ready = false;
+  for (let t = 0; t < 90 && !ready; t++) { ready = await inFrame(f, "document.querySelector('model-viewer')?.loaded === true && !!window.__demo"); if (!ready) await sleep(1000); }
+  check(ready, "the product loads in the frame");
+  await sleep(1000);
+  await inFrame(f, "document.getElementById('embedOpen').click()");
+  await sleep(600);
+  check(/\.usdz/.test(await inFrame(f, "window.__ql || ''")) && !opened.some((u) => u.includes("/p/")), "View in your room opens Quick Look from inside the frame, no new tab");
+  await sleep(3200);
+  check(await inFrame(f, "!document.getElementById('arPrompt').classList.contains('hide')") === true, "nothing took the screen (the stand-in has no Quick Look): after 3 s the card offers the product on its own page");
+  await b.shot(`${out}/iphone-frame-fallback.png`);
+  await inFrame(f, "document.getElementById('arPromptGo').click()");
+  await sleep(2500);
+  check((await inFrame(f, "window.__openedForAR || ''")).endsWith(`${at}#ar`) && opened.some((u) => u.replace(/#ar$/, "").endsWith(at)), "its Open AR opens the product in a new tab with AR one tap away");
+}
+for (const t of (await b.send("Target.getTargets")).result.targetInfos) if (t.type === "page" && t.url.includes("/p/")) await b.send("Target.closeTarget", { targetId: t.targetId });
 
 console.log("\n[iPhone Safari, trial link ?ar=appclip]");
 const RELAR = "(() => { const s = DOMTokenList.prototype.supports; DOMTokenList.prototype.supports = function (t) { return t === 'ar' || s.call(this, t); }; })();";
