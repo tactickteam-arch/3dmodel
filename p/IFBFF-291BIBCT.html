@@ -416,9 +416,9 @@ s3dModel.early("/models/web/ifb-ifbff-291bibct.c0fb52e90b.glb", 1413984);</scrip
   .swatch[aria-pressed="true"] { border-color: var(--navy); box-shadow: 0 0 0 1px var(--navy); }
   .swatch:disabled { cursor: default; }
 
-  .ar-box .cta { border: 0; border-radius: 14px; background: var(--navy); color: var(--paper); height: 58px; padding: 0 20px; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; box-shadow: 0 10px 24px rgba(18,34,58,.18); }
-  .ar-box .cta:hover { background: var(--navy-2); }
-  .ar-box .cta svg { width: 22px; height: 22px; color: var(--copper); }
+  .ar-box .cta, .ar-prompt .cta { border: 0; border-radius: 14px; background: var(--navy); color: var(--paper); height: 58px; padding: 0 20px; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; box-shadow: 0 10px 24px rgba(18,34,58,.18); }
+  .ar-box .cta:hover, .ar-prompt .cta:hover { background: var(--navy-2); }
+  .ar-box .cta svg, .ar-prompt .cta svg { width: 22px; height: 22px; color: var(--copper); }
   .ar-box .cta.secondary { background: #fff; color: var(--navy); border: 1px solid var(--navy); box-shadow: none; height: 52px; margin-top: 10px; font-size: 16px; }
   .ar-box .cta.secondary svg { color: var(--copper-dk); }
   .ar-note { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; color: var(--slate); margin: 10px 0 0; text-align: center; }
@@ -506,6 +506,12 @@ s3dModel.early("/models/web/ifb-ifbff-291bibct.c0fb52e90b.glb", 1413984);</scrip
   .sheet-foot label { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--slate); }
   .sheet-foot input { width: 16px; height: 16px; accent-color: var(--navy); }
 
+  /* opened from a frame (Sangeetha Connect) or the App Clip with #ar: AR one tap away, as a phone starts AR only from a tap */
+  .ar-prompt { position: fixed; inset: 0; z-index: 45; display: flex; align-items: flex-end; justify-content: center; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); background: rgba(10,18,32,.45); }
+  .ar-prompt .card { width: min(440px, 100%); background: var(--card); border-radius: 22px; padding: 22px 20px 12px; text-align: center; box-shadow: 0 30px 80px rgba(10,18,32,.35); }
+  .ar-prompt .card > b { display: block; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.2; }
+  .ar-prompt .card > span { display: block; margin: 6px 0 16px; font-size: 14px; color: var(--navy-2); }
+  .ar-prompt .later { margin-top: 6px; background: none; border: 0; padding: 10px 14px; font: inherit; font-size: 14px; color: var(--navy-2); }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--navy); color: var(--paper); padding: 12px 18px; border-radius: 10px; font-size: 14px; opacity: 0; transition: all .25s; pointer-events: none; z-index: 60; max-width: calc(100vw - 32px); }
   .toast.show { opacity: 1; transform: translateX(-50%); }
 
@@ -784,6 +790,11 @@ s3dModel.early("/models/web/ifb-ifbff-291bibct.c0fb52e90b.glb", 1413984);</scrip
   <div class="sheet-foot" id="sheetFoot"></div>
 </div>
 
+<div class="ar-prompt hide" id="arPrompt" role="dialog" aria-modal="true" aria-labelledby="arPromptTitle">
+  <div class="card"><b id="arPromptTitle"></b><span id="arPromptText">See it at real size where it will stand.</span>
+    <button class="cta" id="arPromptGo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>View in AR</span></button>
+    <button class="later" id="arPromptLater" type="button">Not now</button></div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
@@ -948,6 +959,17 @@ if (new URLSearchParams(location.search).has("embed")) {
   // the product. The kiosk's frames (&kiosk) dress themselves and stay as they were
   if (!new URLSearchParams(location.search).has("kiosk")) document.documentElement.classList.add("customer-box");
   $("embedOpen").href = shareUrl;
+}
+// iPhone and iPad Safari have no camera AR for pages (no WebXR, Dec 2026), so Apple's Quick Look puts the product where
+// it likes after a long wait. Needle's App Clip (appclip.needle.tools, no install) runs this same page with WebXR on top
+// of Apple's ARKit: the dot, the real-size outline and Place here, as on Android (Tanmay, 24 Dec: "point at a position
+// and place it exactly there", both phones). On trial only, with ?ar=appclip, until its use for customers is agreed.
+const iosXR = isApple && xrAR && !isVisionPro;
+const appClipTest = new URLSearchParams(location.search).get("ar") === "appclip";
+function openAppClip() {
+  const page = new URL(shareUrl);
+  page.hash = "ar"; // opens with AR one tap away
+  location.href = `https://appclip.needle.tools/ar?url=${encodeURIComponent(page.href)}`;
 }
 const platform = hasQuickLook ? (isVisionPro ? "visionos" : "ios")
   : headsetAR ? "quest"
@@ -1967,8 +1989,12 @@ async function openHeadset(mode) {
   }
 }
 function launchAR() {
-  const arKind = ["ios", "visionos", "quest"].includes(platform) ? platform : platform === "android" && mv.canActivateAR ? "android" : null;
+  const arKind = iosXR ? "ios-xr" : ["ios", "visionos", "quest"].includes(platform) ? platform : platform === "android" && mv.canActivateAR ? "android" : null;
   if (arKind) track("AR", arKind);
+  // an iPhone with camera AR in the page (Needle's App Clip, or Safari once Apple ships it): the same point-and-place
+  // as Android. model-viewer's own fallback opens Google's AR view, which an iPhone hasn't got, so it is pointed at Quick Look
+  if (iosXR && mv.canActivateAR) { hookFallback(hasQuickLook ? openQuickLook : () => toast("AR couldn’t start here. Open this page in Safari.")); return mv.activateAR(); }
+  if (appClipTest && hasQuickLook && platform === "ios") return openAppClip();
   if (platform === "ios" || platform === "visionos") return openQuickLook();
   if (platform === "quest") return openHeadset("ar");
   if (platform === "android" && mv.canActivateAR && !xrAR) return openSceneViewer();
@@ -2013,9 +2039,10 @@ addEventListener("hashchange", () => {
   history.back();
   toast("Android’s AR view isn’t on this phone. Install or update the Google app and Google Play Services for AR from the Play Store.");
 });
-function hookSceneViewer() {
+function hookSceneViewer() { hookFallback(openSceneViewer); }
+function hookFallback(fn) {
   const sym = symbolOf(mv, "openSceneViewer");
-  if (sym && mv[sym] !== openSceneViewer) mv[sym] = openSceneViewer;
+  if (sym && mv[sym] !== fn) mv[sym] = fn;
 }
 // Android in-app browsers: open this page in Chrome, where AR works
 function openInChrome(e) {
@@ -2057,7 +2084,7 @@ mv.addEventListener("ar-status", (e) => {
   // on a wall a finger slides it along the wall, and two fingers don't turn it (model-viewer keeps it square to the wall)
   else if (s === "object-placed" && !placedOnce) { placedOnce = true; const how = onWall ? "Drag it along the wall to move it" : "Drag it to move · Twist two fingers to turn"; arStatus(parts.length ? `${product.arTip}\n${how}` : how, 6500); }
   if (s === "not-presenting" || s === "failed") stopPin();
-  if (s === "failed") toast("AR couldn’t start on this phone. Try Chrome with Google Play Services for AR.");
+  if (s === "failed") toast(iosXR ? "AR couldn’t start here. Close it and open this page in Safari." : "AR couldn’t start on this phone. Try Chrome with Google Play Services for AR.");
 });
 mv.addEventListener("ar-tracking", (e) => {
   if (!arActive) return;
@@ -2359,14 +2386,47 @@ function closeGuide() {
 $("scrim").addEventListener("click", closeGuide);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("sheet").classList.contains("hide")) closeGuide(); });
 
-$("btnAR").addEventListener("click", () => {
-  if (framed) return void window.open(shareUrl, "_blank", "noopener");
+// Inside another site's frame (Sangeetha Connect, sangeetha.com's product box): camera AR starts right there when the
+// frame lets it (camera AR and full screen, which Chrome needs for the AR buttons over the camera). Anything else opens
+// this page on its own, with AR one tap away (#ar): Quick Look from a frame is unreliable (WebKit bug 284100). A new tab
+// where the phone gives one; an app showing pages in its own view gives none (window.open returns nothing, which is how
+// the old button did nothing in an app, 24 Dec), so the app's own page moves to this product instead, and Back returns.
+const framePolicy = document.permissionsPolicy || document.featurePolicy;
+const frameAllows = (f) => { try { return !!framePolicy?.allowsFeature(f); } catch { return false; } };
+const arInFrame = framed && xrAR && (platform === "android" || iosXR) && frameAllows("xr-spatial-tracking") && frameAllows("fullscreen");
+function openForAR() {
+  const page = new URL(shareUrl);
+  page.hash = "ar";
+  window.__openedForAR = page.href; // what the browser tests read
+  let w = null;
+  try { w = window.open(page.href, "_blank"); } catch {}
+  if (w) { try { w.opener = null; } catch {} return; }
+  try { window.top.location.href = page.href; } catch { location.href = page.href; }
+}
+function onARButton() {
+  if (framed && !arInFrame) return openForAR();
   // straight into AR wherever it can open (Tanmay, 23 Dec); the guide only where it can't: a laptop (QR code), an
   // in-app browser (Safari or Chrome), or another Android browser that would show the doors shut (Chrome first)
-  const canLaunch = ["ios", "visionos", "quest"].includes(platform) || (platform === "android" && mv.canActivateAR && (xrAR || androidChrome || !parts.length));
+  const canLaunch = iosXR || ["ios", "visionos", "quest"].includes(platform) || (platform === "android" && mv.canActivateAR && (xrAR || androidChrome || !parts.length));
   if (canLaunch) return launchAR();
   openGuide();
-});
+}
+$("btnAR").addEventListener("click", onARButton);
+// the product box's own "View in your room" (?embed) goes the same way: AR here if the frame allows it, else this page
+// on its own with AR one tap away, which also works in an app that can't open tabs
+$("embedOpen").addEventListener("click", (e) => { e.preventDefault(); onARButton(); });
+// arrived with #ar (from a frame, or the App Clip): a phone starts AR only from a tap on this page, so the tap is asked for
+if (location.hash === "#ar") {
+  history.replaceState(history.state, "", location.pathname + location.search);
+  if (!framed && platform !== "desktop") {
+    $("arPromptTitle").textContent = `${product.brand} ${product.shortName}`;
+    const close = () => $("arPrompt").classList.add("hide");
+    $("arPromptGo").addEventListener("click", () => { close(); onARButton(); });
+    $("arPromptLater").addEventListener("click", close);
+    $("arPrompt").classList.remove("hide");
+    $("arPromptGo").focus();
+  }
+}
 $("btnVR").addEventListener("click", () => openHeadset("vr"));
 
 // ── share ──

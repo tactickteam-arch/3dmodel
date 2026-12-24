@@ -1,0 +1,4 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>store app stand-in</title>
+<body style="margin:0"><h3 style="margin:8px">Store app stand-in (frame allows camera AR, and full screen)</h3>
+<iframe id="f" style="width:100%;height:80vh;border:0" allow="xr-spatial-tracking; camera; fullscreen" allowfullscreen></iframe>
+<script>document.getElementById("f").src = new URLSearchParams(location.search).get("src");</script></body>
