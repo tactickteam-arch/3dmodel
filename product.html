@@ -1901,7 +1901,7 @@ mv.addEventListener("ar-status", (e) => {
     placedOnce = false;
     roomLight();
     if (onWall) wallHold();
-    if (onWall || !startPin()) arStatus(onWall ? "Point at the wall and move your phone slowly" : "Point at the floor and move your phone slowly");
+    if (!startPin()) arStatus(onWall ? "Point at the wall and move your phone slowly" : "Point at the floor and move your phone slowly");
   }
   if (s === "object-placed" && pin.mode === "placed") arStatus(`It stays on this spot, at real size.${parts.length ? `\n${product.arTip}` : ""}`, 6500);
   // on a wall a finger slides it along the wall, and two fingers don't turn it (model-viewer keeps it square to the wall)
@@ -1916,12 +1916,14 @@ mv.addEventListener("ar-tracking", (e) => {
   else if (placedOnce || pin.mode === "placed") arStatus("");
 });
 
-// ── Android: the product stands where you point, and stays there ──
+// ── Android: the product stands (or hangs) where you point, and stays there ──
 // model-viewer drops the product about 2 m in front of the phone, wherever that is, and one finger
 // can slide it anywhere. In the shop the staff point at a spot and it has to stand on exactly that spot,
-// so floor placement is taken over: its real footprint follows the dot in the middle of the screen,
-// Place here (or a tap) stands it on that spot facing the phone, and after that one finger can't slide it
-// or spin it away; a two-finger twist still turns it where it stands. Move to another spot starts again.
+// so placement is taken over, the same way for every product: its real footprint (on the floor) or its
+// real outline (on the wall, for a unit that hangs) follows the dot in the middle of the screen, Place here
+// (or a tap) puts it on that spot, facing the phone or flat against the wall, and after that one finger can't
+// slide it or spin it away; on the floor a two-finger twist still turns it where it stands. Move to another
+// spot starts again.
 // This reaches into model-viewer 4.0.0's AR renderer (the version is pinned at the top). If those
 // parts are ever missing, model-viewer's own placement runs instead.
 const symbolOf = (o, name) => { for (; o; o = Object.getPrototypeOf(o)) { const s = Object.getOwnPropertySymbols(o).find((x) => x.description === name); if (s) return s; } };
@@ -1957,7 +1959,8 @@ function roomLight() {
     } });
   });
 }
-// A unit on the wall keeps model-viewer's own placement, with two fixes. It hangs by the middle of its back where the
+// A unit on the wall is aimed and placed like a floor product (startPin), with two fixes from model-viewer's own wall
+// placement, which also runs if the pin can't. It hangs by the middle of its back where the
 // phone points, not by whatever spot the 3D view was zoomed in on (34 cm off for an AC zoomed onto its side). And a
 // touch doesn't move it: model-viewer adds its outline's 1 mm offset to the height at the end of every touch, so each
 // tap on a louvre dropped the unit 1 mm down the wall; and a touch starts a drag from the plane the finger meets, which
@@ -1999,12 +2002,18 @@ function aimFrame(frame) {
     return;
   }
   R.placementComplete = true; // keeps model-viewer from hiding the outline or turning on the shadow by itself
+  // getHitPoint keeps floor hits for a floor product and wall hits for a wall unit; for a wall unit it also turns
+  // it square to the wall, even for a floor hit it then throws away, so that turn is undone for those
   let p = null;
-  for (const h of pin.src ? frame.getHitTestResults(pin.src) : []) if ((p = R.getHitPoint(h))) break;
+  for (const h of pin.src ? frame.getHitTestResults(pin.src) : []) {
+    const yaw = R.goalYaw;
+    if ((p = R.getHitPoint(h))) break;
+    R.goalYaw = yaw;
+  }
   if (p) {
     const cam = R.presentedScene.getCamera().position;
     R.goalPosition.copy(p);
-    R.goalYaw = Math.atan2(cam.x - p.x, cam.z - p.z); // front towards the phone
+    if (!onWall) R.goalYaw = Math.atan2(cam.x - p.x, cam.z - p.z); // front towards the phone
     pin.seen = performance.now();
   }
   const ready = performance.now() - pin.seen < 700; // ride out a dropped frame or two
@@ -2039,7 +2048,7 @@ function pinUI() {
   $("arUi").classList.toggle("aiming", pin.mode === "aim");
   $("arUi").classList.toggle("placed", pin.mode === "placed");
   $("arPlace").disabled = !pin.ready;
-  if (pin.mode === "aim") arStatus(pin.ready ? "The outline is its real size on the floor.\nTap Place here." : "Point the dot at the floor where it should stand.\nMove the phone slowly.");
+  if (pin.mode === "aim") arStatus(pin.ready ? `The outline is its real size on the ${onWall ? "wall" : "floor"}.\nTap Place here.` : onWall ? "Point the dot at the wall where it should hang.\nMove the phone slowly." : "Point the dot at the floor where it should stand.\nMove the phone slowly.");
 }
 $("arPlace").addEventListener("click", placeHere);
 $("arMove").addEventListener("click", () => pin.mode === "placed" && aim());
@@ -2124,15 +2133,15 @@ function guide() {
     } : mv.canActivateAR ? {
       title: "Place it at real size", sub: name,
       steps: onWall ? [
-        step(1, "Point at the wall where it would hang", "Move the phone slowly until it appears there"),
-        step(2, "It’s at real size", `${size}. Drag it with one finger to move it`),
-        step(3, "Walk up to it", product.arTip),
+        step(1, "Point the dot at the spot on the wall", "Move the phone slowly until its outline appears"),
+        step(2, "Tap Place here", `It hangs on that spot at real size and stays there: ${size}`),
+        step(3, "Walk up to it", parts.length ? product.arTip : "Look at it from every side"),
       ] : [
         step(1, "Point the dot at the spot on the floor", "Move the phone slowly until its outline appears"),
         step(2, "Tap Place here", `It stands on that spot at real size and stays there: ${size}`),
         step(3, "Walk around it", parts.length ? product.arTip : "Look at it from every side"),
       ],
-      note: onWall ? null : "To put it somewhere else, tap Move to another spot.",
+      note: "To put it somewhere else, tap Move to another spot.",
       go: onWall ? "Open on your wall" : "Open in your room",
     } : {
       title: "AR isn’t available here", sub: "This browser or phone can’t open the camera view.",

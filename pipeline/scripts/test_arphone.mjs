@@ -2,7 +2,8 @@
 // What the shop needs: staff point the dot at a spot on the floor, Place here stands the product on
 // exactly that spot, facing the phone, at real size; a finger dragging across it can't slide it away;
 // Move to another spot puts it somewhere else, a tap on the camera view places it too; leaving AR gives
-// the 3D view back. Wall units keep model-viewer's own placement on the wall, flat against it, at real size.
+// the 3D view back. Wall units go the same way on the wall: the dot, their real outline on the wall, Place here hangs
+// them flat against it on exactly that spot, at real size, and a finger can't slide them away.
 // And, for every product, inside AR:
 //  - what a budget phone can hold: its textures once decoded, its triangles and its draw calls, within the budget
 //    below (BUDGET), so a phone can't run out of memory and drop the page;
@@ -290,18 +291,20 @@ const placeOnFloor = async (spot, from = [0, 0, 0]) => {
   await pressButton("arPlace");
   return standUntil((s) => s.shown && dist(s.at, C) < 0.001, 5000);
 };
-// wall units: point at the wall; model-viewer stands the unit's back on it where the phone points
+// wall units: point the dot at the wall, wait for the outline there, Place here; it hangs by the middle of its back
 const WALL = -2.2;
-const placeOnWall = async () => {
+// the middle of the unit's back, in the AR world
+const BACK = `JSON.stringify((() => { const mv = document.querySelector('model-viewer'); const sym = (o, n) => { for (; o; o = Object.getPrototypeOf(o)) { const x = Object.getOwnPropertySymbols(o).find((y) => y.description === n); if (x) return x; } };
+  const sc = mv[sym(mv, 'scene')], bb = sc.boundingBox; sc.updateMatrixWorld(true); const back = bb.getCenter(sc.pivot.position.clone()); back.z = bb.min.z; const w = sc.target.localToWorld(back); return [w.x, w.y, w.z]; })())`;
+const placeOnWall = async (spot = [0.15, 0.55, WALL], from = [0, 0, 0]) => {
   await b.evalJS(`window.__phone.state.wall = ${WALL}`);
-  await aim([0, 0, 0], [0.15, 0.55, WALL]);
+  await aim(from, spot);
   await b.evalJS("window.__phone.state.floorFound = true");
-  const placed = await b.waitFor("document.querySelector('model-viewer').getAttribute('ar-status') === 'object-placed'", 10000);
-  // it glides onto the spot
-  await until(`(() => { const s = document.querySelector('model-viewer'); const sym = (o, n) => { for (; o; o = Object.getPrototypeOf(o)) { const x = Object.getOwnPropertySymbols(o).find((y) => y.description === n); if (x) return x; } };
-    const R = s[sym(s, 'renderer')].arRenderer; return R.presentedScene && R.presentedScene.pivot.position.distanceTo(R.goalPosition) < 1e-5; })()`, 8000);
-  await sleep(400);
-  return placed;
+  const C = await b.evalJS("window.__phone.centreHit()");
+  await standUntil((s) => s.place === "enabled" && dist(s.goal, C) < 0.002, 8000);
+  await pressButton("arPlace");
+  await standUntil((s) => s.shown, 5000);
+  return dist(await js(BACK), C) < 0.001;
 };
 // the phone held at eye height about 2.4 m in front of the product, looking at it; hit spot in the AR world, facing the phone
 const lookAt = async (dist = 2.4, side = 0, up = 0) => {
@@ -494,21 +497,42 @@ for (const id of ids) {
 
   if (info.wall) {
     let s = await stand(800);
-    check(!/aiming|placed/.test(s.ui) && /wall/.test(s.status), `a wall unit keeps the wall placement ("${s.status}")`);
-    const placed = await placeOnWall();
+    check(/aiming/.test(s.ui) && !s.shown && s.place === "disabled" && /Point the dot at the wall/.test(s.status),
+      `before the wall is found: only the dot, Place here greyed out ("${s.status.replace(/\n/g, " / ")}")`);
+    // the floor is found first: a unit that hangs can't be put on the floor, and it doesn't turn
+    await b.evalJS("window.__phone.state.floorFound = true");
+    await aim(eye, [0.3, F, -1.6]);
+    const yawFloor = (await stand(300)).yaw;
+    s = await stand(1200);
+    check(s.place === "disabled" && !s.shown && Math.abs(s.yaw - yawFloor) < 1e-4, `pointing at the floor doesn't let it be placed there (Place here ${s.place})`);
+
+    // the wall is found: the outline goes where the dot points, flat on the wall
+    await b.evalJS(`window.__phone.state.wall = ${WALL}`);
+    await aim(eye, [0.15, 0.55, WALL]);
+    const A = await b.evalJS("window.__phone.centreHit()");
+    const found = (s) => s.place === "enabled" && !s.shown && dist(s.goal, A) < 0.002 && /real size on the wall/.test(s.status);
+    s = await standUntil(found);
+    check(found(s), `the wall is found: its outline goes where the dot points ${fmt(A)}, Place here lights up ("${s.status.replace(/\n/g, " / ")}")`);
+
+    // walk a little and point somewhere else on the wall; the outline follows the dot
+    await aim([0.2, 0.05, 0.3], [-0.45, 0.35, WALL]);
+    const B = await b.evalJS("window.__phone.centreHit()");
+    s = await standUntil((s) => dist(s.goal, B) < 0.002, 5000);
+    await sleep(1200);
+    await b.shot(`${out}/${id}-aiming.png`);
+    check(dist(s.goal, B) < 0.002, `pointing somewhere else on the wall moves the outline there ${fmt(B)}`);
+
+    await b.evalJS("document.getElementById('arPlace').click()");
     s = await stand(300);
     const g = await js(`JSON.stringify((() => { const mv = document.querySelector('model-viewer'); const sym = (o, n) => { for (; o; o = Object.getPrototypeOf(o)) { const x = Object.getOwnPropertySymbols(o).find((y) => y.description === n); if (x) return x; } };
-      const sc = mv[sym(mv, 'scene')], bb = sc.boundingBox, R = mv[sym(mv, 'renderer')].arRenderer; sc.updateMatrixWorld(true);
-      const back = bb.getCenter(sc.pivot.position.clone()); back.z = bb.min.z; const w = sc.target.localToWorld(back);
-      const box = new (bb.constructor)().setFromObject(sc.model), sz = box.getSize(sc.pivot.position.clone()), e = new (sc.pivot.rotation.constructor)().setFromQuaternion(sc.pivot.quaternion);
-      const d = mv.getDimensions();
-      return { back: [w.x, w.y, w.z], scale: sc.pivot.scale.x, world: [sz.x, sz.y, sz.z], model: [d.x, d.y, d.z], rot: [e.x, e.y, e.z], hit: [R.goalPosition.x, R.goalPosition.y, R.goalPosition.z] }; })())`);
-    const hit = await b.evalJS("window.__phone.centreHit()");
-    check(placed && Math.abs(g.back[2] - WALL) < 0.002 && dist(g.back, hit) < 0.003,
-      `it hangs with its back flat on the wall where the phone points: back ${fmt(g.back)}, pointed at ${fmt(hit)} (${(dist(g.back, hit) * 1000).toFixed(1)} mm)`);
+      const sc = mv[sym(mv, 'scene')], e = new (sc.pivot.rotation.constructor)().setFromQuaternion(sc.pivot.quaternion);
+      return { scale: sc.pivot.scale.x, rot: [e.x, e.y, e.z] }; })())`);
+    const back = await js(BACK);
+    check(s.shown && Math.abs(back[2] - WALL) < 0.002 && dist(back, B) < 0.001,
+      `Place here hangs it with its back flat on the wall on exactly that spot: back ${fmt(back)}, pointed at ${fmt(B)} (${(dist(back, B) * 1000).toFixed(1)} mm)`);
     check(g.rot.every((r) => Math.abs(r) < 0.0175), `it faces out of the wall, level (turned ${g.rot.map((r) => (r * 180 / Math.PI).toFixed(1)).join(", ")} degrees)`);
-    check(/placed/.test(s.mode) && s.status.includes(product.arTip) && /along the wall/.test(s.status) && !/twist|turn/i.test(s.status),
-      `the words say what works on a wall ("${s.status.replace(/\n/g, " / ")}")`);
+    check(/placed/.test(s.ui) && /stays on this spot/.test(s.status), `it says so ("${s.status.replace(/\n/g, " / ")}")`);
+    await b.shot(`${out}/${id}-placed.png`);
     if (first) {
       await idle();
       check(await b.evalJS(`window.__demo.state['${first.key}'] === true`), `the ${first.label} opened in the 3D view is still open in AR`);
@@ -523,17 +547,53 @@ for (const id of ids) {
       return { scale: sc.pivot.scale.x, world: [v.x, v.y, v.z], model: [d.x, d.y, d.z] }; })())`);
     check(sz.scale === 1 && sz.world.every((v, i) => Math.abs(v - sz.model[i]) < 0.003),
       `real size: scale ${sz.scale}, ${sz.world.map((v) => (v * 100).toFixed(1)).join(" x ")} cm on the wall, ${sz.model.map((v) => (v * 100).toFixed(1)).join(" x ")} cm in 3D`);
+
+    // the phone moves and a finger drags across it, taps it, swipes the screen: it stays on its spot
+    await aim([0.9, 0.1, -0.6], [-0.45, 0.35, WALL]);
+    const scr = JSON.parse(await b.evalJS(`JSON.stringify(window.__phone.project(${JSON.stringify(B)}))`));
+    await b.evalJS(`window.__phone.touchStart(${scr[0]}, ${scr[1]})`);
+    for (let i = 1; i <= 12; i++) { await b.evalJS(`window.__phone.touchMove(${scr[0] + i * 0.04}, ${scr[1] + i * 0.02})`); await sleep(40); }
+    await b.evalJS("window.__phone.touchEnd()");
+    for (let k = 0; k < 5; k++) { await b.evalJS(`window.__phone.touchStart(${scr[0]}, ${scr[1]})`); await sleep(60); await b.evalJS("window.__phone.touchEnd()"); await sleep(60); }
+    await b.evalJS("window.__phone.touchStart(-0.8, 0.85)");
+    for (let i = 1; i <= 14; i++) { await b.evalJS(`window.__phone.touchMove(${-0.8 + i * 0.1}, 0.85)`); await sleep(40); }
+    await b.evalJS("window.__phone.touchEnd()");
+    await sleep(1200);
+    let back2 = await js(BACK);
+    check(dist(back2, B) < 0.0005, `walking up to it and dragging a finger across it leaves it where it is (${(dist(back2, B) * 1000).toFixed(2)} mm)`);
+
+    // Move to another spot, then a tap on the camera view hangs it there
+    await b.evalJS("document.getElementById('arMove').click()");
+    s = await stand(300);
+    check(/aiming/.test(s.ui) && !s.shown, "Move to another spot: back to the dot and the outline");
+    await aim([0.9, 0.1, -0.6], [1.2, 0.7, WALL]);
+    const C = await b.evalJS("window.__phone.centreHit()");
+    await standUntil((s) => s.place === "enabled" && dist(s.goal, C) < 0.002, 8000);
+    await b.click(206, 430);
+    await standUntil((s) => s.shown, 5000);
+    back2 = await js(BACK);
+    check(dist(back2, C) < 0.001, `a tap on the camera view hangs it on the new spot (${(dist(back2, C) * 1000).toFixed(1)} mm off)`);
+
     await lookAt();
     lookCheck(await lookNow(), "on the wall");
+    await b.shot(`${out}/${id}-wall.png`);
     await partsInAR(product);
     s = await stand(300);
-    check(Math.abs(s.scale - 1) < 1e-9 && dist(g.back, (await js(`JSON.stringify((() => { const mv = document.querySelector('model-viewer'); const sym = (o, n) => { for (; o; o = Object.getPrototypeOf(o)) { const x = Object.getOwnPropertySymbols(o).find((y) => y.description === n); if (x) return x; } };
-      const sc = mv[sym(mv, 'scene')], bb = sc.boundingBox; sc.updateMatrixWorld(true); const back = bb.getCenter(sc.pivot.position.clone()); back.z = bb.min.z; const w = sc.target.localToWorld(back); return [w.x, w.y, w.z]; })())`))) < 0.0005,
-      "after all the taps it is still on the same spot of the wall, at real size");
-    await b.shot(`${out}/${id}-wall.png`);
+    check(Math.abs(s.scale - 1) < 1e-9 && dist(C, await js(BACK)) < 0.0005, "after all the taps it is still on the same spot of the wall, at real size");
     const left = await leaveAR();
     s = await stand(800);
     check(left && s.shown && !/aiming|placed/.test(s.ui), "leaving AR gives the 3D view back with the product showing");
+
+    // a second visit starts again from the dot
+    await aim(eye, [0.15, 0.55, WALL]);
+    await enterAR();
+    const D = await b.evalJS("window.__phone.centreHit()");
+    s = await standUntil((s) => s.place === "enabled" && dist(s.goal, D) < 0.002, 5000);
+    check(/aiming/.test(s.ui) && !s.shown && dist(s.goal, D) < 0.002, "opening AR again starts from the dot");
+    await b.evalJS("document.getElementById('arPlace').click()");
+    await sleep(300);
+    check(dist(await js(BACK), D) < 0.001, "and hangs it on the spot again");
+    await leaveAR();
     await b.evalJS("window.__phone.state.wall = null");
   } else {
     let s = await stand(800);

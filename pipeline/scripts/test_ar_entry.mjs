@@ -18,6 +18,7 @@ const [base, alt, out, id = "samsung-rt34hg5a42bxhl"] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
 const product = JSON.parse(fs.readFileSync(`${REPO}/products.json`, "utf8")).products.find((p) => p.id === id);
 const at = encodeURI(finishPath(product, 0));
+const wall = product.placement === "wall", where = wall ? "wall" : "floor";
 const XR = fs.readFileSync(`${REPO}/pipeline/scripts/xr_phone.js`, "utf8");
 const ANDROID = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36";
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1";
@@ -46,12 +47,14 @@ const inFrame = async (f, expr) => (await b.send("Runtime.evaluate", { expressio
 const leave = () => b.evalJS("document.querySelector('model-viewer').shadowRoot.querySelector('.slot.exit-webxr-ar-button')?.click()");
 const placeFlow = async (label) => {
   check(await b.waitFor("document.querySelector('model-viewer').getAttribute('ar-status') === 'session-started'", 12000), `${label}: AR starts (camera view)`);
-  check(await b.waitFor("document.getElementById('arUi').classList.contains('aiming')", 8000), `${label}: the dot and "Point the dot at the floor" show`);
-  await b.evalJS("window.__phone.aim([0,0,0],[0.2,-1.35,-1.6]); window.__phone.state.floorFound = true");
-  check(await b.waitFor("!document.getElementById('arPlace').disabled", 8000), `${label}: the floor is found, the real-size outline follows the dot, Place here lights up`);
+  check(await b.waitFor("document.getElementById('arUi').classList.contains('aiming')", 8000), `${label}: the dot and "Point the dot at the ${where}" show`);
+  // a unit that hangs is aimed at a wall, the rest at the floor
+  await b.evalJS(wall ? "window.__phone.state.wall = -2.2; window.__phone.aim([0,0,0],[0.15,0.55,-2.2]); window.__phone.state.floorFound = true"
+    : "window.__phone.aim([0,0,0],[0.2,-1.35,-1.6]); window.__phone.state.floorFound = true");
+  check(await b.waitFor("!document.getElementById('arPlace').disabled", 8000), `${label}: the ${where} is found, the real-size outline follows the dot, Place here lights up`);
   await b.shot(`${out}/${label.replace(/\W+/g, "-")}-aim.png`);
   await b.evalJS("document.getElementById('arPlace').click()");
-  check(await b.waitFor("document.getElementById('arUi').classList.contains('placed')", 6000), `${label}: Place here stands it on that spot`);
+  check(await b.waitFor("document.getElementById('arUi').classList.contains('placed')", 6000), `${label}: Place here ${wall ? "hangs" : "stands"} it on that spot`);
   await b.shot(`${out}/${label.replace(/\W+/g, "-")}-placed.png`);
   await leave(); await b.waitFor("document.querySelector('model-viewer').getAttribute('ar-status') === 'not-presenting'", 6000);
 };
