@@ -30,6 +30,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
+import { spawnSync } from "node:child_process";
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const B3D = `${SITE}/pipeline/build3d`;
@@ -66,13 +67,21 @@ export function kindOf(entry, p) {
 }
 const needsOf = (p) => [].concat(p.needs || []);
 
-// the first USDA in a USDZ (a stored zip whose first file is the scene; package_usdz.py keeps it as text)
+// the scene of a USDZ as text (a stored zip whose first file is the scene; package_usdz.py stores it in binary, and
+// usd_scene.py reads that back as text)
 function usdaOf(file) {
   const b = fs.readFileSync(file);
   if (b.readUInt32LE(0) !== 0x04034b50) return null;
   const size = b.readUInt32LE(18), nl = b.readUInt16LE(26), xl = b.readUInt16LE(28);
   const name = b.subarray(30, 30 + nl).toString();
-  if (!name.endsWith(".usda") || b.readUInt16LE(8) !== 0) return null;
+  if (b.readUInt16LE(8) !== 0) return null;
+  if (name.endsWith(".usdc")) {
+    const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+    const r = spawnSync(`${root}/tools/usdenv/bin/python`, ["-I", `${root}/pipeline/scripts/usd_scene.py`, "text", path.resolve(file)], { encoding: "utf8", maxBuffer: 256 * 1048576 });
+    if (r.status !== 0) throw new Error(`${path.basename(file)}: its scene can't be read (${String(r.stderr).trim().split("\n").pop()})`);
+    return r.stdout;
+  }
+  if (!name.endsWith(".usda")) return null;
   return b.subarray(30 + nl + xl, 30 + nl + xl + size).toString("utf8");
 }
 function usdPose(text, name) {

@@ -1,0 +1,20 @@
+{
+  "Plugins": [
+    {
+      "Name": "quickLookSceneName",
+      "Type": "resource",
+      "Root": ".",
+      "LibraryPath": "",
+      "ResourcePath": ".",
+      "Info": {
+        "SdfMetadata": {
+          "sceneName": {
+            "type": "string",
+            "appliesTo": "prims",
+            "documentation": "The name of a scene in a Quick Look scene library (Apple's tap behaviours)."
+          }
+        }
+      }
+    }
+  ]
+}

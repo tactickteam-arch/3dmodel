@@ -34,6 +34,10 @@ import struct
 import sys
 import zipfile
 
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from usd_scene import scene_text as text_of  # noqa: E402  (declares Quick Look's sceneName, as the packager does)
+
 from pxr import Gf, Sdf, Usd, UsdGeom
 
 TEX_MB = 160       # decoded texture memory per file (RGBA8 + mipmaps); see the docstring
@@ -77,7 +81,9 @@ with zipfile.ZipFile(path) as z:
         out["scene"].append(f"the first file in the zip is {names[0] if names else 'nothing'}, not the scene")
     if any(i.compress_type != zipfile.ZIP_STORED for i in infos):
         out["scene"].append("the zip is compressed (a USDZ must be stored)")
-    scene_text = z.read(names[0]).decode("utf-8", "replace") if names and names[0].endswith(".usda") else ""
+    if names and names[0].endswith(".usda"):
+        out["scene"].append(f"{names[0]}: the scene is text, about five times the size it needs (package_usdz.py packs it in binary)")
+    scene_text = text_of(path) if names and names[0].endswith((".usda", ".usdc")) else ""
     used = set(re.findall(r"@([^@]+)@", scene_text))
     mem = 0
     big, long_ = [], []
@@ -121,6 +127,9 @@ if UsdGeom.GetStageUpAxis(stage) != "Y":
 dp = stage.GetDefaultPrim()
 if not dp:
     out["scene"].append("no defaultPrim")
+for prim in stage.TraverseAll():
+    if prim.HasMetadata("sceneName") and not isinstance(prim.GetMetadata("sceneName"), str):
+        out["scene"].append(f"{prim.GetPath()}: sceneName isn't stored as a string, so RealityKit won't load the file (usd_scene.py)")
 lib = [p for p in stage.Traverse() if Usd.ModelAPI(p).GetKind() == "sceneLibrary"]
 scenes = [c for l in lib for c in l.GetChildren() if c.IsActive() and c.GetSpecifier() == Sdf.SpecifierDef] if lib else []
 if len(scenes) != 1:
