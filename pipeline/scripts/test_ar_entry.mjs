@@ -110,7 +110,7 @@ await b.evalJS("document.getElementById('arPromptGo').click()");
 await placeFlow("iphone-appclip");
 
 console.log("\n[iPhone Safari inside the store app's frame: Quick Look straight from the frame, one tap]");
-const RELAR0 = "(() => { const s = DOMTokenList.prototype.supports; DOMTokenList.prototype.supports = function (t) { return t === 'ar' || s.call(this, t); }; const c = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.rel === 'ar') window.__ql = this.href; else c.call(this); }; })();";
+const RELAR0 = "(() => { const s = DOMTokenList.prototype.supports; DOMTokenList.prototype.supports = function (t) { return t === 'ar' || s.call(this, t); }; const c = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.rel === 'ar') window.__ql = this.dataset.usdz || this.href; else c.call(this); }; })();";
 await setup(IPHONE, [RELAR0]);
 opened.length = 0;
 await b.go(`${alt}/__test/frame-plain.html?src=${encodeURIComponent(`${base}/p/${id}?embed`)}`);
@@ -121,7 +121,7 @@ await b.go(`${alt}/__test/frame-plain.html?src=${encodeURIComponent(`${base}/p/$
   check(ready, "the product loads in the frame");
   await sleep(1000);
   await inFrame(f, "document.getElementById('embedOpen').click()");
-  await sleep(600);
+  for (let t = 0; t < 40 && !(await inFrame(f, "window.__ql || ''")); t++) await sleep(500); // (the page fetches the file first)
   check(/\.usdz/.test(await inFrame(f, "window.__ql || ''")) && !opened.some((u) => u.includes("/p/")), "View in your room opens Quick Look from inside the frame, no new tab");
   await sleep(3200);
   check(await inFrame(f, "!document.getElementById('arPrompt').classList.contains('hide')") === true, "nothing took the screen (the stand-in has no Quick Look): after 3 s the card offers the product on its own page");
@@ -146,8 +146,8 @@ check(!!u && u.pathname === "/ar" && !!inner && [base, "https://3d.sangeetha.com
 console.log("\n[iPhone Safari, the normal link: Quick Look as before]");
 needle.length = 0;
 await b.go(`${base}${at}`); await loaded(); await sleep(1500);
-await b.evalJS("window.__ql = null; const c = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.rel === 'ar') window.__ql = this.href; else c.call(this); }; document.getElementById('btnAR').click()");
-await sleep(800);
+await b.evalJS("window.__ql = null; const c = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.rel === 'ar') window.__ql = this.dataset.usdz || this.href; else c.call(this); }; document.getElementById('btnAR').click()");
+await b.waitFor("!!window.__ql", 20000);
 check(needle.length === 0 && /\.usdz/.test(await b.evalJS("window.__ql || ''")), "View in AR opens Quick Look (the App Clip only on the trial link)");
 
 const errs = b.logs.filter((l) => /EXCEPTION|Uncaught/.test(l));

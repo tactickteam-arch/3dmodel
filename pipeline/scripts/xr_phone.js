@@ -8,10 +8,15 @@
 // ARCore would estimate it, sent once `state.light.on` is true; `state.light.reflection` = [r, g, b] (0-255) is a plain
 // room-coloured reflection cube map, sent with a "reflectionchange" when the test calls __phone.reflect() (again after
 // a change of colour, for a room whose light changes).
+// It is as strict as a real phone where that has hidden faults before (28 Dec 2026):
+// - the camera opens only for a tap made in the last few seconds (Chrome's rule; `state.tapRule = false` turns it off);
+// - `state.refuse` = a DOMException name ("NotAllowedError", "NotSupportedError") refuses the camera with it;
+// - `state.pageFrames = false` stops the page's own animation frames while the camera is on, as the WebXR spec allows;
+// - `state.floorFound = false` is a plain or shiny floor, `state.wallFound = false` a plain wall: hit tests find nothing.
 // Inject it before the page loads (Page.addScriptToEvaluateOnNewDocument), with an Android user agent.
 (() => {
   const FLOOR = -1.35, FOV_Y = 62 * Math.PI / 180, NEAR = 0.05, FAR = 100;
-  const phone = { pos: [0, 0, 0], q: [0, 0, 0, 1], floorFound: true, wall: null, light: null, probe: null, session: null, touch: null, frames: 0 };
+  const phone = { pos: [0, 0, 0], q: [0, 0, 0, 1], floorFound: true, wallFound: true, wall: null, tapRule: true, refuse: null, pageFrames: true, asked: 0, light: null, probe: null, session: null, touch: null, frames: 0 };
 
   const qRotate = ([x, y, z, w], [vx, vy, vz]) => {
     const ix = w * vx + y * vz - z * vy, iy = w * vy + z * vx - x * vz, iz = w * vz + x * vy - y * vx, iw = -x * vx - y * vy - z * vz;
@@ -40,12 +45,11 @@
   // the nearest surface along a ray: the floor (its pose's y axis points up), or the wall (its y axis points out of
   // the wall, towards the room, as ARCore gives a wall's hit pose)
   const floorHit = ({ o, d }) => {
-    if (!phone.floorFound) return null;
     const hits = [];
-    if (d[1] < -1e-6) hits.push([(FLOOR - o[1]) / d[1], [0, 0, 0, 1]]);
-    if (phone.wall != null && d[2] < -1e-6) hits.push([(phone.wall - o[2]) / d[2], [Math.SQRT1_2, 0, 0, Math.SQRT1_2]]);
-    const [t, q] = hits.filter(([t]) => t > 0 && t <= 20).sort((a, b) => a[0] - b[0])[0] || [];
-    if (t == null) return null;
+    if (d[1] < -1e-6) hits.push([(FLOOR - o[1]) / d[1], [0, 0, 0, 1], phone.floorFound]);
+    if (phone.wall != null && d[2] < -1e-6) hits.push([(phone.wall - o[2]) / d[2], [Math.SQRT1_2, 0, 0, Math.SQRT1_2], phone.floorFound && phone.wallFound]);
+    const [t, q, seen] = hits.filter(([t]) => t > 0 && t <= 20).sort((a, b) => a[0] - b[0])[0] || [];
+    if (t == null || !seen) return null;
     const p = [o[0] + d[0] * t, o[1] + d[1] * t, o[2] + d[2] * t];
     return { getPose: () => ({ transform: rigid(p, q), emulatedPosition: false }), point: p };
   };
@@ -55,7 +59,7 @@
   class HitSource { constructor(session, space, ray) { this.session = session; this.space = space; this.ray = ray || new XRRay(); } cancel() { this.cancelled = true; } }
   class TransientSource { constructor(session) { this.session = session; } cancel() { this.cancelled = true; } }
   class Layer {
-    constructor() { this.framebuffer = null; this.framebufferWidth = Math.round(innerWidth * devicePixelRatio); this.framebufferHeight = Math.round(innerHeight * devicePixelRatio); this.antialias = true; this.ignoreDepthValues = false; }
+    constructor(session, gl) { session.canvas = gl?.canvas || null; this.framebuffer = null; this.framebufferWidth = Math.round(innerWidth * devicePixelRatio); this.framebufferHeight = Math.round(innerHeight * devicePixelRatio); this.antialias = true; this.ignoreDepthValues = false; }
     getViewport() { return { x: 0, y: 0, width: this.framebufferWidth, height: this.framebufferHeight }; }
   }
   class Frame {
@@ -81,6 +85,12 @@
       return [{ inputSource: phone.touch, results: h ? [h] : [] }];
     }
   }
+  // the page's own frames, which a phone may stop while the camera is on; the stand-in's own clock keeps the real ones
+  const nativeFrame = window.requestAnimationFrame.bind(window);
+  let held = [];
+  window.requestAnimationFrame = (cb) => nativeFrame((t) => (phone.session && !phone.pageFrames ? held.push(cb) : cb(t)));
+  const letGo = () => { const h = held; held = []; for (const cb of h) nativeFrame(cb); };
+
   class Session extends EventTarget {
     constructor(mode, init) {
       super();
@@ -109,6 +119,11 @@
         this.root = init.domOverlay.root;
         this.rootStyle = this.root.getAttribute("style");
         this.root.style.cssText += ";position:fixed;inset:0;width:100%;height:100%;";
+        // nothing of the page outside that element shows: not the product photo that stands in while the 3D file loads
+        this.poster = this.host.shadowRoot?.querySelector(".slot.poster") || null;
+        if (this.poster) this.poster.style.display = "none";
+        this.input = this.host.shadowRoot?.querySelector(".userInput") || null;
+        if (this.input) this.input.style.cssText += ";opacity:1;visibility:visible;";
         document.documentElement.classList.add("xr-overlay");
       }
       if (phone.light) {
@@ -120,15 +135,17 @@
       const tick = (t) => {
         if (this.ended) return;
         const cbs = this.cbs; this.cbs = new Map();
-        // the camera view fills the screen, whatever size the page gave the canvas
+        // the camera view fills the screen, whatever size the page gave the canvas, and shows even if the page has never
+        // drawn with it (a phone draws AR on its own layer, not on the page's canvas)
         for (const c of this.host?.shadowRoot?.querySelectorAll("canvas") || []) Object.assign(c.style, { position: "fixed", left: "0", top: "0", width: "100vw", height: "100vh" });
+        if (this.canvas && this.host?.shadowRoot && !this.canvas.isConnected) { this.host.shadowRoot.querySelector("canvas")?.parentElement.appendChild(this.canvas); this.lent = true; }
         const frame = new Frame(this);
         this.lastFrame = frame;
         phone.frames++;
         for (const cb of cbs.values()) cb(t, frame);
-        requestAnimationFrame(tick);
+        nativeFrame(tick);
       };
-      requestAnimationFrame(tick);
+      nativeFrame(tick);
     }
     updateRenderState(s) { Object.assign(this.renderState, s); }
     requestReferenceSpace(type) { return Promise.resolve(new Space(type)); }
@@ -145,6 +162,10 @@
         if (this.rootStyle == null) this.root.removeAttribute("style"); else this.root.setAttribute("style", this.rootStyle);
       }
       phone.session = null;
+      if (this.poster) this.poster.style.display = "";
+      if (this.input) this.input.removeAttribute("style");
+      if (this.lent) this.canvas.remove();
+      letGo();
       const e = new Event("end"); e.session = this;
       this.dispatchEvent(e);
       return Promise.resolve();
@@ -155,7 +176,10 @@
   const xr = Object.assign(new EventTarget(), {
     isSessionSupported: (mode) => Promise.resolve(mode === "immersive-ar"),
     requestSession: (mode, init) => {
+      phone.asked++;
       if (mode !== "immersive-ar") return Promise.reject(new DOMException("Not supported", "NotSupportedError"));
+      if (phone.tapRule && navigator.userActivation && !navigator.userActivation.isActive) return Promise.reject(new DOMException("The requested session requires user activation.", "SecurityError"));
+      if (phone.refuse) return Promise.reject(new DOMException("Refused by the test", phone.refuse));
       if (phone.session) return Promise.reject(new DOMException("An active XRSession already exists", "InvalidStateError"));
       return Promise.resolve((phone.session = new Session(mode, init)));
     },

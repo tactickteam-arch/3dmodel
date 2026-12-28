@@ -97,20 +97,21 @@ for (let i = 0; i < 40 && !up; i++) { try { up = (await (await fetch(`${base}/pr
 if (!up) { check(false, `the scratch server answers on port ${SERVE} (is something else on it?)`); server.kill(); process.exit(1); }
 const b = await launch({ profile: `${out}/prof`, port: +(process.env.PORT || 9479) });
 await b.viewport(390, 844, true, IPHONE);
-// fake an iPhone's Quick Look (as test_site.mjs): the AR button's link is kept instead of followed
+// fake an iPhone's Quick Look (as test_site.mjs): the AR button's link is kept instead of followed. In Safari its address
+// is the file the page has fetched (blob:), so data-usdz says which file that is
 await b.send("Page.addScriptToEvaluateOnNewDocument", { source: `
   const orig = DOMTokenList.prototype.supports;
   DOMTokenList.prototype.supports = function (t) { return t === 'ar' ? true : orig.call(this, t); };
-  HTMLAnchorElement.prototype.click = function () { window.__quickLook = { href: this.href, rel: this.rel }; };` });
+  HTMLAnchorElement.prototype.click = function () { window.__quickLook = { href: this.href, rel: this.rel, usdz: this.dataset.usdz }; };` });
 const open = async (url) => { await b.go(base + url); return b.waitFor("document.querySelector('model-viewer')?.loaded === true", 90000).then(async (r) => { await sleep(1200); return r; }); };
 const page = () => b.evalJS(`({ pressed: [...document.querySelectorAll("#swatches .swatch")].map((x) => x.getAttribute("aria-pressed") === "true"), variant: document.querySelector("model-viewer").variantName, search: location.search, path: location.pathname })`);
 const quickLook = async () => {
   await b.evalJS("window.__quickLook = null; document.getElementById('btnAR').click()");
   await sleep(500);
   await b.evalJS("document.getElementById('sheetGo')?.click()");
-  await sleep(400);
-  const h = await b.evalJS("window.__quickLook && window.__quickLook.href");
-  return h ? { file: new URL(h).pathname, back: decodeURIComponent(h.match(/canonicalWebPageURL=([^&]+)/)?.[1] || "") } : null;
+  await b.waitFor("!!window.__quickLook", 20000); // the file may still be coming in
+  const l = await b.evalJS("window.__quickLook");
+  return l ? { file: new URL(l.usdz || l.href, base).pathname, back: decodeURIComponent(l.href.match(/canonicalWebPageURL=([^&]+)/)?.[1] || "") } : null;
 };
 
 console.log(`\n[/p/${F.id}?finish=, on an iPhone]`);

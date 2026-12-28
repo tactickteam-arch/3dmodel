@@ -4,8 +4,9 @@
 // their pages (cleanUrls), and so is any address under them (/showroom/<id> opens with that product in front).
 // Range requests are answered (206) as the real server does. NETSIM="ttfb=1200,rate=1500000,fast=1400000,slow=25000,p=1"
 // imitates the bad connection of 21 Dec 2026 for each file response: ttfb ms before the first byte, then `rate` bytes/s
-// for the first `fast` bytes of the response and `slow` bytes/s after that, in a share `p` (0..1) of the responses.
-// (only the .glb files under /models/ are slowed; pages, scripts and the manifest are not.)
+// for the first `fast` bytes of the response and `slow` bytes/s after that, in a share `p` (0..1) of the responses, or in
+// every `nth` one.
+// (only the .glb files under /models/ are slowed, and with usdz=1 the iPhone files too; pages, scripts and the manifest are not.)
 // NORANGE=1 ignores Range (sends 200 and everything), as a server or proxy without range support does.
 // usage: node serve.mjs <siteDir> <port> [extraDir mounted at /__test]
 import http from "node:http";
@@ -15,6 +16,7 @@ import path from "node:path";
 const [root, port, extra] = process.argv.slice(2);
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript", ".mjs": "application/octet-stream" /* as the live server (nginx) sends it: a page must never import a .mjs, the browser refuses it there */, ".json": "application/json", ".glb": "model/gltf-binary", ".gltf": "model/gltf+json", ".usdz": "model/vnd.usdz+zip", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml" };
 const SIM = process.env.NETSIM ? Object.fromEntries(process.env.NETSIM.split(",").map((kv) => kv.split("="))) : null;
+let answers = 0;
 const sim = SIM && { ttfb: +(SIM.ttfb || 0), rate: +(SIM.rate || 1.5e6), fast: +(SIM.fast || 1.4e6), slow: +(SIM.slow || 25000), p: SIM.p === undefined ? 1 : +SIM.p };
 function send(req, res, file, p) {
   const size = fs.statSync(file).size, type = TYPES[path.extname(file)] || "application/octet-stream";
@@ -28,7 +30,7 @@ function send(req, res, file, p) {
   }
   const headers = { "Content-Type": type, "Accept-Ranges": "bytes", "Content-Length": end - start + 1, "Cache-Control": "public, max-age=0, must-revalidate" };
   if (status === 206) headers["Content-Range"] = `bytes ${start}-${end}/${size}`;
-  const slowed = sim && p.startsWith("/models/") && p.endsWith(".glb") && Math.random() < sim.p;
+  const slowed = sim && p.startsWith("/models/") && (p.endsWith(".glb") || SIM.usdz && p.endsWith(".usdz")) && (SIM.nth ? ++answers % +SIM.nth === 0 : Math.random() < sim.p);
   if (!slowed) { res.writeHead(status, headers); fs.createReadStream(file, { start, end }).pipe(res); return; }
   setTimeout(() => {
     if (res.destroyed) return;
@@ -46,10 +48,27 @@ function send(req, res, file, p) {
     tick();
   }, sim.ttfb);
 }
-http.createServer((req, res) => {
+// PRODUCTS: its products' pages are made here from that catalogue, as make_pages.mjs makes the real ones (a page carries
+// its own product's data, so the published page of a product being rebuilt would show the old one)
+let staged = { at: 0, files: null };
+async function stagedPage(p) {
+  const at = fs.statSync(process.env.PRODUCTS).mtimeMs;
+  if (staged.at !== at) {
+    const { pagesOf } = await import("./make_pages.mjs");
+    staged = { at, files: (await pagesOf(JSON.parse(fs.readFileSync(process.env.PRODUCTS, "utf8")).products)).files };
+  }
+  return staged.files.get(`p/${p.slice(3).replace(/\/$/, "")}.html`);
+}
+const HERE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+http.createServer(async (req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
   let base = root;
-  // PRODUCTS=<file> serves another catalogue in place of /products.json (to test a new product alone)
+  if (process.env.PRODUCTS && /^\/p\/.+$/.test(p) && path.resolve(root) === HERE) {
+    const html = await stagedPage(p).catch((err) => { console.error("staged page:", err.message); return null; });
+    if (html) { res.writeHead(200, { "Content-Type": TYPES[".html"], "Cache-Control": "public, max-age=0, must-revalidate" }); res.end(html); return; }
+    p = "/product.html";
+  }
+  // PRODUCTS=<file> serves another catalogue in place of /products.json (to test a new product alone), and its pages (above)
   if (p === "/products.json" && process.env.PRODUCTS) { res.writeHead(200, { "Content-Type": TYPES[".json"] }); fs.createReadStream(process.env.PRODUCTS).pipe(res); return; }
   // SITE_CONFIG=<file> serves another /site-config.js (test_store_bridge.mjs: the store app bridge switched on)
   if (p === "/site-config.js" && process.env.SITE_CONFIG) { res.writeHead(200, { "Content-Type": TYPES[".js"] }); fs.createReadStream(process.env.SITE_CONFIG).pipe(res); return; }

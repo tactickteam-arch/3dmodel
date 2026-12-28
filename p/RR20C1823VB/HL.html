@@ -19,21 +19,36 @@
 <meta name="theme-color" content="#0E0E0F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<!-- speed: what every product needs starts downloading with the page (each product's own page adds its model) -->
-<link rel="preload" href="/products.json" as="fetch" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<!-- the lettering must not hold the page up: it is swapped in when it comes -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<!-- speed: the page's own code comes first, so its buttons work as soon as they show; then what the 3D view needs
+     (each product's own page adds its model, and its product's data in place of the whole list) -->
+<link rel="modulepreload" href="/site.js">
+<link rel="modulepreload" href="/live.js">
+<link rel="modulepreload" href="/room.js">
+<link rel="modulepreload" href="/organise.js">
+<link rel="modulepreload" href="/light.js">
+<link rel="modulepreload" href="/site-config.js">
+<link rel="modulepreload" href="/prices.js">
 <link rel="preload" href="/env/studio.hdr" as="fetch" crossorigin>
 <link rel="preload" href="/vendor/meshopt_decoder.js" as="script">
+<script>
+// whether this phone has camera AR is asked for now: Android takes a moment to answer, and the AR button waits for it
+window.s3dXR = ["immersive-ar", "immersive-vr"].map(function (m) { try { return navigator.xr ? navigator.xr.isSessionSupported(m).catch(function () { return false; }) : false; } catch (e) { return false; } });
+</script>
+<script>window.s3dPage = {"product":{"id":"samsung-rr20c1823cr","brand":"Samsung","brandLogo":"/logos/samsung.png","category":"Refrigerator","model":"RR20C1823CR/HL","name":"Samsung 183 L single-door refrigerator, Stylish Grandé design with Base Stand Drawer","shortName":"183 L single-door refrigerator","summary":"Open the door and the freezer box, slide out the trays and the base drawer, then stand it in your kitchen at its real size.","arTip":"Tap the door to open it","glb":"/models/samsung-rr20c1823cr.glb","thumb":"/photos/samsung-rr20c1823cr/0.jpg","photos":["/photos/samsung-rr20c1823cr/0.jpg","/photos/samsung-rr20c1823cr/1.jpg","/photos/samsung-rr20c1823cr/2.jpg","/photos/samsung-rr20c1823cr/3.jpg"],"placement":"floor","arLabel":"View in your kitchen","orbit":"-28deg 78deg 118%","finishes":[{"name":"Camellia Purple","swatchColor":"#5f2f3b","variant":"Camellia Purple","itemCode":"RR20c1823cr/hl","code":"RR20C1823CR/HL","usdz":"/models/usdz/samsung-rr20c1823cr-camellia-purple.usdz"},{"name":"Camellia Blue","swatchColor":"#003997","variant":"Camellia Blue","code":"RR20C1823CU/HL","usdz":"/models/usdz/samsung-rr20c1823cr-camellia-blue.usdz"},{"name":"Camellia Black","swatchColor":"#000000","variant":"Camellia Black","code":"RR20C1823CB/HL","usdz":"/models/usdz/samsung-rr20c1823cr-camellia-black.usdz"},{"name":"Blooming Saffron Red","swatchColor":"#96002c","variant":"Blooming Saffron Red","code":"RR20C1823R8/HL","usdz":"/models/usdz/samsung-rr20c1823cr-blooming-saffron-red.usdz"},{"name":"Blooming Saffron Blue","swatchColor":"#0a3369","variant":"Blooming Saffron Blue","code":"RR20C1823U8/HL","usdz":"/models/usdz/samsung-rr20c1823cr-blooming-saffron-blue.usdz"},{"name":"Elegant Inox","swatchColor":"#dbdbdb","variant":"Elegant Inox","code":"RR20C1823S8/HL","usdz":"/models/usdz/samsung-rr20c1823cr-elegant-inox.usdz"},{"name":"Urban Tropical Blue","swatchColor":"#000080","variant":"Urban Tropical Blue","code":"RR20C1823VB/HL","usdz":"/models/usdz/samsung-rr20c1823cr-urban-tropical-blue.usdz"},{"name":"Urban Tropical Red","swatchColor":"#581c28","variant":"Urban Tropical Red","code":"RR20C1823VF/HL","usdz":"/models/usdz/samsung-rr20c1823cr-urban-tropical-red.usdz"}],"parts":[{"key":"fridge","label":"fridge","node":"FridgeDoor","axis":"y","angle":127,"hint":true,"zone":{"closed":[[-0.267,0.172,0.117],[0.267,1.3,0.321]],"open":[[0.21,0.172,0.185],[0.646,1.3,0.68]]}},{"key":"freezer","label":"freezer","node":"FreezerFlap","axis":"y","angle":82,"needs":"fridge","zone":{"closed":[[-0.206,1.047,0.097],[0.179,1.204,0.125]],"open":[[0.108,1.047,0.114],[0.187,1.204,0.497]]}},{"key":"trays","label":"trays","text":["Take out trays","Put trays back"],"node":"FridgeTrays","slide":[0,0,0.17],"needs":"fridge","zone":{"closed":[[-0.23,0.22,-0.262],[0.23,0.998,0.13]],"open":[[-0.23,0.22,-0.092],[0.23,0.998,0.3]]}},{"key":"drawer","label":"base drawer","node":"BaseDrawer","slide":[0,0,0.25],"zone":{"closed":[[-0.273,0.013,-0.286],[0.273,0.166,0.286]],"open":[[-0.273,0.013,-0.036],[0.273,0.166,0.536]]}}],"size":{"w":"54.9 cm","h":"130 cm","d":"64 cm"},"sizeNote":"Samsung India gives 54.9 × 130 × 64 cm (W × H × D, with the hinge, the base stand and the handle) and 62 cm deep without the handle; its manual: the door opens to 127°, and leave 100 mm behind","fit":{"back":10,"note":"Samsung's manual for this range (RR19 to RR24): 100 mm between the back of the fridge and the wall; the door opens to 127°"},"specs":[["Total capacity","183 L (fridge 165 L, freezer 18 L)"],["Type","Direct cool, single door"],["Energy rating","3 star"],["Compressor","Digital Inverter Compressor"],["Power cuts","Stabilizer Free Operation, 100 to 300 V"],["Controls","Knob"],["Shelves","2 toughened glass"],["Door storage","5 transparent door pockets, egg tray"],["Vegetable box","1, transparent"],["Freezer","Ice tray"],["Base stand drawer","For food that needs no cooling, such as onions and potatoes"],["Light","Clear View Lamp (bulb)"],["Handle","Bar, with lock and key"],["Refrigerant","R-600a"],["Colours","Camellia Purple, Camellia Blue, Camellia Black, Blooming Saffron Red, Blooming Saffron Blue, Elegant Inox, Urban Tropical Blue, Urban Tropical Red"],["Weight","36 kg"],["Warranty","1 year on the product, 10 years on the Digital Inverter Compressor"]],"sangeethaUrl":"https://www.sangeetha.com/product-details/samsung-183-l-stylish-grand-design-single-door-refrigerator-rr20c1823cr-hl/21519","source":"https://www.samsung.com/in/refrigerators/one-door/rr20c1823u8-183l-blue-rr20c1823u8-hl/","hotspots":[{"title":"Stylish design","text":"Has a truly distinctive Grandé door design available in a choice of various colours. It enhances the look of refrigerator with a fine line aesthetically placed towards the bottom.","pos":[0.1,0.9,0.301],"normal":[0,0,1],"show":"!fridge"},{"title":"Digital Inverter Compressor","text":"The Digital Inverter Compressor automatically adjusts its speed in response to cooling demand. So it is quiet, uses power efficiently and keeps working for long, backed up by a 10 year warranty on the compressor.","pos":[0.197,1.235,0.301],"normal":[0,0,1],"show":"!fridge"},{"title":"Base Stand Drawer","text":"There is a large Base Stand Drawer in the lower part of the refrigerator. It is a convenient place to store all of your food items that don't need cooling, such as onions and potatoes.","pos":[0.17,0.07,0.286],"normal":[0,0,1],"show":"always"},{"title":"Toughened Glass","text":"The Toughened Glass shelves are designed and tested to withstand a huge weight of up to 175kg.","pos":[0.17,0.775,0.09],"normal":[0,0,1],"show":"fridge"}]},"usdz":{"samsung-rr20c1823cr-camellia-purple.usdz":["7da9f858f2",2552326],"samsung-rr20c1823cr-camellia-purple-free.usdz":["a3ca293c1f",2552200],"samsung-rr20c1823cr-camellia-blue.usdz":["9531b09abb",2559195],"samsung-rr20c1823cr-camellia-blue-free.usdz":["2b0f71bd9d",2559069],"samsung-rr20c1823cr-camellia-black.usdz":["a87f9e7704",2555658],"samsung-rr20c1823cr-camellia-black-free.usdz":["2b16de7bb5",2555532],"samsung-rr20c1823cr-blooming-saffron-red.usdz":["cbdacbf8a5",2549095],"samsung-rr20c1823cr-blooming-saffron-red-free.usdz":["c1c680af32",2548969],"samsung-rr20c1823cr-blooming-saffron-blue.usdz":["2356fed7e5",2546875],"samsung-rr20c1823cr-blooming-saffron-blue-free.usdz":["9bd9c69aa3",2546749],"samsung-rr20c1823cr-elegant-inox.usdz":["560555840f",2529817],"samsung-rr20c1823cr-elegant-inox-free.usdz":["be7c4c0342",2529692],"samsung-rr20c1823cr-urban-tropical-blue.usdz":["13d9be9e04",2556174],"samsung-rr20c1823cr-urban-tropical-blue-free.usdz":["3ce7ef35f1",2556048],"samsung-rr20c1823cr-urban-tropical-red.usdz":["b7662d086d",2549949],"samsung-rr20c1823cr-urban-tropical-red-free.usdz":["336de00d00",2549823]}};</script>
+<script>s3dPage.finish = 6;</script>
 <script>(function () {
 "use strict";
 if (window.s3dModel) return;
-var SPLIT = 1000000, PART = 650000, MAX_PARTS = 3;
-var STALL_RATE = 60 * 1024, STALL_MS = 2000, NO_ANSWER_MS = 8000, RETRIES = 5;
-var CACHE = "s3d-models-v1", KEEP = 80;
-var HASHED = /^\/models\/(web|show)\/[^/]+\.[0-9a-f]{10}\.glb$/;
+var WHOLE = 500000, PIECE = 350000, CONNS = 4, SPLIT_MIN = 160 * 1024;
+var QUIET_MS = 3000, NO_ANSWER_MS = 8000, CRAWL = 60 * 1024, CRAWL_MS = 2000, RETRIES = 7;
+var HASHED = /^\/models\/(web|show)\/[^/]+\.[0-9a-f]{10}\.glb$|^\/models\/usdz\/[^/?]+\.usdz\?v=[0-9a-f]{10}$/;
+var USDZ = /\.usdz(\?|$)/;
 var log = [];
 var note = function (type, info) { log.push(Object.assign({ t: Math.round(performance.now()), type: type }, info)); };
-var manifestP = null;
+var manifestP = null, known = {}; // known: files this page was told about when it was made, so it needn't wait for the manifest
 function manifest() {
 if (!manifestP) {
 manifestP = fetch("/models/manifest.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -47,121 +62,159 @@ var e = m && m[kind] && m[kind][baseName(glb)];
 if (e) return { url: "/models/" + kind + "/" + baseName(glb) + "." + e[0] + ".glb", bytes: e[1], light: true };
 return { url: glb + "?v=" + (v || 7), bytes: 0, light: false };
 }
-function resolve(product, kind, v) { return manifest().then(function (m) { return pick(m, kind, product.glb, v); }); }
+function resolve(product, kind, v) {
+var k = known[kind + "/" + baseName(product.glb)];
+return k ? Promise.resolve(k) : manifest().then(function (m) { return pick(m, kind, product.glb, v); });
+}
+var store = function (url) { return USDZ.test(url) ? ["s3d-usdz-v1", 40, "model/vnd.usdz+zip"] : ["s3d-models-v1", 80, "model/gltf-binary"]; };
 function cacheGet(url) {
 if (!HASHED.test(url) || !window.caches) return Promise.resolve(null);
-return caches.open(CACHE).then(function (c) { return c.match(url); }).then(function (r) { return r ? r.arrayBuffer() : null; }).catch(function () { return null; });
+return caches.open(store(url)[0]).then(function (c) { return c.match(url); }).then(function (r) { return r ? r.arrayBuffer() : null; }).catch(function () { return null; });
 }
 function cachePut(url, buf) {
 if (!HASHED.test(url) || !window.caches) return;
-caches.open(CACHE).then(function (c) {
-return c.put(url, new Response(buf.slice(0), { headers: { "Content-Type": "model/gltf-binary" } })).then(function () { return c.keys(); }).then(function (keys) {
-return Promise.all(keys.slice(0, Math.max(0, keys.length - KEEP)).map(function (k) { return c.delete(k); }));
+var s = store(url);
+caches.open(s[0]).then(function (c) {
+return c.put(url, new Response(buf.slice(0), { headers: { "Content-Type": s[2] } })).then(function () { return c.keys(); }).then(function (keys) {
+return Promise.all(keys.slice(0, Math.max(0, keys.length - s[1])).map(function (k) { return c.delete(k); }));
 });
 }).catch(function () {});
 }
-var NO_RANGE = new Error("the server ignores Range");
-function part(url, from, to, ctx) {
-var chunks = [], got = 0, attempt = 0;
-function once() {
-var sig = ctx.signal;
-if (sig && sig.aborted) return Promise.reject(new Error("aborted"));
-var ac = new AbortController();
-var drop = function () { ac.abort(); };
-if (sig) sig.addEventListener("abort", drop, { once: true });
-var begin = performance.now(), body = 0, stalled = false, samples = [];
-var last = attempt >= RETRIES;
-var start = from + got, ranged = start > 0 || to != null;
-var headers = ranged ? { Range: "bytes=" + start + "-" + (to != null ? to - 1 : "") } : {};
+var active = [], waiting = [];
+var urgent = function () { return active.some(function (d) { return d.opt.priority === "high"; }); };
+var wake = function () { var w = waiting; waiting = []; w.forEach(function (f) { f(); }); };
+function rush(opt) {
+opt.priority = "high";
+active.forEach(function (d) { if (d.opt.priority !== "high") d.hold(); });
+wake();
+}
+var NO_RANGE = new Error("the server ignores Range"), CHANGED = new Error("the file's size has changed");
+function pieces(url, bytes, conns, opt, onProgress) {
+var total = bytes || 0, out = null, got = 0, segs = [], planned = 0, best = 0, over = false, live = [];
+return new Promise(function (resolve, reject) {
+var me = { opt: opt, hold: function () { live.slice().forEach(function (a) { a.held = true; a.abort(); }); } };
+active.push(me);
+if (opt.priority === "high") rush(opt);
+function leave() { active.splice(active.indexOf(me), 1); wake(); }
+function fail(err) { if (over) return; over = true; live.slice().forEach(function (a) { a.abort(); }); leave(); reject(err); }
+var gone = function () { fail(new Error("aborted")); };
+if (opt.signal) { if (opt.signal.aborted) return gone(); opt.signal.addEventListener("abort", gone, { once: true }); }
+function add(at, to) { var s = { at: at, to: to, tries: 0 }; segs.push(s); run(s); }
+function plan(from) {
+out = new Uint8Array(total);
+var left = total - from, n = total < WHOLE ? 1 : Math.max(1, Math.min(conns, Math.ceil(left / PIECE))), size = Math.ceil(left / n);
+planned = n + (from ? 1 : 0);
+for (var i = 0; i < n && left > 0; i++) add(from + i * size, Math.min(total, from + (i + 1) * size));
+}
+function run(seg) {
+ask(seg).then(function () {
+if (over) return;
+if (out && segs.every(function (s) { return s.at >= s.to; })) {
+over = true;
+if (opt.signal) opt.signal.removeEventListener("abort", gone);
+leave();
+return resolve({ buf: out.buffer, parts: planned });
+}
+var big = null;
+segs.forEach(function (s) { if (s !== seg && s.to - s.at > 2 * SPLIT_MIN && (!big || s.to - s.at > big.to - big.at)) big = s; });
+if (big) { var mid = big.at + Math.ceil((big.to - big.at) / 2), end = big.to; big.to = mid; add(mid, end); }
+}, fail);
+}
+function ask(seg) {
+if (opt.priority !== "high" && urgent()) return new Promise(function (ok) { waiting.push(ok); }).then(function () { return over ? undefined : ask(seg); });
+var ac = new AbortController(), begin = performance.now(), last = begin, answered = false, why = "", samples = [], asked = seg.to;
+live.push(ac);
 var timer = setInterval(function () {
-if (last) return;
 var now = performance.now();
-if (!body) { if (now - begin > NO_ANSWER_MS) { stalled = true; ac.abort(); } return; }
-samples.push([now, got]);
-while (samples.length > 1 && now - samples[1][0] >= STALL_MS) samples.shift();
-var a = samples[0];
-if (now - a[0] >= STALL_MS && (got - a[1]) * 1000 / (now - a[0]) < STALL_RATE) { stalled = true; ac.abort(); }
+if (seg.tries >= RETRIES) return;
+if (now - last > (answered ? QUIET_MS : NO_ANSWER_MS)) { why = "quiet"; return ac.abort(); }
+if (!answered) return;
+samples.push([now, seg.at]);
+while (samples.length > 1 && now - samples[1][0] >= CRAWL_MS) samples.shift();
+var a = samples[0], rate = (seg.at - a[1]) * 1000 / Math.max(1, now - a[0]);
+if (now - a[0] < 750) return;
+best = Math.max(best, rate);
+if (now - a[0] >= CRAWL_MS && rate < CRAWL && rate < best / 4 && seg.to - seg.at > 16384) { why = "crawl"; best /= 2; ac.abort(); }
 }, 250);
-var cleanup = function () { clearInterval(timer); if (sig) sig.removeEventListener("abort", drop); };
-return fetch(url, { headers: headers, signal: ac.signal, cache: HASHED.test(url) ? "force-cache" : "default" }).then(function (r) {
+var end = function () { clearInterval(timer); live.splice(live.indexOf(ac), 1); };
+var first = !out;
+return fetch(url, { headers: { Range: "bytes=" + seg.at + "-" + (seg.to - 1) }, signal: ac.signal, cache: "no-store", priority: opt.priority || "auto" }).then(function (r) {
 if (!r.ok) throw new Error("HTTP " + r.status);
-if (r.status === 200 && ranged && to != null) throw NO_RANGE;
-body = performance.now();
-samples.push([body, got]);
-var skip = r.status === 200 ? start : 0;
+if (r.status !== 206) throw NO_RANGE;
+var size = +((/\/(\d+)$/.exec(r.headers.get("Content-Range") || "") || [])[1] || 0);
+if (first && !out) { if (!size) throw NO_RANGE; total = size; asked = seg.to = Math.min(seg.to, total); plan(seg.to); }
+else if (size && size !== total) throw CHANGED;
+answered = true; last = performance.now(); samples.push([last, seg.at]);
 var reader = r.body.getReader();
 var pump = function () {
 return reader.read().then(function (x) {
-if (x.done) return;
-var v = x.value;
-if (skip) { if (v.length <= skip) { skip -= v.length; return pump(); } v = v.subarray(skip); skip = 0; }
-chunks.push(v); got += v.length; ctx.onBytes(v.length);
-return pump();
+if (x.done || over) return;
+last = performance.now();
+var v = x.value, room = seg.to - seg.at;
+if (v.length > room) v = v.subarray(0, room);
+out.set(v, seg.at); seg.at += v.length; got += v.length;
+if (onProgress) onProgress(got, total);
+if (seg.at < seg.to) return pump();
+if (seg.to < asked) { reader.cancel().catch(function () {}); return; }
+return Promise.race([reader.read().catch(function () {}), new Promise(function (ok) { setTimeout(ok, 150); })]);
 });
 };
 return pump();
 }).then(function () {
-cleanup();
-if (to != null && from + got < to) throw new TypeError("the transfer ended early");
-return { chunks: chunks, length: got };
-}, function (err) {
-cleanup();
-if (err === NO_RANGE || (sig && sig.aborted)) throw err;
-if (attempt >= RETRIES + 1 || /HTTP 4/.test(String(err))) throw err;
-note(stalled ? "stall" : "error", { url: url, at: from + got, attempt: attempt, ms: Math.round(performance.now() - begin) });
-attempt++;
-return once();
+end();
+if (!over && seg.at < seg.to) throw new TypeError("the transfer ended early");
+}).catch(function (err) {
+end();
+if (over || seg.at >= seg.to && out) return;
+if (ac.held) { note("held", { url: url, at: seg.at }); return ask(seg); }
+if (err === NO_RANGE || err === CHANGED || /HTTP 4/.test(String(err)) || seg.tries >= RETRIES) throw err;
+seg.tries++;
+note(why ? "stall" : "error", { url: url, at: seg.at, why: why || String(err).slice(0, 80), ms: Math.round(performance.now() - begin) });
+return new Promise(function (ok) { setTimeout(ok, why ? 0 : Math.min(3000, 250 * seg.tries * seg.tries)); }).then(function () { return over ? undefined : ask(seg); });
 });
 }
-return once();
-}
-function planParts(bytes) {
-if (!bytes || bytes < SPLIT) return [];
-var n = Math.min(MAX_PARTS, Math.ceil(bytes / PART)), size = Math.ceil(bytes / n), out = [];
-for (var i = 0; i < n; i++) out.push([i * size, Math.min(bytes, (i + 1) * size)]);
-return out;
-}
-function join(parts) {
-var len = 0, at = 0, i, j;
-for (i = 0; i < parts.length; i++) len += parts[i].length;
-var out = new Uint8Array(len);
-for (i = 0; i < parts.length; i++) for (j = 0; j < parts[i].chunks.length; j++) { out.set(parts[i].chunks[j], at); at += parts[i].chunks[j].length; }
-return out.buffer;
-}
-function download(url, bytes, onProgress, signal) {
-var total = 0, t0 = performance.now(), plan = planParts(bytes);
-var ctx = { signal: signal, onBytes: function (n) { total += n; if (onProgress) onProgress(total, bytes || 0); } };
-var single = function () { total = 0; return part(url, 0, null, ctx).then(function (p) { return join([p]); }); };
-var run;
-if (plan.length < 2) run = single();
-else {
-run = Promise.all(plan.map(function (pr) { return part(url, pr[0], pr[1], ctx); })).then(join, function (err) {
-if (err !== NO_RANGE) throw err;
-note("no-range", { url: url });
-return single();
+if (total) plan(0); else add(0, PIECE);
 });
 }
-return run.then(function (buf) {
-var v = new DataView(buf);
-if (buf.byteLength < 20 || v.getUint32(0, true) !== 0x46546c67 || v.getUint32(8, true) !== buf.byteLength) throw new Error("model file is incomplete");
-note("done", { url: url, bytes: buf.byteLength, ms: Math.round(performance.now() - t0), parts: Math.max(1, plan.length) });
-return buf;
+function whole(url, opt, onProgress) {
+return fetch(url, { signal: opt.signal, cache: HASHED.test(url) ? "force-cache" : "default" }).then(function (r) {
+if (!r.ok) throw new Error("HTTP " + r.status);
+return r.arrayBuffer();
+}).then(function (buf) { if (onProgress) onProgress(buf.byteLength, buf.byteLength); return { buf: buf, parts: 1 }; });
+}
+function check(url, buf) {
+var v = new DataView(buf), n = buf.byteLength;
+var ok = USDZ.test(url) ? n > 60 && v.getUint32(0, true) === 0x04034b50 && v.getUint32(n - 22, true) === 0x06054b50
+: n >= 20 && v.getUint32(0, true) === 0x46546c67 && v.getUint32(8, true) === n;
+if (!ok) throw new Error("model file is incomplete");
+}
+function download(url, opt, onProgress) {
+var t0 = performance.now(), conns = opt.conns || (USDZ.test(url) ? 6 : CONNS);
+return pieces(url, opt.bytes, conns, opt, onProgress).catch(function (err) {
+if (err === NO_RANGE) { note("no-range", { url: url }); return whole(url, opt, onProgress); }
+if (err === CHANGED) { note("changed", { url: url }); return pieces(url, 0, conns, opt, onProgress); }
+throw err;
+}).then(function (r) {
+check(url, r.buf);
+note("done", { url: url, bytes: r.buf.byteLength, ms: Math.round(performance.now() - t0), parts: r.parts });
+return r.buf;
 });
 }
 var pending = new Map();
 function load(url, opts) {
-opts = opts || {};
+opts = Object.assign({}, opts);
 var hit = pending.get(url);
 if (hit) {
+if (opts.priority === "high") rush(hit.opt);
 if (opts.onProgress) { hit.listeners.push(opts.onProgress); if (hit.last) opts.onProgress(hit.last[0], hit.last[1]); }
 return hit.promise.then(function (b) { return b.slice(0); });
 }
-var entry = { keep: opts.keep !== false, listeners: [], last: null };
+var entry = { keep: opts.keep !== false, listeners: [], last: null, opt: opts };
 var tell = function (n, total) { entry.last = [n, total]; entry.listeners.forEach(function (f) { f(n, total); }); };
 if (opts.onProgress) entry.listeners.push(opts.onProgress);
 entry.promise = cacheGet(url).then(function (cached) {
 if (cached) { note("cached", { url: url, bytes: cached.byteLength }); tell(cached.byteLength, cached.byteLength); return cached; }
-return download(url, opts.bytes || 0, tell, opts.signal).then(function (buf) { cachePut(url, buf); return buf; });
+return download(url, opts, tell).then(function (buf) { cachePut(url, buf); return buf; });
 });
 pending.set(url, entry);
 var settle = function () { if (!entry.keep || entry.failed) pending.delete(url); };
@@ -171,15 +224,18 @@ return entry.promise.then(function (b) { return b.slice(0); });
 function blobUrl(url, opts) {
 var hit = pending.get(url);
 if (hit && hit.blob) {
+if (opts && opts.priority === "high") rush(hit.opt);
 if (opts && opts.onProgress) { hit.listeners.push(opts.onProgress); if (hit.last) opts.onProgress(hit.last[0], hit.last[1]); }
 return hit.blob;
 }
-var p = load(url, Object.assign({ keep: true }, opts)).then(function (buf) { return URL.createObjectURL(new Blob([buf], { type: "model/gltf-binary" })); });
+var p = load(url, Object.assign({ keep: true }, opts)).then(function (buf) { return URL.createObjectURL(new Blob([buf], { type: store(url)[2] })); });
 var e = pending.get(url);
 if (e) e.blob = p;
 return p;
 }
 function early(url, bytes) {
+var m = /^\/models\/(web|show)\/(.+)\.[0-9a-f]{10}\.glb$/.exec(url);
+if (m) known[m[1] + "/" + m[2]] = { url: url, bytes: bytes, light: true };
 if (/[?&]model=full(&|$)/.test(location.search)) return;
 blobUrl(url, { bytes: bytes }).catch(function () {});
 }
@@ -188,7 +244,7 @@ var C = ModelViewerElement || (window.customElements && customElements.get("mode
 if (C && !C.meshoptDecoderLocation) C.meshoptDecoderLocation = "/vendor/meshopt_decoder.js";
 }
 window.s3dModel = { manifest: manifest, pick: pick, resolve: resolve, load: load, blobUrl: blobUrl, early: early, useDecoder: useDecoder, log: log, HASHED: HASHED };
-manifest();
+setTimeout(function () { for (var k in known) return; manifest(); }, 0);
 })();
 s3dModel.early("/models/web/samsung-rr20c1823cr.db4a6c48d4.glb", 1599620);</script>
 <script type="importmap">
@@ -421,6 +477,10 @@ s3dModel.early("/models/web/samsung-rr20c1823cr.db4a6c48d4.glb", 1599620);</scri
   .ar-box .cta svg, .ar-prompt .cta svg { width: 22px; height: 22px; color: var(--copper); }
   .ar-box .cta.secondary { background: #fff; color: var(--navy); border: 1px solid var(--navy); box-shadow: none; height: 52px; margin-top: 10px; font-size: 16px; }
   .ar-box .cta.secondary svg { color: var(--copper-dk); }
+  /* AR is on its way: the button says so, and how far the file has got */
+  .opening { cursor: progress; }
+  .opening svg { animation: ar-opening 1s ease-in-out infinite; }
+  @keyframes ar-opening { 50% { opacity: .35; } }
   .ar-note { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; color: var(--slate); margin: 10px 0 0; text-align: center; }
   .ar-note svg { width: 15px; height: 15px; color: var(--copper-dk); flex: none; }
 
@@ -512,6 +572,7 @@ s3dModel.early("/models/web/samsung-rr20c1823cr.db4a6c48d4.glb", 1599620);</scri
   .ar-prompt .card > b { display: block; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.2; }
   .ar-prompt .card > span { display: block; margin: 6px 0 16px; font-size: 14px; color: var(--navy-2); }
   .ar-prompt .later { margin-top: 6px; background: none; border: 0; padding: 10px 14px; font: inherit; font-size: 14px; color: var(--navy-2); }
+  .ar-prompt .other { display: block; width: 100%; margin-top: 10px; background: #fff; border: 1px solid var(--navy); border-radius: 14px; padding: 13px 14px; font: inherit; font-size: 15px; font-weight: 600; color: var(--navy); }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--navy); color: var(--paper); padding: 12px 18px; border-radius: 10px; font-size: 14px; opacity: 0; transition: all .25s; pointer-events: none; z-index: 60; max-width: calc(100vw - 32px); }
   .toast.show { opacity: 1; transform: translateX(-50%); }
 
@@ -619,7 +680,7 @@ s3dModel.early("/models/web/samsung-rr20c1823cr.db4a6c48d4.glb", 1599620);</scri
 <main id="main">
   <section class="stage" id="stage">
     <model-viewer id="viewer" poster="/photos/samsung-rr20c1823cr/0.jpg"
-      alt=""
+      alt="" loading="eager"
       camera-controls touch-action="pan-y" disable-tap
       max-camera-orbit="Infinity 157.5deg 300%" min-field-of-view="4deg"
       shadow-intensity="1" shadow-softness="0.8"
@@ -793,13 +854,43 @@ s3dModel.early("/models/web/samsung-rr20c1823cr.db4a6c48d4.glb", 1599620);</scri
 <div class="ar-prompt hide" id="arPrompt" role="dialog" aria-modal="true" aria-labelledby="arPromptTitle">
   <div class="card"><b id="arPromptTitle"></b><span id="arPromptText">See it at real size where it will stand.</span>
     <button class="cta" id="arPromptGo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>View in AR</span></button>
+    <button class="other hide" id="arPromptOther" type="button"></button>
     <button class="later" id="arPromptLater" type="button">Not now</button></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>
+// The AR button answers from the moment it shows. The page's code arrives after the button (5 to 8 s after, on mobile
+// data, on 28 Dec 2026), and a tap in between did nothing at all. Now it is kept, the button says AR is opening, and
+// the page's code carries on with it as soon as it is here (the end of the page's script, below). An iPhone needs only its
+// own file for AR, not the rest of the page, so in Safari that file starts at the tap (modelload.js).
+(function () {
+  function fileFirst() {
+    var d = window.s3dPage, f = d && window.s3dModel && (d.product.finishes || [])[d.finish || 0], k = f && f.usdz && d.usdz[f.usdz.replace(/^.*\//, "")];
+    if (!k || !/iPhone|iPad|iPod/.test(navigator.userAgent) || (window.webkit && window.webkit.messageHandlers) || /[?&](ql|finish|preview|decisions)=/.test(location.search)) return;
+    try { if (!document.createElement("a").relList.supports("ar")) return; } catch (e) { return; }
+    s3dModel.blobUrl(f.usdz + "?v=" + k[0], { bytes: k[1], priority: "high" }).catch(function () {});
+  }
+  var early = window.s3dEarlyAR = { at: 0 }, btns = ["btnAR", "embedOpen"].map(function (id) { return document.getElementById(id); });
+  function keep(e) {
+    e.preventDefault();
+    if (!early.at) fileFirst();
+    early.at = performance.now();
+    btns.forEach(function (b) {
+      var t = b.querySelector("span");
+      if (!b.dataset.label) b.dataset.label = t.textContent;
+      t.textContent = "Opening AR…";
+      b.classList.add("opening");
+    });
+  }
+  btns.forEach(function (b) { b.addEventListener("click", keep); });
+  early.done = function () { btns.forEach(function (b) { b.removeEventListener("click", keep); }); };
+})();
+</script>
+
 <script type="module">
 import { esc, cm, partAt, needsOf, hotspotShown, fitCheck, finishSlug, finishIndexOf, finishPath, androidFile, sceneViewerIntent, chromeIntent } from "/site.js";
-import { loadCatalogue } from "/live.js";
+import { loadCatalogue, decisionsOn } from "/live.js";
 import { initRoom } from "/room.js";
 import { initOrganise } from "/organise.js";
 import { studioLight } from "/light.js";
@@ -854,7 +945,10 @@ const id = opened.toLowerCase();
 // on show: products.json's "hidden" flag, unless the team approved or declined the product in the admin (live.js).
 // ?preview=1 opens any product, on show or not, for staff to test it on their phones and headsets before it goes live.
 const PREVIEW = new URLSearchParams(location.search).get("preview") === "1";
-const catalogue = await loadCatalogue();
+// A page made for one product carries that product (make_pages.mjs), so nothing here waits for the whole list, 1.3 MB.
+// The list is read on any other address, for a preview, and once the team's decisions count (live.js).
+const own = !PREVIEW && !decisionsOn && window.s3dPage?.product;
+let catalogue = own ? { products: [own], isShown: (p) => !p.hidden } : await loadCatalogue();
 const open = (p) => PREVIEW || catalogue.isShown(p);
 const codeKey = (c) => String(c).toUpperCase().replace(/[^A-Z0-9]+/g, "");
 // the product (and colour) an id or a code names; a code is matched ignoring case and punctuation
@@ -867,14 +961,19 @@ const lookUp = (at) => {
   }
   return [null, -1];
 };
-let [product, codeFinish] = opened ? lookUp(opened) : [null, -1];
-// /p/<item code>/<colour>: the last part names the colour (an item code can hold a "/" itself, so the whole was tried first)
-if (!product && opened.includes("/")) {
-  const cut = opened.lastIndexOf("/"), colour = finishSlug(opened.slice(cut + 1));
-  [product, codeFinish] = lookUp(opened.slice(0, cut));
-  const named = product ? product.finishes.findIndex((f) => finishSlug(f.name) === colour) : -1;
-  if (named >= 0) codeFinish = named;
-}
+const find = () => {
+  let [p, i] = opened ? lookUp(opened) : [null, -1];
+  // /p/<item code>/<colour>: the last part names the colour (an item code can hold a "/" itself, so the whole was tried first)
+  if (!p && opened.includes("/")) {
+    const cut = opened.lastIndexOf("/"), colour = finishSlug(opened.slice(cut + 1));
+    [p, i] = lookUp(opened.slice(0, cut));
+    const named = p ? p.finishes.findIndex((f) => finishSlug(f.name) === colour) : -1;
+    if (named >= 0) i = named;
+  }
+  return [p, i];
+};
+let [product, codeFinish] = find();
+if (!product && own) { catalogue = await loadCatalogue(); [product, codeFinish] = find(); }
 if (PREVIEW) {
   const robots = document.createElement("meta");
   robots.name = "robots";
@@ -918,6 +1017,10 @@ let shareUrl = makeShareUrl();
 // made sure Quick Look's own copy was replaced by the files with the panel grain, v=4 (30 Oct)
 // by the files with the iPhone colour fixes, and v=5 (30 Oct) by the fridge with removable trays.
 const model = (url) => `${url}?v=7`;
+// An iPhone file's address carries the file's own hash when this page knows it (make_pages.mjs writes in each colour's
+// hash and size), so a changed file is never mixed up with an old copy. v=8: 28 Dec 2026, the same files a third the size.
+const usdzInfo = (file) => window.s3dPage?.usdz?.[file.replace(/^.*\//, "")] || null;
+const usdzUrl = (file) => `${file}?v=${usdzInfo(file)?.[0] || 8}`;
 
 // ── what this device can do ──
 const ua = navigator.userAgent;
@@ -932,8 +1035,9 @@ const relAR = (() => { const a = document.createElement("a"); return !!a.relList
 const arBrowser = /CriOS\/|EdgiOS\/|FxiOS\/|GSA\/|DuckDuckGo\//.test(ua) || !!window.__gCrWeb || !!window.__firefox__;
 const iosInApp = /\b(FBAN|FBAV|FBIOS|FB_IAB|Instagram|LinkedInApp|Line|Snapchat|musical_ly|BytedanceWebview)\b/.test(ua);
 const hasQuickLook = !iosInApp && (inWebView ? arBrowser : relAR);
-const xrSupport = async (mode) => { try { return !!(await navigator.xr?.isSessionSupported(mode)); } catch { return false; } };
-const [xrAR, xrVR] = await Promise.all([xrSupport("immersive-ar"), xrSupport("immersive-vr")]);
+// (asked for in the page's head; asked again here if that said no, for a browser that brings WebXR in later, as the App Clip does)
+const xrSupport = async (mode, i) => { try { return !!(await window.s3dXR?.[i]) || !!(await navigator.xr?.isSessionSupported(mode)); } catch { return false; } };
+const [xrAR, xrVR] = await Promise.all([xrSupport("immersive-ar", 0), xrSupport("immersive-vr", 1)]);
 const isHeadset = /OculusBrowser|Quest|Pico|Wolvic/i.test(ua);
 // Vision Pro's Safari looks like a Mac, but has both Apple's AR view and WebXR
 const isVisionPro = hasQuickLook && xrVR && !/iPhone|iPod/.test(ua);
@@ -950,6 +1054,7 @@ const androidInApp = isAndroid && (/; wv\)/.test(ua) || /\b(FBAN|FBAV|FB_IAB|FB4
 // Google's own Chrome, not a browser built on it (Samsung Internet, the default on Samsung phones, and Edge, Opera, Mi,
 // Vivo, Oppo...). Those can't run WebXR AR, so AR there is Google's Scene Viewer, where doors can't open; Chrome on the
 // same phone can, so they are offered Chrome first (guide below)
+const canSceneViewer = isAndroid && !/Firefox/i.test(ua); // Google's Scene Viewer: any phone with the Google app
 const androidChrome = isAndroid && /Chrome\/\d/.test(ua) && !/SamsungBrowser|EdgA|OPR\/|YaBrowser|UCBrowser|MiuiBrowser|HeyTapBrowser|VivoBrowser|OppoBrowser|DuckDuckGo|Firefox|; wv\)/.test(ua);
 // ?embed shows the viewer alone, for a box on a retailer's product page. AR from inside another
 // site's frame is not dependable on every phone, so its button opens the full page in a new tab.
@@ -1018,14 +1123,19 @@ if (onWall) { mv.maxCameraOrbit = "100deg 157.5deg 300%"; document.querySelector
 // The light web file (models/web, made by pipeline/scripts/make_web.mjs; modelload.js): fetched so a stalled transfer
 // is picked up again on a new connection, and handed to model-viewer, the room view and the headsets as one blob.
 // A product that has none yet, or a browser that can't read it, gets the full GLB.
-let modelSrc = model(product.glb), lightSrc = null;
+let modelSrc = model(product.glb), lightSrc = null, modelPct = 0;
 const loadModel = async () => {
   const S3 = window.s3dModel;
   try {
     const info = await S3.resolve(product, "web");
     if (info.light && new URLSearchParams(location.search).get("model") !== "full") { // (?model=full: the full GLB, to compare)
       const bar = $("progress").querySelector("i");
-      lightSrc = await S3.blobUrl(info.url, { bytes: info.bytes, onProgress: (n, total) => { if (total) bar.style.width = `${Math.min(92, Math.round((100 * n) / total))}%`; } });
+      lightSrc = await S3.blobUrl(info.url, { bytes: info.bytes, priority: "low", onProgress: (n, total) => {
+        if (!total) return;
+        modelPct = Math.min(99, Math.round((100 * n) / total));
+        bar.style.width = `${Math.min(92, modelPct)}%`;
+        if (pin.mode === "wait") pinUI(); // the camera is already open and waiting for it
+      } });
       modelSrc = lightSrc;
       S3.useDecoder(await customElements.whenDefined("model-viewer"));
     }
@@ -1158,6 +1268,7 @@ function chooseFinish(i) {
   history.replaceState(history.state, "", u.pathname + u.search + u.hash);
   shareUrl = makeShareUrl();
   renderShare();
+  usdzAhead(500); // on an iPhone, this colour's own file
 }
 renderSwatches();
 
@@ -1351,7 +1462,7 @@ mv.addEventListener("variant-applied", sharpen);
 // the studio light turns with the camera, and the key light's shadow with it (light.js); set up once, at the opening view
 let lit = false;
 onLoad(() => { if (!lit) { lit = true; requestAnimationFrame(() => studioLight(mv, { wall: onWall })); } });
-onLoad(() => {
+function setHome() {
   // the same limits model-viewer itself uses: 2.2 x the bounding sphere, up to 300% of the start distance
   const d = mv.getDimensions();
   minRadius = 2.2 * Math.hypot(d.x, d.y, d.z) / 2;
@@ -1362,7 +1473,8 @@ onLoad(() => {
     maxRadius = o.radius * 300 / parseFloat(orbit().split(" ")[2]);
     home = { span: o.radius * Math.tan(rad(baseFov) / 2), target: { x: t.x, y: t.y, z: t.z } };
   });
-});
+}
+onLoad(setHome);
 function readGoal() {
   // keep adding to our own goal while a gesture runs; start again from where the camera is after a pause
   if (!goal || performance.now() - goalAt > 250) {
@@ -1942,24 +2054,67 @@ const qlFree = new URLSearchParams(location.search).get("ql") === "free" && !onW
 // The link Quick Look gets: this colour's file, at real size (no pinch to resize), the banner along the bottom (Apple
 // wants it over https: the public site's copy), and the page its Share button sends: this colour's public address,
 // never a test or Vercel one, with at most one query parameter (Safari cuts the rest, model-viewer issue 4570).
-function quickLookHref(i = finishIndex) {
-  const f = product.finishes[i];
+const usdzOf = (i) => { const f = product.finishes[i].usdz; return usdzUrl(qlFree ? f.replace(/\.usdz$/, "-free.usdz") : f); };
+function quickLookHref(i = finishIndex, file = usdzOf(i)) {
   const page = new URL(addressFor(i).pathname, PUBLIC_ORIGIN);
   const q = addressFor(i).searchParams, keep = q.get("finish") ? "finish" : q.get("preview") ? "preview" : null;
   if (keep) page.searchParams.set(keep, q.get(keep));
-  return `${model(qlFree ? f.usdz.replace(/\.usdz$/, "-free.usdz") : f.usdz)}#allowsContentScaling=0` +
+  return `${file}#allowsContentScaling=0` +
     `&custom=${PUBLIC_ORIGIN}/banners/${product.id}&customHeight=small` +
     `&canonicalWebPageURL=${encodeURIComponent(page.href)}`;
 }
-function openQuickLook() {
+function quickLook(i, file) {
   const a = document.createElement("a");
   a.rel = "ar";
-  a.href = quickLookHref();
+  a.href = quickLookHref(i, file);
+  if (file) a.download = `${product.id}.usdz`; // a blob: address has no name of its own
+  a.dataset.usdz = usdzOf(i); // which file it is, for the browser tests: a blob: address doesn't say
   a.appendChild(document.createElement("img"));
   a.style.display = "none";
   document.body.appendChild(a);
-  a.click();
+  a.click(); // once only: Safari counts a second one while its view is opening against the page
   setTimeout(() => a.remove(), 1000);
+}
+// The iPhone's file, fetched by the page. Left to itself, Quick Look asks for its file on one connection and shows only
+// a spinner: the same 7 MB came in 3 s or in over 90 s, by luck (28 Dec 2026), so some products seemed to open and
+// others not. In Safari the page fetches it instead, in several pieces at once (modelload.js): ahead of need, as soon as
+// the 3D view is up and again for each colour picked, or at the tap, with its progress on the button. Quick Look is then
+// handed the finished file (a blob: address, as model-viewer does with the iPhone files it makes itself). Chrome, Edge,
+// Firefox and Google's app on iPhone open Quick Look themselves and need the plain address, and so does Safari should
+// the download fail. ?ql=direct gives every browser the plain address, to compare.
+const fetchesUsdz = hasQuickLook && relAR && !inWebView && !isVisionPro && !!window.s3dModel && new URLSearchParams(location.search).get("ql") !== "direct";
+const usdzBlobs = new Map(); // a file's address → its blob: address, once it is in
+function fetchUsdz(i, opts) {
+  const at = usdzOf(i);
+  return window.s3dModel.blobUrl(at, { bytes: usdzInfo(at.replace(/\?.*$/, ""))?.[1] || 0, ...opts }).then((blob) => { usdzBlobs.set(at, blob); return blob; });
+}
+let usdzSoon = null;
+function usdzAhead(ms) {
+  if (!fetchesUsdz) return;
+  clearTimeout(usdzSoon);
+  usdzSoon = setTimeout(() => fetchUsdz(finishIndex, { priority: "low" }).catch(() => {}), ms);
+}
+onLoad(() => usdzAhead(300));
+// what the AR button says while AR is on its way (null: its own words again)
+function opening(text) {
+  for (const b of [$("btnAR"), $("embedOpen")]) {
+    const t = b.querySelector("span");
+    b.dataset.label ||= t.textContent;
+    t.textContent = text || b.dataset.label;
+    b.classList.toggle("opening", !!text);
+  }
+}
+let qlWaiting = false;
+async function openQuickLook() {
+  const i = finishIndex, blob = usdzBlobs.get(usdzOf(i));
+  if (!fetchesUsdz) return quickLook(i);
+  if (blob) return quickLook(i, blob);
+  if (qlWaiting) return; // already on its way, and the button says so
+  qlWaiting = true;
+  opening("Opening AR…");
+  try { quickLook(i, await fetchUsdz(i, { priority: "high", onProgress: (n, total) => { if (qlWaiting && total) opening(`Opening AR… ${Math.min(99, Math.round((100 * n) / total))}%`); } })); }
+  catch (err) { console.warn("iPhone file", err); quickLook(i); } // Safari fetches it itself, as it always did
+  finally { qlWaiting = false; opening(null); }
 }
 // Meta Quest and other headsets: our own WebXR scene, with point-and-press doors.
 let xrModule = null;
@@ -1989,25 +2144,78 @@ async function openHeadset(mode) {
   }
 }
 function launchAR() {
-  const arKind = iosXR ? "ios-xr" : ["ios", "visionos", "quest"].includes(platform) ? platform : platform === "android" && mv.canActivateAR ? "android" : null;
+  const arKind = iosXR ? "ios-xr" : ["ios", "visionos", "quest", "android"].includes(platform) ? platform : null;
   if (arKind) track("AR", arKind);
-  // an iPhone with camera AR in the page (Needle's App Clip, or Safari once Apple ships it): the same point-and-place
-  // as Android. model-viewer's own fallback opens Google's AR view, which an iPhone hasn't got, so it is pointed at Quick Look
-  if (iosXR && mv.canActivateAR) { hookFallback(hasQuickLook ? openQuickLook : () => toast("AR couldn’t start here. Open this page in Safari.")); return mv.activateAR(); }
+  // an iPhone with camera AR in the page (Needle's App Clip, or Safari once Apple ships it): the same point-and-place as Android
+  if (iosXR) return openCamera();
   if (appClipTest && hasQuickLook && platform === "ios") return openAppClip();
   if (platform === "ios" || platform === "visionos") return openQuickLook();
   if (platform === "quest") return openHeadset("ar");
-  if (platform === "android" && mv.canActivateAR && !xrAR) return openSceneViewer();
-  if (platform === "android" && mv.canActivateAR) { hookSceneViewer(); return mv.activateAR(); }
+  if (platform === "android" && xrAR) return openCamera();
+  if (platform === "android" && canSceneViewer) return openSceneViewer();
   toast("AR isn’t available in this browser. Try Chrome on Android or Safari on iPhone.");
+}
+
+// ── Android: the camera opens at the tap ──
+// model-viewer's own activateAR() waits for the 3D file before it asks for the camera. Chrome allows that only within
+// about 5 s of a tap, so on a slow line it was refused, and model-viewer then gave up camera AR until the page was loaded
+// again and sent every tap to Google's viewer, where there is no dot and no Place here (28 Dec 2026). Here the camera is
+// asked for at once. If the file is still coming, its progress shows over the camera view while the phone looks for the
+// floor, and the outline appears the moment it is in (the "wait" step of the pin, below). A start that fails says why
+// and can be tried again; it never changes how the next tap works.
+let entering = false;
+// While the camera is on, a phone may stop the page's own animation frames (the WebXR spec allows it), and model-viewer
+// says a file has loaded from inside one: a product still on its way would never have appeared. So for that time each
+// page frame asked for has a timer behind it.
+let ownFrames = null;
+function framesInCamera(on) {
+  if (on === !!ownFrames) return;
+  if (!on) { [window.requestAnimationFrame, window.cancelAnimationFrame] = ownFrames; ownFrames = null; return; }
+  const [ask, cancel] = (ownFrames = [window.requestAnimationFrame, window.cancelAnimationFrame]), late = new Map();
+  window.requestAnimationFrame = (fn) => {
+    const run = (t) => { if (late.has(id)) { clearTimeout(late.get(id)); late.delete(id); fn(t); } };
+    const id = ask.call(window, run);
+    late.set(id, setTimeout(() => { cancel.call(window, id); run(performance.now()); }, 120));
+    return id;
+  };
+  window.cancelAnimationFrame = (id) => { clearTimeout(late.get(id)); late.delete(id); cancel.call(window, id); };
+}
+async function openCamera() {
+  const R = hookAR(), scene = mv[symbolOf(mv, "scene")];
+  if (!R || !scene) { hookFallback(iosXR && hasQuickLook ? openQuickLook : openSceneViewer); return mv.activateAR(); }
+  if (entering || R.isPresenting) return;
+  if (navigator.userActivation && !navigator.userActivation.isActive) return askForTap();
+  entering = true;
+  opening("Opening AR…");
+  R.placeOnWall = onWall;
+  framesInCamera(true);
+  try { await R.present(scene, true); }
+  catch (err) {
+    console.warn("the camera view didn't open:", err?.name, err?.message);
+    try { await R.stopPresenting(); } catch {}
+    framesInCamera(false);
+    cameraRefused(err);
+  }
+  finally { entering = false; opening(null); }
+}
+// a phone opens its camera only for a tap made in the last few seconds; this one came before the page was ready
+const askForTap = () => showARPrompt(`${product.brand} ${product.shortName}`, "It’s ready. Tap once more and the camera opens.", "View in AR", onARButton);
+function cameraRefused(err) {
+  if (err?.name === "SecurityError" || /user activation|user gesture/i.test(err?.message || "")) return askForTap();
+  if (iosXR) return hasQuickLook ? openQuickLook() : toast("AR couldn’t start here. Open this page in Safari.");
+  const blocked = err?.name === "NotAllowedError" || /denied|permission/i.test(err?.message || "");
+  showARPrompt("The camera view didn’t open", blocked
+    ? "This site isn’t allowed to use the camera. Tap the icon to the left of the address, open Permissions, allow Camera and Augmented reality, then try again."
+    : "If the phone asks to use the camera, or to update Google Play Services for AR, allow it. Close other apps that use the camera, then try again.",
+    "Try again", onARButton, canSceneViewer ? ["Open it in Google’s AR view", openSceneViewer] : null);
 }
 
 // ── Android without WebXR AR: Google's Scene Viewer ──
 // It gets one file address and nothing else: model-viewer would give it the product's GLB, in its first colour.
 // Each colour has its own file instead (androidFile, made by make_android.mjs, checked by the gate's
 // android-sceneviewer check), opened at real size and on the wall for a wall unit (sceneViewerIntent in site.js).
-// Doors can't open there; the product stands closed. When WebXR fails to start, model-viewer 4.0.0 falls back to
-// Scene Viewer through its own openSceneViewer, so that is pointed here too.
+// Doors can't open there; the product stands closed. Should model-viewer's own way into AR ever run (its inner parts
+// missing, see hookAR), it falls back to Scene Viewer through its own openSceneViewer, so that is pointed here too.
 const SV_FAILED = "#no-ar";
 function sceneViewerLink() {
   const here = new URL(location.href);
@@ -2039,7 +2247,6 @@ addEventListener("hashchange", () => {
   history.back();
   toast("Android’s AR view isn’t on this phone. Install or update the Google app and Google Play Services for AR from the Play Store.");
 });
-function hookSceneViewer() { hookFallback(openSceneViewer); }
 function hookFallback(fn) {
   const sym = symbolOf(mv, "openSceneViewer");
   if (sym && mv[sym] !== fn) mv[sym] = fn;
@@ -2077,19 +2284,17 @@ mv.addEventListener("ar-status", (e) => {
   if (s === "session-started") {
     placedOnce = false;
     roomLight();
-    if (onWall) wallHold();
-    if (!startPin()) arStatus(onWall ? "Point at the wall and move your phone slowly" : "Point at the floor and move your phone slowly");
+    beginPin();
   }
   if (s === "object-placed" && pin.mode === "placed") arStatus(`It stays on this spot, at real size.${parts.length ? `\n${product.arTip}` : ""}`, 6500);
   // on a wall a finger slides it along the wall, and two fingers don't turn it (model-viewer keeps it square to the wall)
   else if (s === "object-placed" && !placedOnce) { placedOnce = true; const how = onWall ? "Drag it along the wall to move it" : "Drag it to move · Twist two fingers to turn"; arStatus(parts.length ? `${product.arTip}\n${how}` : how, 6500); }
-  if (s === "not-presenting" || s === "failed") stopPin();
-  if (s === "failed") toast(iosXR ? "AR couldn’t start here. Close it and open this page in Safari." : "AR couldn’t start on this phone. Try Chrome with Google Play Services for AR.");
+  if (s === "not-presenting" || s === "failed") { stopPin(); framesInCamera(false); reframe(); }
 });
 mv.addEventListener("ar-tracking", (e) => {
   if (!arActive) return;
   if (e.detail.status === "not-tracking") arStatus("Move your phone slowly so it can see the room");
-  else if (pin.mode === "aim") pinUI();
+  else if (pin.mode === "aim" || pin.mode === "wait") pinUI();
   else if (placedOnce || pin.mode === "placed") arStatus("");
 });
 
@@ -2101,10 +2306,18 @@ mv.addEventListener("ar-tracking", (e) => {
 // (or a tap) puts it on that spot, facing the phone or flat against the wall, and after that one finger can't
 // slide it or spin it away; on the floor a two-finger twist still turns it where it stands. Move to another
 // spot starts again.
+// It can always be placed. The phone finds the floor by its texture, so on a plain or shiny floor it may find nothing for a
+// long time, and Place here stayed dark. Once a floor has been seen anywhere, the outline follows the dot across that
+// whole level; if none has been seen for FLOOR_MS, it follows the dot at the height a phone is usually held, says it is an
+// estimate, and settles onto the real floor, along the line that was pointed, when the phone finds it. A plain wall can't
+// be guessed (its distance sets how big the unit looks), so it is marked: the dot on the line where the wall meets the
+// floor gives the distance, and the outline then follows the dot up that wall.
 // This reaches into model-viewer 4.0.0's AR renderer (the version is pinned at the top). If those
 // parts are ever missing, model-viewer's own placement runs instead.
 const symbolOf = (o, name) => { for (; o; o = Object.getPrototypeOf(o)) { const s = Object.getOwnPropertySymbols(o).find((x) => x.description === name); if (s) return s; } };
-const pin = { R: null, mode: "off", src: null, seen: -Infinity, ready: false, spot: null, placedAt: 0 };
+const pin = { R: null, mode: "off", src: null, seen: -Infinity, ready: false, spot: null, placedAt: 0, since: 0, kind: "", level: null, guess: null, wall: null, foot: null, line: null, loose: false };
+const FLOOR_MS = 4000, WALL_MS = 6000, HELD_AT = 1.35; // ms before an estimate; metres above the floor a phone is held
+const things = { Refrigerator: "fridge", "Washing machine": "washing machine", "Air conditioner": "AC", Dishwasher: "dishwasher" }[product.category] || "product";
 function hookAR() {
   if (pin.R) return pin.R;
   const R = mv[symbolOf(mv, "renderer")]?.arRenderer;
@@ -2120,7 +2333,7 @@ function hookAR() {
 // dark grey and the trim black (a third as bright in the AR stand-in). The product keeps the 3D view's studio light
 // until the room's reflections have arrived, then takes the room's light whole.
 function roomLight() {
-  const R = hookAR(), xl = R?.xrLight, scene = R?.presentedScene, studio = scene?.environment;
+  const R = hookAR(), xl = R?.xrLight, scene = R?.presentedScene;
   if (!xl || !scene) return;
   xl.addEventListener("estimationstart", () => {
     const env = xl.environment;
@@ -2129,7 +2342,7 @@ function roomLight() {
     for (let o = Object.getPrototypeOf(env); o && !d; o = Object.getPrototypeOf(o)) d = Object.getOwnPropertyDescriptor(o, "needsPMREMUpdate");
     if (!d?.set) return;
     scene.remove(xl);
-    scene.environment = studio;
+    scene.environment = studioEnv(); // (still on its way when the camera opened before the 3D file: beginPin sets it then)
     Object.defineProperty(env, "needsPMREMUpdate", { configurable: true, get: () => d.get?.call(env), set(v) {
       d.set.call(env, v);
       if (v && R.presentedScene === scene && xl === R.xrLight) { scene.add(xl); scene.environment = env; }
@@ -2138,68 +2351,161 @@ function roomLight() {
 }
 // A unit on the wall is aimed and placed like a floor product (startPin), with two fixes from model-viewer's own wall
 // placement, which also runs if the pin can't. It hangs by the middle of its back where the
-// phone points, not by whatever spot the 3D view was zoomed in on (34 cm off for an AC zoomed onto its side). And a
-// touch doesn't move it: model-viewer adds its outline's 1 mm offset to the height at the end of every touch, so each
+// phone points, not by whatever spot the 3D view was zoomed in on (34 cm off for an AC zoomed onto its side: centre()).
+// And a touch doesn't move it: model-viewer adds its outline's 1 mm offset to the height at the end of every touch, so each
 // tap on a louvre dropped the unit 1 mm down the wall; and a touch starts a drag from the plane the finger meets, which
 // sat 1 mm behind the unit's back, so the first tap pulled it 1 mm off the wall. The plane now lies on its back.
+const studioEnv = () => mv[symbolOf(mv, "currentEnvironmentMap")] || null;
 function wallHold() {
   const R = hookAR(), scene = R?.presentedScene, box = R?.placementBox;
   if (!scene?.model || !box) return;
-  const c = mv.getBoundingBoxCenter();
-  scene.setTarget(c.x, c.y, c.z);
   Object.defineProperty(box, "offsetHeight", { get: () => 0, set() {}, configurable: true });
   if (box.hitPlane) box.hitPlane.position.z = 0.001;
+}
+// In the camera view: the outline is the product's own, so aiming starts when the 3D file is in; until then the view says
+// how far it has got and the phone already looks for the floor. (model-viewer builds its outline box in its own "load"
+// listener, which runs after this page's: hence the timer.)
+let modelIn = false;
+onLoad(() => { modelIn = true; if (pin.mode === "wait") setTimeout(beginPin, 0); });
+function beginPin() {
+  const R = hookAR(), scene = R?.presentedScene;
+  if (!scene) return;
+  if (!modelIn || !scene.model) { pin.mode = "wait"; findSurfaces(); return pinUI(); }
+  scene.environment ||= studioEnv(); // model-viewer sets no light while the camera is on
+  if (pin.mode === "wait") cameInAR = true;
+  centre();
+  if (onWall) wallHold();
+  if (!startPin()) { pin.mode = "off"; arStatus(onWall ? "Point at the wall and move your phone slowly" : "Point at the floor and move your phone slowly"); }
+}
+// A product that came in while the camera was on was framed for the camera view, not for this page: back here it showed
+// at half its size. So the page's own view of it is worked out again, once.
+let cameInAR = false;
+async function reframe() {
+  if (!cameInAR) return;
+  cameInAR = false;
+  mv.cameraOrbit = orbit();
+  mv.cameraTarget = mv.fieldOfView = "auto";
+  await mv.updateFraming();
+  mv.jumpCameraToGoal();
+  baseRadius = mv.getCameraOrbit().radius;
+  setHome();
+}
+// what the phone finds straight out of the middle of the screen
+function findSurfaces() {
+  const R = pin.R, session = R.currentSession;
+  if (!session || pin.src || pin.asked === session) return;
+  pin.asked = session;
+  session.requestReferenceSpace("viewer")
+    .then((space) => session.requestHitTestSource({ space }))
+    .then((src) => { if (R.currentSession === session) pin.src = src; else src.cancel(); })
+    .catch((err) => console.warn("AR hit test", err));
+}
+// It stands by the middle of its footprint (or hangs by the middle of its back), not by whatever spot the 3D view was
+// zoomed in on. model-viewer takes that point down to its feet (or back to the wall) on the first camera frame with a
+// product in it; when the product came in with the camera already on, that frame has been, and without asking again a
+// fridge stood 86 cm too low, half sunk in the floor.
+function centre() {
+  const R = pin.R, scene = R.presentedScene, c = mv.getBoundingBoxCenter();
+  scene.setTarget(c.x, c.y, c.z);
+  if (R.initialized) R.updateTarget();
+  scene.jumpToGoal?.(); // there at once, no glide
 }
 function startPin() {
   const R = hookAR(), scene = R?.presentedScene, session = R?.currentSession;
   if (!scene?.model || !R.placementBox || !session) return false;
-  // stand it by the middle of its footprint, not by whatever spot the 3D view was zoomed in on
-  const c = mv.getBoundingBoxCenter();
-  scene.setTarget(c.x, c.y, c.z);
-  pin.src = null;
-  session.requestReferenceSpace("viewer")
-    .then((space) => session.requestHitTestSource({ space })) // straight out of the middle of the screen
-    .then((src) => { if (R.currentSession === session) pin.src = src; else src.cancel(); })
-    .catch((err) => console.warn("AR hit test", err));
+  findSurfaces();
   aim();
   return true;
 }
 function aim() {
   const R = pin.R, scene = R.presentedScene;
-  pin.mode = "aim"; pin.seen = -Infinity; pin.ready = false;
+  pin.mode = "aim"; pin.seen = -Infinity; pin.ready = false; pin.kind = ""; pin.since = performance.now(); pin.loose = false;
   scene.model.visible = false; // only its footprint shows until it's placed
   scene.setShadowIntensity(0.01);
   pinUI();
 }
+// the line out of the middle of the screen, and where it meets a level floor or a standing wall ({ x, z, yaw }: a point on
+// it and the way it faces); null when it points away from it, or too far off to mean anything
+function pointing() {
+  const e = pin.R.presentedScene.getCamera().matrixWorld.elements;
+  return { o: [e[12], e[13], e[14]], d: [-e[8], -e[9], -e[10]] };
+}
+const along = ({ o, d }, t, far) => (t > 0 && t * Math.hypot(d[0], d[2]) <= far ? o.map((v, k) => v + d[k] * t) : null);
+const onLevel = (line, y) => along(line, (y - line.o[1]) / line.d[1], 6);
+function onStanding(line, w) {
+  const nx = Math.sin(w.yaw), nz = Math.cos(w.yaw), k = line.d[0] * nx + line.d[2] * nz;
+  return k < -0.05 ? along(line, ((w.x - line.o[0]) * nx + (w.z - line.o[2]) * nz) / k, 8) : null;
+}
+// what the phone itself has found where the dot points: a spot on the floor (or, for a unit that hangs, on the wall)
+function found(frame) {
+  const R = pin.R, space = R.threeRenderer.xr.getReferenceSpace();
+  let p = null;
+  // getHitPoint keeps floor hits for a floor product and wall hits for a wall unit; for a wall unit it also turns
+  // it square to the wall, even for a floor hit it then throws away, so that turn is undone for those
+  for (const h of pin.src ? frame.getHitTestResults(pin.src) : []) {
+    const yaw = R.goalYaw;
+    if ((p = R.getHitPoint(h))) break;
+    R.goalYaw = yaw;
+    const m = onWall && h.getPose(space)?.transform.matrix;
+    if (m && m[5] > 0.75) pin.level = m[13]; // the floor below the wall
+  }
+  if (p && !onWall) pin.level = p.y;
+  if (p && onWall) pin.wall = { x: p.x, z: p.z, yaw: R.goalYaw };
+  return p;
+}
 function aimFrame(frame) {
-  const R = pin.R, box = R.placementBox;
+  const R = pin.R, box = R.placementBox, scene = R.presentedScene;
+  if (pin.mode === "wait") { if (scene.model) scene.model.visible = false; return; }
   if (pin.mode === "placed") { // hold it on its spot, whatever a touch does (model-viewer lowers it 1 mm per touch)
+    if (pin.loose) settle(frame);
     R.goalPosition.copy(pin.spot);
     box.show = false; // a touch would show the outline, which says "drag me"
     return;
   }
   R.placementComplete = true; // keeps model-viewer from hiding the outline or turning on the shadow by itself
-  // getHitPoint keeps floor hits for a floor product and wall hits for a wall unit; for a wall unit it also turns
-  // it square to the wall, even for a floor hit it then throws away, so that turn is undone for those
-  let p = null;
-  for (const h of pin.src ? frame.getHitTestResults(pin.src) : []) {
-    const yaw = R.goalYaw;
-    if ((p = R.getHitPoint(h))) break;
-    R.goalYaw = yaw;
+  const now = performance.now(), line = pointing();
+  let p = found(frame), kind = "";
+  if (p) { p = [p.x, p.y, p.z]; pin.seen = now; kind = "found"; }
+  else if (onWall) {
+    if (pin.wall && (p = onStanding(line, pin.wall))) { R.goalYaw = pin.wall.yaw; kind = pin.wall.marked ? "marked" : "found"; }
+    else if (!pin.wall && now - pin.since > WALL_MS) {
+      pin.foot = onLevel(line, pin.level ?? (pin.guess ??= line.o[1] - HELD_AT));
+      kind = pin.foot ? "foot" : "mark";
+    }
+  } else if (pin.level != null || now - pin.since > FLOOR_MS) {
+    p = onLevel(line, pin.level ?? (pin.guess ??= line.o[1] - HELD_AT));
+    if (p) kind = pin.level != null ? "found" : "guess";
   }
   if (p) {
-    const cam = R.presentedScene.getCamera().position;
-    R.goalPosition.copy(p);
-    if (!onWall) R.goalYaw = Math.atan2(cam.x - p.x, cam.z - p.z); // front towards the phone
-    pin.seen = performance.now();
-  }
-  const ready = performance.now() - pin.seen < 700; // ride out a dropped frame or two
-  box.show = ready;
-  if (ready !== pin.ready) { pin.ready = ready; pinUI(); }
+    R.goalPosition.set(p[0], p[1], p[2]);
+    if (!onWall) R.goalYaw = Math.atan2(line.o[0] - p[0], line.o[2] - p[2]); // front towards the phone
+    pin.line = line;
+  } else if (!kind && pin.kind && now - pin.seen < 700) kind = pin.kind; // ride out a dropped frame or two
+  const ready = !!kind && kind !== "mark";
+  box.show = ready && kind !== "foot";
+  if (ready !== pin.ready || kind !== pin.kind) { pin.ready = ready; pin.kind = kind; pinUI(); }
+}
+// placed on an estimate: when the phone finds the real floor or wall, it settles onto it where it was pointed
+function settle(frame) {
+  const R = pin.R, yaw = R.goalYaw, p = found(frame);
+  if (!p) return;
+  const w = pin.wall, turn = onWall ? Math.abs(Math.atan2(Math.sin(w.yaw - yaw), Math.cos(w.yaw - yaw))) : 0;
+  const q = onWall ? onStanding(pin.line, w) : onLevel(pin.line, p.y);
+  // not a table top, nor the wall round the corner
+  const near = q && Math.hypot(q[0] - pin.spot.x, q[1] - pin.spot.y, q[2] - pin.spot.z) < 1.5 && (onWall ? turn < 0.5 : Math.abs(q[1] - pin.spot.y) < 0.5);
+  if (!near) { R.goalYaw = yaw; return; }
+  pin.spot.set(q[0], q[1], q[2]);
+  pin.loose = false;
 }
 function placeHere() {
   const R = pin.R, scene = R?.presentedScene;
   if (pin.mode !== "aim" || !pin.ready || !scene) return;
+  if (pin.kind === "foot") { // the wall is where its foot was pointed at, square to the phone
+    const f = pin.foot, o = pointing().o;
+    pin.wall = { x: f[0], z: f[2], yaw: Math.atan2(o[0] - f[0], o[2] - f[2]), marked: true };
+    return;
+  }
+  pin.loose = pin.kind === "guess" || pin.kind === "marked";
   pin.spot = R.goalPosition.clone();
   scene.pivot.position.copy(pin.spot); // straight onto the spot, no glide
   // the whole turn, not only its y angle: after a turn past 90 degrees three.js keeps the pivot's angles as
@@ -2216,16 +2522,26 @@ function placeHere() {
   R.dispatchEvent({ type: "status", status: "object-placed" });
 }
 function stopPin() {
-  pin.mode = "off"; pin.src = null; pin.ready = false;
+  Object.assign(pin, { mode: "off", src: null, asked: null, ready: false, kind: "", level: null, guess: null, wall: null, foot: null, line: null, loose: false });
   const scene = mv[symbolOf(mv, "scene")];
   if (scene?.model) scene.model.visible = true;
   pinUI();
 }
+const PIN_SAYS = {
+  "": onWall ? "Point the dot at the wall where it should hang.\nMove the phone slowly." : "Point the dot at the floor where it should stand.\nMove the phone slowly.",
+  found: `The outline is its real size on the ${onWall ? "wall" : "floor"}.\nTap Place here.`,
+  guess: "This floor is hard for the phone to see, so the outline is an estimate.\nTap Place here; it settles on the floor when the phone finds it.",
+  mark: "This wall is hard for the phone to see.\nPoint the dot down, where the wall meets the floor.",
+  foot: "Stand straight in front of the wall. Put the dot on the line where it meets the floor, then tap Mark the wall.",
+  marked: "Now point the dot up at the spot. The outline is its real size on the wall.\nTap Place here.",
+};
 function pinUI() {
-  $("arUi").classList.toggle("aiming", pin.mode === "aim");
+  $("arUi").classList.toggle("aiming", pin.mode === "aim" || pin.mode === "wait");
   $("arUi").classList.toggle("placed", pin.mode === "placed");
-  $("arPlace").disabled = !pin.ready;
-  if (pin.mode === "aim") arStatus(pin.ready ? `The outline is its real size on the ${onWall ? "wall" : "floor"}.\nTap Place here.` : onWall ? "Point the dot at the wall where it should hang.\nMove the phone slowly." : "Point the dot at the floor where it should stand.\nMove the phone slowly.");
+  $("arPlace").disabled = pin.mode !== "aim" || !pin.ready;
+  $("arPlace").textContent = pin.kind === "foot" || pin.kind === "mark" ? "Mark the wall" : "Place here";
+  if (pin.mode === "wait") arStatus(`Bringing in the ${things}${modelPct ? ` ${modelPct}%` : ""}…\nPoint the phone at the ${onWall ? "wall" : "floor"} and move it slowly.`);
+  if (pin.mode === "aim") arStatus(PIN_SAYS[pin.kind]);
 }
 $("arPlace").addEventListener("click", placeHere);
 $("arMove").addEventListener("click", () => pin.mode === "placed" && aim());
@@ -2282,19 +2598,19 @@ function guide() {
     };
     // Another Android browser (Samsung Internet, Edge, Opera...) without WebXR: Chrome on the same phone opens the doors in
     // AR, Scene Viewer can't, so Chrome comes first and Scene Viewer is the quick view, saying its doors stay shut
-    case "android": return mv.canActivateAR && !xrAR && !androidChrome && parts.length ? {
-      title: "Open in Chrome to open the doors in AR", sub: name,
+    case "android": return canSceneViewer && !xrAR && !androidChrome ? {
+      title: parts.length ? "Open in Chrome to open the doors in AR" : "Open in Chrome to place it in AR", sub: name,
       steps: [
         step(1, "Tap Open in Chrome", "This page opens in Chrome on this phone"),
         step(2, "Tap View in AR there", `It stands at real size in your room: ${size}`),
-        step(3, "Open it like the real one", product.arTip),
+        parts.length ? step(3, "Open it like the real one", product.arTip) : step(3, "Walk up to it", "Look at it from every side"),
       ],
-      note: "This browser can only show it closed. Quick view here places it at real size, but its doors and drawers stay shut: open them on this page instead.",
-      chrome: true, go: "Quick view here, doors shut", goAlt: true,
+      note: `This browser can’t open the camera view with the dot and Place here. Quick view here opens Google’s own view at real size${parts.length ? ", but its doors and drawers stay shut: open them on this page instead" : ""}.`,
+      chrome: true, go: parts.length ? "Quick view here, doors shut" : "Quick view here", goAlt: true,
     }
     // Google's Scene Viewer (no WebXR here): it finds the floor or wall by itself, one finger moves it, two turn it,
     // and the size is locked; no Place here button and no doors
-    : mv.canActivateAR && !xrAR ? {
+    : canSceneViewer && !xrAR ? {
       title: "Place it at real size", sub: name,
       steps: onWall ? [
         step(1, "Point at the wall where it would hang", "Move the phone slowly until it appears on the wall"),
@@ -2307,7 +2623,7 @@ function guide() {
       ],
       note: `${parts.length ? "In this view it stays closed: open the doors here on the page. " : ""}If it shows on a white background instead of your room, tap “View in your space”. If that button isn’t there, this phone needs Google Play Services for AR from the Play Store.`,
       go: onWall ? "Open on your wall" : "Open in your room",
-    } : mv.canActivateAR ? {
+    } : xrAR ? {
       title: "Place it at real size", sub: name,
       steps: onWall ? [
         step(1, "Point the dot at the spot on the wall", "Move the phone slowly until its outline appears"),
@@ -2346,11 +2662,11 @@ function guide() {
   }
 }
 // iPhone and iPad in-app browsers: hand the page to Safari, where AR works; still here after a moment, say how
-function openInSafari() {
-  const url = shareUrl.replace(/^https?:\/\//, "x-safari-https://");
+function openInSafari(to) {
+  const url = (typeof to === "string" ? to : shareUrl).replace(/^https?:\/\//, "x-safari-https://");
   window.__safariLink = url; // what the browser tests read
   const shown = Date.now();
-  setTimeout(() => { if (!document.hidden && Date.now() - shown < 9000) toast("Safari didn’t open. Tap ••• and choose Open in Safari, or copy the link."); }, 3000);
+  if (typeof to !== "string") setTimeout(() => { if (!document.hidden && Date.now() - shown < 9000) toast("Safari didn’t open. Tap ••• and choose Open in Safari, or copy the link."); }, 3000);
   const a = document.createElement("a");
   a.href = url;
   a.click();
@@ -2416,8 +2732,8 @@ function openForAR() {
 // View in AR it should start", Connect too). Safari opens a rel="ar" link from inside a frame (WebKit bug 284100: only a
 // link sending the top page to the file fails). Should nothing open (Safari's view didn't take the screen within 3 s),
 // the card offers the product on its own page, where AR opens for certain.
-function quickLookFromFrame() {
-  openQuickLook();
+async function quickLookFromFrame() {
+  await openQuickLook(); // (its file first, when it isn't in yet)
   let left = false;
   const went = () => { left = true; };
   window.addEventListener("blur", went, { once: true });
@@ -2434,29 +2750,53 @@ function onARButton() {
   if (framed && !arInFrame) return platform === "ios" && !appClipTest ? quickLookFromFrame() : openForAR();
   // straight into AR wherever it can open (Tanmay, 23 Dec); the guide only where it can't: a laptop (QR code), an
   // in-app browser (Safari or Chrome), or another Android browser that would show the doors shut (Chrome first)
-  const canLaunch = iosXR || ["ios", "visionos", "quest"].includes(platform) || (platform === "android" && mv.canActivateAR && (xrAR || androidChrome || !parts.length));
-  if (canLaunch) return launchAR();
+  if (iosXR || ["ios", "visionos", "quest"].includes(platform) || (platform === "android" && (xrAR || androidChrome))) return launchAR();
+  // Another Android browser, or an app's own browser on an iPhone: it can't open the camera view, but Chrome (or Safari)
+  // on the same phone can, so the tap goes straight there, the same for every product, with AR one tap away (?ar=now,
+  // below). The guide opens if nothing took over: the app kept the page, or Chrome isn't installed.
+  if (platform === "android" && canSceneViewer) return handOver(() => { const a = document.createElement("a"); a.href = window.__chromeIntent = chromeIntent(arrivesWithAR(), `${shareUrl}#no-chrome`); a.click(); });
+  if (platform === "ios-inapp") return handOver(() => openInSafari(arrivesWithAR()));
   openGuide();
+}
+const arrivesWithAR = () => { const u = new URL(shareUrl); u.searchParams.set("ar", "now"); return u.href; };
+function handOver(go) {
+  let left = false; // the other browser came to the front (this timer then runs only when the person comes back)
+  const went = () => { left ||= document.hidden; };
+  document.addEventListener("visibilitychange", went);
+  go();
+  setTimeout(() => {
+    document.removeEventListener("visibilitychange", went);
+    if (!left && !document.hidden && $("sheet").classList.contains("hide")) openGuide();
+  }, 2500);
 }
 $("btnAR").addEventListener("click", onARButton);
 // the product box's own "View in your room" (?embed) goes the same way: AR here if the frame allows it, else this page
 // on its own with AR one tap away, which also works in an app that can't open tabs
 $("embedOpen").addEventListener("click", (e) => { e.preventDefault(); onARButton(); });
 // arrived with #ar (from a frame, or the App Clip): a phone starts AR only from a tap on this page, so the tap is asked for
-let promptGo = null;
-function showARPrompt(title, text, go, fn) {
+let promptGo = null, promptOther = null;
+function showARPrompt(title, text, go, fn, other = null) { // other: [label, function], a second way
   $("arPromptTitle").textContent = title;
   $("arPromptText").textContent = text;
   $("arPromptGo").querySelector("span").textContent = go;
   promptGo = fn;
+  $("arPromptOther").classList.toggle("hide", !other);
+  if (other) [$("arPromptOther").textContent, promptOther] = other;
   $("arPrompt").classList.remove("hide");
   $("arPromptGo").focus();
 }
 const closePrompt = () => $("arPrompt").classList.add("hide");
 $("arPromptGo").addEventListener("click", () => { closePrompt(); promptGo?.(); });
+$("arPromptOther").addEventListener("click", () => { closePrompt(); promptOther?.(); });
 $("arPromptLater").addEventListener("click", closePrompt);
-if (location.hash === "#ar") {
-  history.replaceState(history.state, "", location.pathname + location.search);
+if (location.hash === "#no-chrome") { history.replaceState(history.state, "", location.pathname + location.search); openGuide(); }
+if (location.hash === "#ar" || new URLSearchParams(location.search).get("ar") === "now") {
+  const u = new URL(location.href);
+  u.hash = "";
+  u.searchParams.delete("ar");
+  history.replaceState(history.state, "", u.pathname + u.search);
+  shareUrl = makeShareUrl();
+  renderShare();
   if (!framed && platform !== "desktop") showARPrompt(`${product.brand} ${product.shortName}`, "See it at real size where it will stand.", "View in AR", onARButton);
 }
 $("btnVR").addEventListener("click", () => openHeadset("vr"));
@@ -2486,6 +2826,18 @@ function renderShare() {
   if (document.documentElement.classList.contains("embed")) $("embedOpen").href = shareUrl;
 }
 renderShare();
+
+// a tap made before this code had arrived (the small script beside the button kept it): carried on with now. A phone's
+// camera needs a tap from the last few seconds; if that has passed, one more is asked for.
+{
+  const early = window.s3dEarlyAR;
+  early?.done();
+  if (early?.at) {
+    opening(null);
+    const fresh = !navigator.userActivation || navigator.userActivation.isActive;
+    if (fresh || ["ios", "visionos", "desktop", "android-inapp"].includes(platform)) onARButton(); else askForTap();
+  }
+}
 
 // test hook for automated checks
 window.__demo = { product, state, togglePart, applyFinish, chooseFinish, openHeadset, openGuide, showFeature, closeFeature, fitCheck: () => fitResult,

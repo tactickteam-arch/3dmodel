@@ -3,6 +3,9 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 
 const BIN = "/Users/apple/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell";
+// 3D is drawn in software, which works on any Mac and draws the same on each. GPU=1 draws it with this Mac's own graphics
+// chip: many times faster, for a run over every product, where several browsers drawing in software only slow each other
+const DRAW = process.env.GPU ? ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] : ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"];
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // is something already serving DevTools on this port (on 127.0.0.1 or ::1)? A second browser on a busy port binds the
@@ -18,7 +21,7 @@ export async function launch({ port = 9444, profile, flags = [] } = {}) {
   for (let i = 0; i < 60 && (await answers(port)); i++) await sleep(1000);
   const busy = await answers(port);
   if (busy) throw new Error(`port ${port} is already in use by another browser (${busy}); pick another PORT`);
-  const proc = spawn(BIN, [`--remote-debugging-port=${port}`, "--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--hide-scrollbars", "--autoplay-policy=no-user-gesture-required", `--user-data-dir=${profile}`, ...flags, "about:blank"], { stdio: "ignore" });
+  const proc = spawn(BIN, [`--remote-debugging-port=${port}`, ...DRAW, "--hide-scrollbars", "--autoplay-policy=no-user-gesture-required", `--user-data-dir=${profile}`, ...flags, "about:blank"], { stdio: "ignore" });
   // a test stopped by its time limit, the gate's timeout or a crash must take its browser with it: left running,
   // they piled up for days and slowed every later run
   process.on("exit", () => proc.kill());

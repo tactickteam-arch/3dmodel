@@ -47,10 +47,10 @@ export function sceneViewerIntent(product, i, { file, page, fallback }) {
   if (page) q.set("link", page);
   return `intent://arvr.google.com/scene-viewer/1.2?${q}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(fallback)};end;`;
 }
-// Opens a web page in Chrome from an Android in-app browser that can't open Scene Viewer itself
-export const chromeIntent = (url) => {
+// Opens a web page in Chrome from another Android browser or an app's own browser; fallback: what opens if Chrome isn't there
+export const chromeIntent = (url, fallback = url) => {
   const u = new URL(url);
-  return `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=${u.protocol.replace(":", "")};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end;`;
+  return `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=${u.protocol.replace(":", "")};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(fallback)};end;`;
 };
 // Sangeetha's Product ID at the end of a sangeetha.com address, or null
 export const productIdOf = (url) => String(url || "").match(/\/(\d+)\/?$/)?.[1] || null;

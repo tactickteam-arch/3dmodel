@@ -23,6 +23,9 @@ const flag = (() => {
 })();
 const local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 const on = (READY && !local) || flag;
+// whether the team's decisions are read at all: the product page, which carries its own product, asks this before it
+// does without the list
+export const decisionsOn = on;
 
 // { product id: "approved" | "declined" }, or null when there are none to be had in time
 async function decisions() {

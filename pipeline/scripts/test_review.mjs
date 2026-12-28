@@ -160,7 +160,7 @@ await b.send("Page.addScriptToEvaluateOnNewDocument", { source: `
   const click = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function () {
     const raw = this.getAttribute('href') || '';
-    if (this.rel === 'ar' || raw.startsWith('intent:')) { window.__arLink = { href: this.href, raw, rel: this.rel, img: !!this.querySelector('img') }; return; }
+    if (this.rel === 'ar' || raw.startsWith('intent:')) { window.__arLink = { href: this.href, raw, rel: this.rel, img: !!this.querySelector('img'), usdz: this.dataset.usdz || '' }; return; }
     return click.call(this);
   };
   // s3d_live, answered from localStorage "__live": { mode: "ok" | "slow" | "error" | "offline", rows }
@@ -449,13 +449,16 @@ await b.evalJS("window.__arLink = null; document.getElementById('btnAR').click()
 await sleep(500);
 await b.evalJS("document.getElementById('sheetGo')?.click()");
 await sleep(300);
-const pageQL = await b.evalJS("window.__arLink?.href || ''");
+await b.waitFor("!!window.__arLink", 20000); // the file may still be coming in
+// the page hands Safari the file it has fetched (a blob: address); data-usdz says which file that is
+const pageQL = await b.evalJS("window.__arLink ? (window.__arLink.usdz ? new URL(window.__arLink.usdz, location.origin).href + '#' + window.__arLink.href.split('#')[1] : window.__arLink.href) : ''");
 check(pageQL.includes(hiddenP.finishes[fi].usdz), `the AR button opens Apple's AR view of that colour (${pageQL.split("#")[0].replace(base, "")})`);
 check(await openAdmin("?demo=1", `#/review/${hiddenP.id}`), "its review opens in the admin");
 check(/Kept off the site/.test(await b.evalJS("document.getElementById('statusBadge').innerText")), "status: Kept off the site");
 if (fi) await b.evalJS("document.querySelector('[data-fi=\"1\"]').click()");
 const adminQL = await b.evalJS("document.querySelector('[data-ql]').dataset.ql");
-const cut = (u) => new URL(u).href.split("&canonicalWebPageURL=")[0];
+// (?v= only keeps a browser from using an old copy: the page puts the file's hash there, the admin the page version)
+const cut = (u) => new URL(u).href.split("&canonicalWebPageURL=")[0].replace(/\?v=[0-9a-f]+/, "");
 check(pageQL && cut(adminQL) === cut(pageQL), "the admin's iPhone AR link is the one the product page opens");
 const adminSV = await b.evalJS("document.getElementById('svLink').getAttribute('href')");
 // the same file, mode, size lock, wall flag and title; the link back and the fallback are each page's own

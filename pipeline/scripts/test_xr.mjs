@@ -230,7 +230,7 @@ for (const [name, ua, f, platform] of devices) {
     ${f.vr ? `Object.defineProperty(navigator, "xr", { value: { isSessionSupported: async (m) => m === "immersive-vr", requestSession: async () => { throw new Error("emulated"); }, addEventListener() {} }, configurable: true });` : ""}
     window.__ql = null;
     window.__intent = null;
-    HTMLAnchorElement.prototype.click = function () { if (this.rel === "ar") window.__ql = { href: this.href, img: !!this.querySelector("img") }; if (/^intent:/.test(this.href)) window.__intent = this.href; };` });
+    HTMLAnchorElement.prototype.click = function () { if (this.rel === "ar") window.__ql = { href: this.href, img: !!this.querySelector("img"), usdz: this.dataset.usdz }; if (/^intent:/.test(this.href)) window.__intent = this.href; };` });
   await d.go(`${base}/p/${X.id}`);
   await d.waitFor("document.querySelector('model-viewer')?.loaded === true", 90000);
   await sleep(800);
@@ -242,9 +242,10 @@ for (const [name, ua, f, platform] of devices) {
   await sleep(direct ? 800 : 500);
   const sheet = await d.evalJS(`({ open: !document.getElementById("sheet").classList.contains("hide"), vr: !document.getElementById("btnVR").classList.contains("hide"), title: document.getElementById("sheetTitle")?.textContent, go: !!document.getElementById("sheetGo"), alt: document.getElementById("sheetAlt")?.textContent || null, copy: !!document.getElementById("sheetCopy"), qr: !!document.querySelector(".g-qr svg"), note: document.querySelector(".g-note")?.textContent || "" })`);
   if (platform === "ios" || platform === "visionos") {
+    await d.waitFor("!!window.__ql", 20000); // the page may still be fetching the file for Safari
     const ql = await d.evalJS("window.__ql");
     const u = ql && new URL(ql.href);
-    const file = u?.pathname, hash = u ? new URLSearchParams(u.hash.slice(1)) : null;
+    const file = ql && new URL(ql.usdz || ql.href, base).pathname, hash = u ? new URLSearchParams(u.hash.slice(1)) : null;
     const head = file ? await fetch(`${base}${file}`, { method: "HEAD" }) : null;
     check(got === platform && !sheet.open && ql?.img && file === X.finishes[0].usdz && head?.ok && hash.get("allowsContentScaling") === "0" && new URL(hash.get("canonicalWebPageURL")).pathname.startsWith("/p/") && (platform !== "visionos" || sheet.vr),
       `${name}: straight into Apple's AR view with ${file} (${head?.status}), no guide first, real size locked, a link back to ${hash && new URL(hash.get("canonicalWebPageURL")).pathname}${platform === "visionos" ? `, and the "See it alone in VR" button ${sheet.vr ? "shown" : "MISSING"}` : ""}${sheet.open ? ` (a guide opened: "${sheet.title}")` : ""}`);

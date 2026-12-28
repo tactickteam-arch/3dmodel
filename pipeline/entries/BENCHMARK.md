@@ -201,3 +201,14 @@ Each judged from screenshots, not from the page's state alone. What they found, 
 - **Plain words.** The iPhone guide explains Quick Look's "AR" and "Object" switch, and its button says "Open in your room" or "Open on your wall". Tips say "click" on a laptop and "iPad" on an iPad. Cards give W, H and D.
 - **Bad links.** An unknown product says so, without a console error. The model number works in capitals, and a trailing slash redirects.
 `test_customer.mjs` checks all of these.
+
+## 15. View in AR opens every time (28 Dec 2026)
+"Some products open in AR, some don't", on real phones, while every test passed. No product was at fault. Whether AR opened depended on when the button was tapped and how the network behaved in that minute, so it looked like the product. The tests waited for the 3D view before they tapped and ran on a fast line. What was wrong, and the rule that came out of each:
+- **The button answers from the moment it shows.** It was on the screen 5 to 8 s before the page's code was, and a tap in between did nothing. A small script beside the button now keeps the tap, and the page carries on with it.
+- **Ask for the camera at the tap, not after the file.** Chrome opens the camera only within about 5 s of a tap. model-viewer waits for the 3D file first, so on a slow line it was refused, and then sent every later tap to Google's viewer, with no dot. The page opens the camera at once and brings the product in there.
+- **What arrives with the camera on has to be set up by hand.** model-viewer takes a product down to its feet on the first camera frame, and frames the page's own view as it loads. A product that came in later stood 86 cm too low, and was half its size back on the page (`centre`, `reframe`).
+- **Pieces of one file need `cache: "no-store"`.** Chrome lets one request at a time write a file to its cache, so the "parallel" pieces came one after another.
+- **The page fetches the iPhone's file, not Quick Look.** On its own one connection the same 7 MB took 3 s or 90 s. The page fetches it in pieces, shows how far it has got and hands over the finished file. Packing the scene in binary took the typical file from 6 MB to 2.
+- **What the person is waiting for gets the line.** On 4 Mbps, a 3 MB iPhone file took 15 s beside the 3D view's file and 7 s alone.
+- **There is always a way to place it.** A plain or shiny floor may never be found, and Place here stayed dark. After 4 s the outline follows the dot at an estimated height and settles when the floor is found; a plain wall is marked where it meets the floor.
+- **Test like a stranger in a shop.** A first visit, mobile data, a tap as soon as the button shows, a stand-in phone that keeps the real one's rules. `test_real_phone.mjs` does this and is in the gate (page-realphone).

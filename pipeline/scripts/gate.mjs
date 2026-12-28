@@ -5,7 +5,7 @@
 // usage: node pipeline/scripts/gate.mjs <id> [out dir, default .work/gate/<id>] [--fast] [--entry <entry file>]
 //   --fast skips the page tests and the renders (for quick rounds while building; a product passes only on a full run)
 //   --entry gates the entry in that file instead of the one in products.json (a product being rebuilt); GATE_ENTRY=<file> too
-//   GATE_PORT=<n> picks the ports (server n, browsers n+1 to n+12; default 8800), so several gates can run at once
+//   GATE_PORT=<n> picks the ports (server n, browsers n+1 to n+14; default 8800), so several gates can run at once
 // Waivers and parts that really stick out past the published size: pipeline/entries/gate.json (each with its reason).
 import fs from "node:fs";
 import path from "node:path";
@@ -332,6 +332,7 @@ if (!fast) {
   page("page-room", "test_room.mjs", []);
   page("page-android", "test_android_fallback.mjs", [id]);
   page("page-quicklook", "test_quicklook.mjs", [id]);
+  page("page-realphone", "test_real_phone.mjs", [id]); p++; // (two browsers: Android and iPhone)
   { const o = `${OUT}/page-xr`; const r = run("node", [`${SCR}/test_xr.mjs`, base, o, `${SITE}/tools/iwer.min.js`, id], { env: { PORT: String(++p) }, timeout: 1200000 });
     fs.mkdirSync(o, { recursive: true }); fs.writeFileSync(`${o}/log.txt`, r.stdout + r.stderr);
     record("page-xr", r.status === 0, `${r.status === 0 ? tail(r.stdout, 1) : tail(r.stdout + r.stderr)} (page-xr/log.txt)`); }

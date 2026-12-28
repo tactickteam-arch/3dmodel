@@ -464,7 +464,8 @@ await sleep(9000);
 const after = await here();
 check((await b.evalJS(`window.__same === 1 && window.__demo?.product?.id === ${js(A.id)}`)) && sentTo.includes(after), `the same command isn't acted on twice (still ${after}, not reloaded)`);
 await b.evalJS("document.getElementById('s3dTapGo').click()");
-await sleep(400);
+// this stand-in iPhone has no AR view of its own, so the page tries Safari first and its guide opens when nothing took over
+await b.waitFor("!document.getElementById('sheet').classList.contains('hide')", 6000);
 check(await b.evalJS("!document.getElementById('s3dTap') && !document.getElementById('sheet').classList.contains('hide')"), "the tap starts the page's own “View in your room” (here, its guide)");
 // the same product in another colour, then "Not now"
 const C1b = "aaaaaaaa-0000-4000-8000-00000000001b";

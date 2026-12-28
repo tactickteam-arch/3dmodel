@@ -73,7 +73,7 @@ await b.send("Page.addScriptToEvaluateOnNewDocument", { source: `
   if (navigator.userAgent.includes('iPhone')) {
     const orig = DOMTokenList.prototype.supports;
     DOMTokenList.prototype.supports = function (t) { return t === 'ar' ? true : orig.call(this, t); };
-    HTMLAnchorElement.prototype.click = function () { window.__quickLook = { href: this.href, rel: this.rel, img: !!this.querySelector('img') }; };
+    HTMLAnchorElement.prototype.click = function () { window.__quickLook = { href: this.href, rel: this.rel, img: !!this.querySelector('img'), usdz: this.dataset.usdz }; };
   }` });
 for (const [label, ua] of [["iphone", IPHONE], ["android", ANDROID]]) {
   for (const id of ids) {
@@ -92,10 +92,14 @@ for (const [label, ua] of [["iphone", IPHONE], ["android", ANDROID]]) {
       log("  guide:", await b.evalJS("document.getElementById('sheetTitle')?.textContent"), "|", await b.evalJS("[...document.querySelectorAll('.g-row b')].map(x=>x.textContent).join(', ')"));
       await b.evalJS("document.getElementById('sheetGo')?.click()"); // only if a guide opened (it doesn't on an iPhone now)
       await sleep(300);
-      log("  quick look:", await b.evalJS("JSON.stringify(window.__quickLook)"));
-      const href = await b.evalJS("window.__quickLook?.href");
-      if (href) {
-        const r = await fetch(href.split("#")[0]);
+      // in Safari the link is the file the page has fetched (a blob: address); data-usdz says which file that is
+      await b.waitFor("!!window.__quickLook", 20000);
+      const ql = await b.evalJS("window.__quickLook");
+      log("  quick look:", JSON.stringify(ql));
+      if (!ql) b.logs.push("LOG no link to Apple's AR view");
+      else {
+        const r = await fetch(new URL((ql.usdz || ql.href).split("#")[0], base));
+        if (!r.ok) b.logs.push(`LOG the iPhone file answers ${r.status}`);
         log("  usdz fetch:", r.status, r.headers.get("content-type"), (await r.arrayBuffer()).byteLength);
       }
     }

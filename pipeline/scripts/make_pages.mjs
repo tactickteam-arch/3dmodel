@@ -10,6 +10,9 @@
 //    The light web file (models/manifest.json, made by make_web.mjs) is started with the page too: modelload.js is
 //    put into the head as it is, with a call that begins that product's download at once, so it is under way before
 //    the page's own scripts have loaded. A product with no light file yet preloads its full GLB, as before.
+//    And each page carries its own product, as products.json has it, with the hash and size of each colour's iPhone
+//    file (window.s3dPage), so its AR button doesn't wait for the whole list (1.3 MB) to arrive. So run this after any
+//    change to a product or to its .usdz files, too.
 // 2. Short links by Sangeetha's Product ID, for the store app's AR link field and QR codes. Each is a tiny page
 //    that sends the visitor on, keeping the query string (?embed and the rest):
 //      id/<Sangeetha Product ID>.html → /p/<id>, for each product on show whose sangeethaUrl ends in its ID, and
@@ -19,11 +22,12 @@
 // 3. The og:url of index.html, compare.html and showroom.html (/, /compare, /showroom: cleanUrls on Vercel, serve.mjs
 //    locally), and vercel.json's frame-ancestors header, which is there only while site-config.js lists frameParents.
 //    vercel.json is kept in JSON.stringify's two-space layout.
-// Run it after any change to product.html or site-config.js, or to a product's name, summary,
-// photo, sangeethaUrl (its own or a finish's) or "hidden" flag.
+// Run it after any change to product.html, modelload.js or site-config.js, to a product in products.json, or to a
+// product's iPhone files (models/usdz/).
 // --check writes nothing and exits 1 if anything is missing, stale or left over (the test suite runs it).
 // SITE_CONFIG=<file> reads that file in place of the real one. test_store_bridge.mjs calls build().
 // usage: node pipeline/scripts/make_pages.mjs [--check]
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -96,8 +100,9 @@ export function productIds(shown) {
 // What every made file should hold, as a map of path (from the site's root) → text, plus notes for the person
 // running it. It reads and writes nothing, so the tests can call it with a made-up config.
 // compareHtml and showroomHtml are left alone when not given.
-// manifest and modelLoad (the text of modelload.js) are optional: without them a page preloads the full GLB
-export function build({ site, products, productHtml, indexHtml, compareHtml, showroomHtml, vercelJson, manifest = null, modelLoad = null }) {
+// manifest and modelLoad (the text of modelload.js) are optional: without them a page preloads the full GLB.
+// usdzOf(address) gives an iPhone file's [hash, bytes], or null; without it the page asks for the file by its plain address
+export function build({ site, products, productHtml, indexHtml, compareHtml, showroomHtml, vercelJson, manifest = null, modelLoad = null, usdzOf = () => null }) {
   const ORIGIN = site.publicOrigin;
   const files = new Map(), notes = [], taken = new Set(); // taken: lower-case paths (the Mac's disk ignores case, the server doesn't)
   const shown = products.filter((p) => !p.hidden);
@@ -110,8 +115,20 @@ export function build({ site, products, productHtml, indexHtml, compareHtml, sho
   if (!productHtml.includes('<model-viewer id="viewer"\n')) throw new Error("product.html: the <model-viewer id=\"viewer\" line has changed; update make_pages.mjs");
   const LOAD_TAG = '<script src="/modelload.js"></script>';
   if (modelLoad && !productHtml.includes(LOAD_TAG)) throw new Error("product.html: the modelload.js script line has changed; update make_pages.mjs");
+  const LIST_TAG = '<link rel="preload" href="/products.json" as="fetch" crossorigin>\n';
+  if (!productHtml.includes(LIST_TAG)) throw new Error("product.html: the line that preloads products.json has changed; update make_pages.mjs");
   const loadText = modelLoad && minify(modelLoad);
-  const page = (p, at, model) => {
+  // the page's own product, for its script: JSON that can't end the script it stands in
+  const ownData = new Map();
+  const own = (p) => {
+    if (!ownData.has(p)) {
+      const usdz = {};
+      for (const f of p.finishes || []) for (const u of [f.usdz, f.usdz?.replace(/\.usdz$/, "-free.usdz")]) { const k = u && usdzOf(u); if (k) usdz[path.posix.basename(u)] = k; }
+      ownData.set(p, `<script>window.s3dPage = ${JSON.stringify({ product: p, usdz }).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029")};</script>\n`);
+    }
+    return ownData.get(p);
+  };
+  const page = (p, at, model, colour = 0) => {
     const web = manifest?.web?.[p.glb.replace(/^.*\//, "").replace(/\.glb$/, "")];
     const webUrl = web ? `/models/web/${p.glb.replace(/^.*\//, "").replace(/\.glb$/, "")}.${web[0]}.glb` : null;
     const url = `${ORIGIN}/p/${encodeURI(at)}`;
@@ -138,7 +155,8 @@ export function build({ site, products, productHtml, indexHtml, compareHtml, sho
     files.set(f, productHtml
       .replace("<!doctype html>\n", "<!doctype html>\n<!-- made from product.html by pipeline/scripts/make_pages.mjs: edit product.html, then run it -->\n")
       .replace(HEAD, tags.join("\n") + "\n")
-      .replace(LOAD_TAG, () => (webUrl && loadText ? `<script>${loadText}\ns3dModel.early(${JSON.stringify(webUrl)}, ${web[1]});</script>` : LOAD_TAG))
+      .replace(LIST_TAG, "")
+      .replace(LOAD_TAG, () => own(p) + (colour ? `<script>s3dPage.finish = ${colour};</script>\n` : "") + (webUrl && loadText ? `<script>${loadText}\ns3dModel.early(${JSON.stringify(webUrl)}, ${web[1]});</script>` : LOAD_TAG))
       // the photo shows in the viewer from the first paint until the model is in
       .replace('<model-viewer id="viewer"\n', `<model-viewer id="viewer" poster="${attr(p.thumb)}"\n`));
   };
@@ -149,13 +167,13 @@ export function build({ site, products, productHtml, indexHtml, compareHtml, sho
   // sheets give for that row)
   for (const p of shown) for (const fin of p.finishes || []) for (const code of new Set([fin.itemCode, fin.code, ...(fin.altCodes || [])].map((c) => String(c || "").trim()).filter(Boolean))) {
     if (!/^[\w .:+\-\u00a0]+(\/[\w .:+\-\u00a0]+)*$/.test(code) || /(^|\/)\.\.?(\/|$)/.test(code)) { notes.push(`item code "${code}" can't be a link; left out`); continue; }
-    page(p, code, code);
+    page(p, code, code, p.finishes.indexOf(fin));
   }
   // and one per colour that isn't in Sangeetha's item master, at its product's item code and its name
   // (/p/RR21H2H25BR/HL/begonia-blue; finishPath in site.js); its own maker's code above still opens it
   for (const p of shown) for (const [i, fin] of (p.finishes || []).entries()) {
     const at = finishPath(p, i);
-    if (!fin.itemCode && at && at.split("/").length > 3) page(p, at.slice(3), fin.code || p.model);
+    if (!fin.itemCode && at && at.split("/").length > 3) page(p, at.slice(3), fin.code || p.model, i);
   }
 
   // 2. short links by Sangeetha's Product ID (a product's, and each colour's)
@@ -181,13 +199,14 @@ export function build({ site, products, productHtml, indexHtml, compareHtml, sho
   return { files, notes };
 }
 
-async function main() {
-  const check = process.argv.includes("--check");
+// build() for the site on this disk; serve.mjs passes the products of a catalogue under test, so that the pages it
+// serves carry that product's data and not what the published page says
+export async function pagesOf(products = null) {
   const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
   const { SITE } = await import(pathToFileURL(process.env.SITE_CONFIG || path.join(root, "site-config.js")).href);
-  const { files, notes } = build({
+  return build({
     site: checkSite(SITE),
-    products: JSON.parse(read("products.json")).products,
+    products: products || JSON.parse(read("products.json")).products,
     productHtml: read("product.html"),
     indexHtml: read("index.html"),
     compareHtml: read("compare.html"),
@@ -195,7 +214,19 @@ async function main() {
     vercelJson: read("vercel.json"),
     manifest: fs.existsSync(path.join(root, "models/manifest.json")) ? JSON.parse(read("models/manifest.json")) : null,
     modelLoad: read("modelload.js"),
+    usdzOf: (u) => {
+      const f = path.join(root, u);
+      if (!fs.existsSync(f)) return null;
+      const data = fs.readFileSync(f);
+      return [crypto.createHash("sha1").update(data).digest("hex").slice(0, 10), data.length];
+    },
   });
+}
+
+async function main() {
+  const check = process.argv.includes("--check");
+  const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
+  const { files, notes } = await pagesOf();
   const stale = [...files].filter(([f, text]) => !fs.existsSync(path.join(root, f)) || read(f) !== text).map(([f]) => f);
   const extra = OWNED.flatMap((d) => (fs.existsSync(path.join(root, d)) ? fs.readdirSync(path.join(root, d), { recursive: true }) : [])
     .filter((f) => f.endsWith(".html")).map((f) => `${d}/${f.split(path.sep).join("/")}`)).filter((f) => !files.has(f));

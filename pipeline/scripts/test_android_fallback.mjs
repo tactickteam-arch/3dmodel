@@ -10,10 +10,11 @@
 //     that opens this colour's page in Chrome) and Copy link, and nothing counted as AR;
 //   - no console errors.
 // Once, on the first product (a colour other than the first where it has one): WhatsApp, Instagram and Facebook's
-// in-app browsers get the same Chrome sheet; Samsung Internet gets Scene Viewer; Firefox on Android is told plainly
+// in-app browsers get the same Chrome sheet; Samsung Internet goes straight to this page in Chrome with AR one tap away,
+// and if Chrome didn't take it, the sheet offers Chrome again and then Scene Viewer; Firefox on Android is told plainly
 // and offered Chrome; a phone without the Google app (Chrome then opens the fallback, #no-ar) is told what to install
-// and the address is put back; and when WebXR starts but fails, model-viewer's own fallback still opens Scene Viewer
-// with the chosen colour's file.
+// and the address is put back; and when WebXR is there but the camera doesn't open, a card says so, tries again, or
+// opens Scene Viewer with the chosen colour's file; the next tap on View in AR tries the camera again.
 // Emulation only: headless Chrome with Android user agents and the intent:// links caught before they leave the page.
 // Nothing here runs Scene Viewer, the Google app, ARCore or a real WebView.
 // usage: node test_android_fallback.mjs <base url> <out dir> [product ids... | all]   (PORT: the browser's debugging port)
@@ -75,9 +76,9 @@ async function device(ua, extra = "") {
   await b.viewport(390, 844, true, ua);
 }
 const NO_XR = `Object.defineProperty(navigator, "xr", { value: undefined, configurable: true });`;
-// a phone whose WebXR says AR is there but fails to start it (model-viewer then falls back to Scene Viewer itself)
+// a phone whose WebXR says AR is there but fails to start it
 const BROKEN_XR = `window.XRSession = window.XRSession || class XRSession {}; XRSession.prototype.requestHitTestSource ||= function () {};
-  Object.defineProperty(navigator, "xr", { configurable: true, value: { isSessionSupported: async (m) => m === "immersive-ar", requestSession: async () => { throw new Error("emulated: this phone's AR failed to start"); }, addEventListener() {}, removeEventListener() {} } });`;
+  Object.defineProperty(navigator, "xr", { configurable: true, value: { isSessionSupported: async (m) => m === "immersive-ar", requestSession: async () => { window.__asked = (window.__asked || 0) + 1; throw new Error("emulated: this phone's AR failed to start"); }, addEventListener() {}, removeEventListener() {} } });`;
 
 const linkOf = (p, i) => encodeURI(finishPath(p, i) || `/p/${p.id}`);
 async function open(p, i) {
@@ -91,7 +92,7 @@ const sheetOf = () => b.evalJS(`({ title: document.getElementById("sheetTitle")?
   chromeFirst: !!document.getElementById("sheetChrome") && !!document.getElementById("sheetGo") && !!(document.getElementById("sheetChrome").compareDocumentPosition(document.getElementById("sheetGo")) & Node.DOCUMENT_POSITION_FOLLOWING) })`);
 async function pressAR() {
   await b.evalJS("document.getElementById('btnAR').click()");
-  await b.waitFor("!document.getElementById('sheet').classList.contains('hide')", 5000);
+  await b.waitFor("!document.getElementById('sheet').classList.contains('hide')", 12000);
   return sheetOf();
 }
 // where AR can open, the tap goes straight there: no guide, and the Scene Viewer link is caught at once
@@ -191,11 +192,19 @@ for (const [app, ua] of Object.entries(INAPP)) {
 }
 {
   // Samsung Internet (the default browser on Samsung phones) can't open the doors in AR, Chrome on the same phone can:
-  // Open in Chrome comes first, and Scene Viewer is the second button, saying the doors stay shut there
+  // the tap goes straight there. Should Chrome not take it, Open in Chrome comes first, and Scene Viewer is the second
+  // button, saying the doors stay shut there
   await device(SAMSUNG, NO_XR);
   await open(X, xi);
-  const st = await b.evalJS("window.__demo.caps.platform"), sheet = await pressAR();
   const here = await b.evalJS("location.origin + location.pathname + location.search");
+  await b.evalJS("document.getElementById('btnAR').click()");
+  await sleep(300);
+  const straight = await b.evalJS("window.__intents.slice()"), arrive = new URL(here);
+  arrive.searchParams.set("ar", "now");
+  check(straight.length === 1 && straight[0] === chromeIntent(arrive.href, `${here}#no-chrome`), `Samsung Internet: one tap goes straight to ${arrive.pathname}${arrive.search} in Chrome (${straight.join(" ").slice(0, 120) || "nothing"})`);
+  await b.waitFor("!document.getElementById('sheet').classList.contains('hide')", 12000);
+  await b.evalJS("window.__intents.length = 0");
+  const st = await b.evalJS("window.__demo.caps.platform"), sheet = await sheetOf();
   const okSheet = st === "android" && X.parts.length > 0 && /Chrome/.test(sheet.title) && sheet.chrome === chromeIntent(here) && sheet.chromeFirst && sheet.go && /\balt\b/.test(sheet.goClass || "") && /shut/.test(sheet.note) && !/Don’t show this again/.test(sheet.text + (await b.evalJS("document.getElementById('sheetFoot').textContent")));
   check(okSheet, `Samsung Internet without WebXR: "${sheet.title}", Open in Chrome first (doors open in AR there), then the quick view that says the doors stay shut, and no "Don't show again"${okSheet ? "" : ` (platform ${st}, Chrome ${sheet.chrome}, first ${sheet.chromeFirst}, go ${sheet.goClass}, note "${sheet.note}")`}`);
   await b.evalJS("document.getElementById('sheetChrome')?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))");
@@ -227,8 +236,15 @@ for (const [app, ua] of Object.entries(INAPP)) {
   await open(X, xi);
   await b.waitFor("window.__demo.caps.xrAR === true", 5000);
   await b.evalJS("document.getElementById('btnAR').click()"); // straight into WebXR, which fails here
+  await b.waitFor("!document.getElementById('arPrompt').classList.contains('hide')", 8000);
+  const card = await b.evalJS("({ up: !document.getElementById('arPrompt').classList.contains('hide'), title: document.getElementById('arPromptTitle').textContent, go: document.getElementById('arPromptGo').textContent.trim(), other: document.getElementById('arPromptOther').textContent, sv: window.__intents.length })");
+  check(card.up && /didn.t open/.test(card.title) && card.go === "Try again" && /Google/.test(card.other) && card.sv === 0, `the camera doesn't open: a card says "${card.title}", with "${card.go}" and "${card.other}"`);
+  await b.evalJS("document.getElementById('arPromptLater').click(); document.getElementById('btnAR').click()");
+  await b.waitFor("window.__asked === 2 && !document.getElementById('arPrompt').classList.contains('hide')", 8000);
+  check((await b.evalJS("window.__asked")) === 2 && (await b.evalJS("window.__intents.length")) === 0, "and the next tap on View in AR tries the camera again, not Google's viewer");
+  await b.evalJS("document.getElementById('arPromptOther').click()");
   await b.waitFor("window.__intents.length > 0", 8000);
-  await checkIntent(X, xi, (await b.evalJS("window.__intents"))[0], await b.evalJS("location.origin + location.pathname + location.search"), "WebXR fails to start, model-viewer falls back");
+  await checkIntent(X, xi, (await b.evalJS("window.__intents"))[0], await b.evalJS("location.origin + location.pathname + location.search"), "Open it in Google's AR view");
   // model-viewer reports the failed session itself; anything else is an error of the page
   const e = errorsIn(b.logs).filter((l) => !/emulated: this phone's AR failed to start/.test(l));
   check(!e.length, e.length ? `WebXR failing: console errors: ${e.slice(0, 2).join(" | ")}` : "WebXR failing: no other console errors");
