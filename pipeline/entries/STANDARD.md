@@ -133,6 +133,9 @@ Run the gate for every product that changed, then the site-wide tests:
 - `test_customer.mjs`;
 - `test_embed.mjs`;
 - `test_site`, `test_features`, `test_controls` and `test_arphone`, across all products on show;
+- after a change to a size, or to the models or Apple files of many products: `check_sizes.mjs --all` (each GLB, and each Apple
+  file as RealityKit places it, against the published size; about 2.5 minutes, so split the ids into three parts), with
+  `check_android.mjs` and `check_web.mjs` for the Android and light files;
 - after a change to the AR buttons, `modelload.js` or the Apple files: `test_real_phone.mjs` with `GPU=1 STEPS=first` across all products on show, `test_ar_entry.mjs` and `test_modelload.mjs`;
 - after a change to the showroom, xr.js or the AR buttons: `test_showroom.mjs` and `test_xr.mjs ... all` (every product in
   passthrough and VR, its Apple files, and what each phone, tablet and headset is offered).
