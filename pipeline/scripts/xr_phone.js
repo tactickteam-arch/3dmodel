@@ -12,11 +12,13 @@
 // - the camera opens only for a tap made in the last few seconds (Chrome's rule; `state.tapRule = false` turns it off);
 // - `state.refuse` = a DOMException name ("NotAllowedError", "NotSupportedError") refuses the camera with it;
 // - `state.pageFrames = false` stops the page's own animation frames while the camera is on, as the WebXR spec allows;
-// - `state.floorFound = false` is a plain or shiny floor, `state.wallFound = false` a plain wall: hit tests find nothing.
+// - `state.floorFound = false` is a plain or shiny floor, `state.wallFound = false` a plain wall: hit tests find nothing;
+// - `state.floorLow` = metres: the phone has found its floor, but that far under the real one, as an iPhone did on 29 Dec
+//   2026 (0.94 m), so a product that trusts it stands too low and looks too small.
 // Inject it before the page loads (Page.addScriptToEvaluateOnNewDocument), with an Android user agent.
 (() => {
   const FLOOR = -1.35, FOV_Y = 62 * Math.PI / 180, NEAR = 0.05, FAR = 100;
-  const phone = { pos: [0, 0, 0], q: [0, 0, 0, 1], floorFound: true, wallFound: true, wall: null, tapRule: true, refuse: null, pageFrames: true, asked: 0, light: null, probe: null, session: null, touch: null, frames: 0 };
+  const phone = { pos: [0, 0, 0], q: [0, 0, 0, 1], floorFound: true, wallFound: true, floorLow: 0, wall: null, tapRule: true, refuse: null, pageFrames: true, asked: 0, light: null, probe: null, session: null, touch: null, frames: 0 };
 
   const qRotate = ([x, y, z, w], [vx, vy, vz]) => {
     const ix = w * vx + y * vz - z * vy, iy = w * vy + z * vx - x * vz, iz = w * vz + x * vy - y * vx, iw = -x * vx - y * vy - z * vz;
@@ -46,7 +48,7 @@
   // the wall, towards the room, as ARCore gives a wall's hit pose)
   const floorHit = ({ o, d }) => {
     const hits = [];
-    if (d[1] < -1e-6) hits.push([(FLOOR - o[1]) / d[1], [0, 0, 0, 1], phone.floorFound]);
+    if (d[1] < -1e-6) hits.push([(FLOOR - phone.floorLow - o[1]) / d[1], [0, 0, 0, 1], phone.floorFound]);
     if (phone.wall != null && d[2] < -1e-6) hits.push([(phone.wall - o[2]) / d[2], [Math.SQRT1_2, 0, 0, Math.SQRT1_2], phone.floorFound && phone.wallFound]);
     const [t, q, seen] = hits.filter(([t]) => t > 0 && t <= 20).sort((a, b) => a[0] - b[0])[0] || [];
     if (t == null || !seen) return null;

@@ -10,6 +10,8 @@
 //  - a plain or shiny floor, where the phone finds nothing: after a few seconds Place here works on an estimate, and the
 //    product settles onto the real floor, where it was pointed, once the phone finds it;
 //  - a floor that was found and lost again keeps working; a plain wall is marked at its foot;
+//  - a floor the phone puts 0.94 m too low (an iPhone did, on 29 Dec 2026, and Apple's own view stood a fridge on it: it
+//    looked a metre tall): it is never used, for a product on the floor or for the wall above it, and the height is right;
 //  - leaving before the product is in, and a camera that is refused, leave the next tap working.
 // iPhone (Safari; the link that opens Apple's AR view is caught, not followed):
 //  - an early tap shows its progress on the button, then opens Apple's view once, with the finished file;
@@ -200,6 +202,28 @@ async function android(b, p) {
     await sleep(300);
     s = await b.still();
     check(s.place === "Place here" && s.box && off(s.base, [-0.4, F, -2.4]) < 0.02, `a floor found and lost again: the outline still follows the dot (${(off(s.base, [-0.4, F, -2.4]) * 1000).toFixed(0)} mm off)`);
+    // 5. a floor found far too low: the phone in a hand 1.29 m above the real floor says it is 2.23 m above it
+    await b.peek("__phone.state.session?.end()");
+    await sleep(500);
+    const hand = [0, F + 1.29, 0], tall = parseFloat(p.size.h) / 100;
+    // how tall the product looks next to the room: its height over its distance, against the same product on the real floor
+    const looks = (x) => { const real = hand[1] - F, d = hand[1] - x.base[1]; return (real / d) * 100; };
+    await state({ floorFound: true, floorLow: 0.94 });
+    await aim(hand, [0.2, F, -1.7]);
+    await b.tap("btnAR");
+    s = await b.until((x) => x.session && x.aiming, 5000);
+    const early = await b.until((x) => x.place === "Place here", 2500);
+    check(s && !early, `a floor 2.23 m under a phone in the hand can't be right: Place here waits instead of using it${early ? ` (it lit up, ${((hand[1] - early.goal[1])).toFixed(2)} m down)` : ""}`);
+    s = early || await b.until((x) => x.place === "Place here" && x.box, 8000);
+    if (s) { await sleep(300); await b.shot(`${out}/${p.id}-5-toolow.jpg`); await b.tap("arPlace"); s = await b.until((x) => x.placed && x.shown, 3000); s = await b.still(); }
+    check(s && Math.abs(s.base[1] - F) < 0.1, `placed all the same, its feet are ${s ? Math.abs((s.base[1] - F) * 100).toFixed(0) : "?"} cm from the real floor: the ${(tall * 100).toFixed(0)} cm product looks ${s ? (tall * looks(s)).toFixed(0) : "?"} cm tall`);
+    await sleep(600);
+    s = await b.still();
+    check(Math.abs(s.base[1] - F) < 0.1, "and it doesn't drop to the wrong floor afterwards");
+    await state({ floorLow: 0 });
+    await sleep(300);
+    s = await b.still();
+    check(off(s.base, [0.2, F, -1.7]) < 0.02, `once the phone has its floor right, it settles on it, where it was pointed (${(off(s.base, [0.2, F, -1.7]) * 1000).toFixed(0)} mm off)`);
   } else {
     // 3. a plain wall: marked at its foot, then the outline goes up it
     await b.peek("__phone.state.session?.end()");
@@ -227,6 +251,21 @@ async function android(b, p) {
     await sleep(300);
     s = await b.still();
     check(s.placed && off(s.base, spot) < 0.02, `and it hangs there (${(off(s.base, spot) * 1000).toFixed(0)} mm off)`);
+    // 4. the same wall, over a floor the phone puts far too low: marked on that floor it would be 1.7 m too far off
+    await b.peek("__phone.state.session?.end()");
+    await sleep(500);
+    await state({ wallFound: false, floorLow: 0.94 });
+    await aim(eye, [0, F, -1.2]);
+    await b.tap("btnAR");
+    s = await b.until((x) => /hard for the phone to see|line where it meets the floor/.test(x.say) || x.place === "Mark the wall", 10000);
+    await aim(eye, [0, F, W]);
+    s = await b.until((x) => x.place === "Mark the wall", 3000);
+    if (s) await b.tap("arPlace");
+    await aim(eye, spot);
+    s = s && await b.until((x) => x.place === "Place here" && x.box, 3000);
+    if (s) s = await b.still();
+    check(s && off(s.base, spot) < 0.03, `a floor 0.94 m too low is not used to find the wall: its outline is where the dot points (${s ? (off(s.base, spot) * 100).toFixed(0) : "?"} cm off)`);
+    await state({ wallFound: true, floorLow: 0 });
   }
   await b.peek("__phone.state.session?.end()");
   await sleep(300);

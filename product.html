@@ -2099,11 +2099,14 @@ mv.addEventListener("ar-tracking", (e) => {
 // estimate, and settles onto the real floor, along the line that was pointed, when the phone finds it. A plain wall can't
 // be guessed (its distance sets how big the unit looks), so it is marked: the dot on the line where the wall meets the
 // floor gives the distance, and the outline then follows the dot up that wall.
+// The phone can also get the floor wrong. On 29 Dec 2026 an iPhone had it 2.23 m below the hand that held it, 0.9 m under
+// the real one; Apple's own view stood a 178 cm fridge down there and it looked a metre tall. Nobody holds a phone that
+// high, so a floor more than TOO_LOW below it is never used: the estimate stands in until the phone has put it right.
 // This reaches into model-viewer 4.0.0's AR renderer (the version is pinned at the top). If those
 // parts are ever missing, model-viewer's own placement runs instead.
 const symbolOf = (o, name) => { for (; o; o = Object.getPrototypeOf(o)) { const s = Object.getOwnPropertySymbols(o).find((x) => x.description === name); if (s) return s; } };
 const pin = { R: null, mode: "off", src: null, seen: -Infinity, ready: false, spot: null, placedAt: 0, since: 0, kind: "", level: null, guess: null, wall: null, foot: null, line: null, loose: false };
-const FLOOR_MS = 4000, WALL_MS = 6000, HELD_AT = 1.35; // ms before an estimate; metres above the floor a phone is held
+const FLOOR_MS = 4000, WALL_MS = 6000, HELD_AT = 1.35, TOO_LOW = 1.9; // ms before an estimate; metres above the floor a phone is held, and more than it can be
 const things = { Refrigerator: "fridge", "Washing machine": "washing machine", "Air conditioner": "AC", Dishwasher: "dishwasher" }[product.category] || "product";
 function hookAR() {
   if (pin.R) return pin.R;
@@ -2225,16 +2228,17 @@ function onStanding(line, w) {
 }
 // what the phone itself has found where the dot points: a spot on the floor (or, for a unit that hangs, on the wall)
 function found(frame) {
-  const R = pin.R, space = R.threeRenderer.xr.getReferenceSpace();
+  const R = pin.R, space = R.threeRenderer.xr.getReferenceSpace(), lowest = pointing().o[1] - TOO_LOW;
   let p = null;
   // getHitPoint keeps floor hits for a floor product and wall hits for a wall unit; for a wall unit it also turns
   // it square to the wall, even for a floor hit it then throws away, so that turn is undone for those
   for (const h of pin.src ? frame.getHitTestResults(pin.src) : []) {
     const yaw = R.goalYaw;
-    if ((p = R.getHitPoint(h))) break;
+    if ((p = R.getHitPoint(h)) && (onWall || p.y > lowest)) break;
+    p = null;
     R.goalYaw = yaw;
     const m = onWall && h.getPose(space)?.transform.matrix;
-    if (m && m[5] > 0.75) pin.level = m[13]; // the floor below the wall
+    if (m && m[5] > 0.75 && m[13] > lowest) pin.level = m[13]; // the floor below the wall
   }
   if (p && !onWall) pin.level = p.y;
   if (p && onWall) pin.wall = { x: p.x, z: p.z, yaw: R.goalYaw };
