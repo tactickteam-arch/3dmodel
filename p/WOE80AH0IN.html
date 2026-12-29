@@ -36,6 +36,14 @@
 <script>
 // whether this phone has camera AR is asked for now: Android takes a moment to answer, and the AR button waits for it
 window.s3dXR = ["immersive-ar", "immersive-vr"].map(function (m) { try { return navigator.xr ? navigator.xr.isSessionSupported(m).catch(function () { return false; }) : false; } catch (e) { return false; } });
+// Needle's App Clip on an iPhone (on trial, see openAppClip) has the camera ready by itself and says so once, often before
+// the page's code is here. That is kept from the start, so AR opens there without one more tap.
+window.s3dListen = function () {
+  if (window.s3dListens || !/NeedleAppClip\//i.test(navigator.userAgent) || !navigator.xr || !navigator.xr.addEventListener) return;
+  window.s3dListens = true;
+  navigator.xr.addEventListener("sessiongranted", function () { window.s3dGranted = true; if (window.s3dOnGranted) window.s3dOnGranted(); }, { once: true });
+};
+window.s3dListen();
 </script>
 <script>window.s3dPage = {"product":{"id":"bosch-woe80ag0in","brand":"Bosch","brandLogo":"/logos/bosch.png","category":"Washing machine","model":"WOE80AG0IN","name":"Bosch Series 2 8 kg fully automatic top-load washing machine","shortName":"8 kg Series 2 top-load washer","summary":"Lift the soft-closing black glass lid and look down at the PowerWave pulsator, then place it in your home at its real size.","arTip":"Tap the lid to open it","glb":"/models/bosch-woe80ag0in.glb","thumb":"/photos/bosch-woe80ag0in/0.jpg","photos":["/photos/bosch-woe80ag0in/0.jpg","/photos/bosch-woe80ag0in/1.jpg","/photos/bosch-woe80ag0in/2.jpg","/photos/bosch-woe80ag0in/3.jpg"],"placement":"floor","arLabel":"View in your home","orbit":"-30deg 66deg 125%","finishes":[{"name":"Dark Grey","swatchColor":"#4b4c49","usdz":"/models/usdz/bosch-woe80ag0in-dark-grey.usdz","variant":"Dark Grey","itemCode":"WOE80AG0IN","code":"WOE80AG0IN"},{"name":"Silver","swatchColor":"#8a8b88","usdz":"/models/usdz/bosch-woe80ag0in-silver.usdz","variant":"Silver","code":"WOE80AH0IN"}],"parts":[{"key":"lid","label":"lid","node":"Lid","axis":"x","angle":-90,"hint":true,"zone":{"closed":[[-0.267,0.917,-0.248],[0.267,0.947,0.199]],"open":[[-0.267,0.946,-0.248],[0.267,1.392,-0.218]]}}],"size":{"w":"54 cm","h":"95 cm","d":"56.5 cm"},"sizeNote":"Body only, 95 cm tall; with the lid open it is about 140 cm","specs":[["Capacity","8 kg, 45 L drum"],["Type","Fully automatic top load, freestanding"],["Max spin","700 rpm"],["Motor","Inverter motor (VarioInverter)"],["Wash system","PowerWave: the pulsator, a dynamic water flow and drum movement"],["Energy rating","5 star (BEE)"],["Programmes","Normal, Eco wash, Delicates, Quick, Mix, Cottons, Water Save, Spin, Heavy, Tub clean"],["Options","Water level (01 to 10), Delay up to 24 h, Easy Start, Child Lock"],["Display","LED display with digital countdown"],["Lid","Soft closing, hinged at the back, black glass top"],["Safety","Multiple water protection"],["Noise","52 dB(A) re 1 pW, washing (Bosch gives 65 dB(A) for the Silver model)"],["Power","220-240 V, 50 Hz, 5 A fuse, India plug (6 A), 135 cm cord"],["Net weight","33.6 kg (Silver: 31.0 kg)"]],"sangeethaUrl":"https://www.sangeetha.com/product-details/bosch-series-2-top-loader-washing-machine-woe80ag0in/21192","source":"https://www.bosch-home.in/en/product/washer-dryer/washing-machines/top-loading-washing-machines/WOE80AG0IN","hotspots":[{"title":"Soft Closing Lid","text":"It provides a gradual lid closure to ensure an injury-free and silent closing of the washer lid.","pos":[0.15,0.947,0.1325],"normal":[0,1,0],"show":"!lid"},{"title":"PowerWave Wash System","text":"PowerWave Wash System is a combination of the innovatively designed pulsator, dynamic waterflow system and intelligent drum movement which gives perfect wash results.","pos":[0,0.42,0.0325],"normal":[0,1,0],"show":"lid"},{"title":"24h delay start","text":"Greater flexibility thanks to freely selectable program start delay (24 h).","pos":[-0.0278,0.8765,0.2619],"normal":[0,0.84,0.543],"show":"always"},{"title":"Inverter Motor","text":"The VarioInverter motor is a powerful, durable and highly efficient motor that provides optimum washing performance that is backed with warranty.","pos":[0.195,0.8899,0.241],"normal":[0,0.84,0.543],"show":"always"}]},"usdz":{"bosch-woe80ag0in-dark-grey.usdz":["0f1d23628a",929940],"bosch-woe80ag0in-dark-grey-free.usdz":["e850c0d527",929730],"bosch-woe80ag0in-silver.usdz":["0ce631b836",945161],"bosch-woe80ag0in-silver-free.usdz":["915c5924f3",945079]}};</script>
 <script>s3dPage.finish = 1;</script>
@@ -452,6 +460,8 @@ s3dModel.early("/models/web/bosch-woe80ag0in.96855c571d.glb", 410304);</script>
   .ar-ui.aiming .ar-place { display: block; border: 0; border-radius: 999px; background: var(--copper); color: var(--navy); padding: 18px 40px; font-size: 19px; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: opacity .2s; }
   .ar-ui.aiming .ar-place:disabled { opacity: .5; }
   .ar-ui.aiming .ar-finishes, .ar-ui.aiming .ar-parts { display: none; }
+  .ar-x { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(253,252,249,.94); color: var(--navy); font-size: 26px; line-height: 1; pointer-events: auto; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  #clipRoot .ar-status { max-width: calc(100% - 144px); } /* clear of the close button */
   .ar-ui.placed .ar-move { display: block; border: 0; border-radius: 999px; background: rgba(253,252,249,.94); color: var(--navy); padding: 11px 18px; font-size: 15px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 
   /* side panel */
@@ -1043,7 +1053,10 @@ const iosInApp = /\b(FBAN|FBAV|FBIOS|FB_IAB|Instagram|LinkedInApp|Line|Snapchat|
 const hasQuickLook = !iosInApp && (inWebView ? arBrowser : relAR);
 // (asked for in the page's head; asked again here if that said no, for a browser that brings WebXR in later, as the App Clip does)
 const xrSupport = async (mode, i) => { try { return !!(await window.s3dXR?.[i]) || !!(await navigator.xr?.isSessionSupported(mode)); } catch { return false; } };
-const [xrAR, xrVR] = await Promise.all([xrSupport("immersive-ar", 0), xrSupport("immersive-vr", 1)]);
+let [xrAR, xrVR] = await Promise.all([xrSupport("immersive-ar", 0), xrSupport("immersive-vr", 1)]);
+const inClip = /NeedleAppClip\//i.test(ua); // it may bring its camera AR in a moment after the page starts
+for (let t = 0; inClip && !xrAR && t < 25; t++) { await sleep(100); xrAR = await xrSupport("immersive-ar", 0); }
+window.s3dListen?.();
 const isHeadset = /OculusBrowser|Quest|Pico|Wolvic/i.test(ua);
 // Vision Pro's Safari looks like a Mac, but has both Apple's AR view and WebXR
 const isVisionPro = hasQuickLook && xrVR && !/iPhone|iPod/.test(ua);
@@ -1077,10 +1090,24 @@ if (new URLSearchParams(location.search).has("embed")) {
 // and place it exactly there", both phones). On trial only, with ?ar=appclip, until its use for customers is agreed.
 const iosXR = isApple && xrAR && !isVisionPro;
 const appClipTest = new URLSearchParams(location.search).get("ar") === "appclip";
+// It opens by Apple's own App Clip link, as Needle's own pages do, so its card comes up over this page. Through Needle's
+// launch page (appclip.needle.tools/ar) the first try on a real iPhone ended in one of Needle's sample rooms (29 Dec 2026).
+// The first time ever, an iPhone can need a second tap: it fetches the card at the first.
 function openAppClip() {
-  const page = new URL(shareUrl);
-  page.hash = "ar"; // opens with AR one tap away
-  location.href = `https://appclip.needle.tools/ar?url=${encodeURIComponent(page.href)}`;
+  const clip = new URL("https://appclip.apple.com/id?p=tools.needle.launch-app.Clip");
+  // The page by its plain address. The one on show can carry an item code with a space in it (/p/RS76CG8113SLHL%20D), which
+  // travels inside this link escaped twice; an address the App Clip can't read may leave a person in its own sample room.
+  const page = (ar) => {
+    const u = new URL(`/p/${product.id}`, shareUrl);
+    if (finishIndex > 0) u.searchParams.set("finish", finishSlug(product.finishes[finishIndex].name));
+    if (PREVIEW) u.searchParams.set("preview", "1");
+    u.searchParams.set("ar", ar);
+    return u.href;
+  };
+  clip.searchParams.set("url", page("now")); // the camera opens by itself there; should it not, it is one tap away
+  clip.searchParams.set("returnTo", page("appclip"));
+  location.href = window.__appClip = clip.href; // (__appClip: what the browser tests read)
+  setTimeout(() => { if (!document.hidden) showARPrompt("Tap once more", "The first time, an iPhone can need a second tap.", "View in AR", openAppClip, ["Open Apple’s AR view", openQuickLook]); }, 4000);
 }
 const platform = hasQuickLook ? (isVisionPro ? "visionos" : "ios")
   : headsetAR ? "quest"
@@ -2170,6 +2197,55 @@ function launchAR() {
 // floor, and the outline appears the moment it is in (the "wait" step of the pin, below). A start that fails says why
 // and can be tried again; it never changes how the next tap works.
 let entering = false;
+// The App Clip's camera AR is a small WebXR in front of Apple's ARKit, and it treats the page differently from Chrome:
+//  - it hides the whole page but the one element AR asked to keep, and that has to lie straight in the body. The dot,
+//    Place here and the doors' buttons are inside the 3D view, so for that time they move out to one of their own;
+//  - it draws on the 3D view's canvas, laid over the camera, and doesn't put it back;
+//  - it's asked for what Needle's own scenes ask for and nothing else: no feature it must have, no tilted ray to look for the
+//    floor with, the canvas at twice the screen's points (at three times it was slow, they write);
+//  - its own menu is off, as in those scenes, so the way out is a button of ours.
+if (inClip && navigator.xr?.requestSession) {
+  window.XRRay ||= class { constructor(o = { x: 0, y: 0, z: 0 }, d = { x: 0, y: 0, z: -1 }) { this.origin = DOMPointReadOnly.fromPoint(o); this.direction = DOMPointReadOnly.fromPoint({ x: d.x, y: d.y, z: d.z, w: 0 }); } };
+  const xr = navigator.xr, ask = xr.requestSession, root = document.createElement("div");
+  let live = null;
+  root.id = "clipRoot";
+  root.innerHTML = '<button class="ar-x" id="clipClose" type="button" aria-label="Close AR">×</button>';
+  root.firstChild.addEventListener("click", () => live?.end());
+  const never = () => new Promise(() => {});
+  xr.requestSession = async (mode, init) => {
+    const R = hookAR(), ui = $("arUi"), canvas = R?.threeRenderer.domElement, three = R?.threeRenderer.xr;
+    const places = [ui, canvas].filter(Boolean).map((el) => ({ el, parent: el.parentNode, next: el.nextSibling, css: el.style.cssText }));
+    const sharp = () => {
+      const k = Math.min(2, devicePixelRatio || 1), w = Math.floor(innerWidth * k), h = Math.floor(innerHeight * k);
+      if (live && canvas && (Math.abs(canvas.width - w) > 2 || Math.abs(canvas.height - h) > 2)) { canvas.width = w; canvas.height = h; }
+    };
+    const drawing = () => requestAnimationFrame(sharp); // three.js has given the canvas a size of its own just before
+    const back = () => {
+      live = null;
+      removeEventListener("resize", sharp);
+      three?.removeEventListener("sessionstart", drawing);
+      for (const { el, parent, next, css } of places) { el.style.cssText = css; if (!parent) el.remove(); else if (el.parentNode !== parent) parent.insertBefore(el, next?.parentNode === parent ? next : null); }
+      root.remove();
+    };
+    root.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:10000;pointer-events:none";
+    root.append(ui);
+    document.body.append(root);
+    if (R) R.overlay = root; // model-viewer takes the size of the screen from it
+    window.NEEDLE_ENGINE_APPCLIP_DISABLE_MENU = true;
+    try {
+      const s = live = await ask.call(xr, mode, { requiredFeatures: [], optionalFeatures: ["local-floor", "dom-overlay", "hit-test"], domOverlay: { root } });
+      root.style.display = root.style.visibility = "";
+      s.addEventListener("end", () => setTimeout(back, 50), { once: true }); // after the App Clip has shown the page again
+      three?.addEventListener("sessionstart", drawing);
+      addEventListener("resize", sharp);
+      const look = s.requestHitTestSource;
+      s.requestHitTestSource = look ? ({ space }) => look.call(s, { space }) : never; // (without it the floor is estimated)
+      s.requestHitTestSourceForTransientInput ||= never; // (two-finger turns only)
+      if (s.interactionMode !== "screen-space") Object.defineProperty(s, "interactionMode", { value: "screen-space", configurable: true });
+      return s;
+    } catch (err) { back(); throw err; }
+  };
+}
 // While the camera is on, a phone may stop the page's own animation frames (the WebXR spec allows it), and model-viewer
 // says a file has loaded from inside one: a product still on its way would never have appeared. So for that time each
 // page frame asked for has a timer behind it.
@@ -2186,11 +2262,11 @@ function framesInCamera(on) {
   };
   window.cancelAnimationFrame = (id) => { clearTimeout(late.get(id)); late.delete(id); cancel.call(window, id); };
 }
-async function openCamera() {
+async function openCamera(granted = false) { // granted: the App Clip has the camera ready, no tap needed
   const R = hookAR(), scene = mv[symbolOf(mv, "scene")];
   if (!R || !scene) { hookFallback(iosXR && hasQuickLook ? openQuickLook : openSceneViewer); return mv.activateAR(); }
   if (entering || R.isPresenting) return;
-  if (navigator.userActivation && !navigator.userActivation.isActive) return askForTap();
+  if (!granted && navigator.userActivation && !navigator.userActivation.isActive) return askForTap();
   entering = true;
   opening("Opening AR…");
   R.placeOnWall = onWall;
@@ -2208,6 +2284,7 @@ async function openCamera() {
 const askForTap = () => showARPrompt(`${product.brand} ${product.shortName}`, "It’s ready. Tap once more and the camera opens.", "View in AR", onARButton);
 function cameraRefused(err) {
   if (err?.name === "SecurityError" || /user activation|user gesture/i.test(err?.message || "")) return askForTap();
+  if (inClip) return showARPrompt("AR didn’t start", `Please send a picture of this: ${err?.name || "error"}, ${String(err?.message || err).slice(0, 160)}`, "Try again", onARButton);
   if (iosXR) return hasQuickLook ? openQuickLook() : toast("AR couldn’t start here. Open this page in Safari.");
   const blocked = err?.name === "NotAllowedError" || /denied|permission/i.test(err?.message || "");
   showARPrompt("The camera view didn’t open", blocked
@@ -2800,14 +2877,19 @@ $("arPromptGo").addEventListener("click", () => { closePrompt(); promptGo?.(); }
 $("arPromptOther").addEventListener("click", () => { closePrompt(); promptOther?.(); });
 $("arPromptLater").addEventListener("click", closePrompt);
 if (location.hash === "#no-chrome") { history.replaceState(history.state, "", location.pathname + location.search); openGuide(); }
-if (location.hash === "#ar" || new URLSearchParams(location.search).get("ar") === "now") {
+if (location.hash === "#ar" || new URLSearchParams(location.search).get("ar") === "now" || inClip) {
   const u = new URL(location.href);
   u.hash = "";
   u.searchParams.delete("ar");
   history.replaceState(history.state, "", u.pathname + u.search);
   shareUrl = makeShareUrl();
   renderShare();
-  if (!framed && platform !== "desktop") showARPrompt(`${product.brand} ${product.shortName}`, "See it at real size where it will stand.", "View in AR", onARButton);
+  if (inClip && !iosXR) showARPrompt("The camera isn’t ready here", `Please send a picture of this: ${navigator.xr ? "AR not offered" : "no AR"}, ${ua.slice(-90)}`, "Try again", () => location.reload());
+  else if (!framed && platform !== "desktop") showARPrompt(`${product.brand} ${product.shortName}`, "See it at real size where it will stand.", "View in AR", onARButton);
+  if (iosXR && inClip) {
+    window.s3dOnGranted = () => { closePrompt(); openCamera(true); };
+    if (window.s3dGranted) window.s3dOnGranted();
+  }
 }
 $("btnVR").addEventListener("click", () => openHeadset("vr"));
 

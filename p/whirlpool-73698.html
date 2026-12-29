@@ -36,6 +36,14 @@
 <script>
 // whether this phone has camera AR is asked for now: Android takes a moment to answer, and the AR button waits for it
 window.s3dXR = ["immersive-ar", "immersive-vr"].map(function (m) { try { return navigator.xr ? navigator.xr.isSessionSupported(m).catch(function () { return false; }) : false; } catch (e) { return false; } });
+// Needle's App Clip on an iPhone (on trial, see openAppClip) has the camera ready by itself and says so once, often before
+// the page's code is here. That is kept from the start, so AR opens there without one more tap.
+window.s3dListen = function () {
+  if (window.s3dListens || !/NeedleAppClip\//i.test(navigator.userAgent) || !navigator.xr || !navigator.xr.addEventListener) return;
+  window.s3dListens = true;
+  navigator.xr.addEventListener("sessiongranted", function () { window.s3dGranted = true; if (window.s3dOnGranted) window.s3dOnGranted(); }, { once: true });
+};
+window.s3dListen();
 </script>
 <script>window.s3dPage = {"product":{"id":"whirlpool-73698","brand":"Whirlpool","brandLogo":"/logos/whirlpool.png","category":"Refrigerator","model":"73698","name":"Whirlpool Vitamagic Pro 192 L single-door refrigerator with base drawer, Alpha Steel","shortName":"192 L Vitamagic Pro refrigerator with base drawer","summary":"Open the door, the freezer flap and the base drawer, slide out the trays, then stand it in your kitchen at its real size.","arTip":"Tap the door to open it","glb":"/models/whirlpool-73698.glb","thumb":"/photos/whirlpool-73698/0.jpg","photos":["/photos/whirlpool-73698/0.jpg","/photos/whirlpool-73698/1.jpg","/photos/whirlpool-73698/2.jpg","/photos/whirlpool-73698/3.jpg"],"placement":"floor","arLabel":"View in your kitchen","orbit":"-28deg 78deg 118%","finishes":[{"name":"Alpha Steel","swatchColor":"#a4a8ac","variant":"Alpha Steel","usdz":"/models/usdz/whirlpool-73698-alpha-steel.usdz","itemCode":"73698","code":"73698"},{"name":"Gravity Black","swatchColor":"#26272a","variant":"Gravity Black","usdz":"/models/usdz/whirlpool-73698-gravity-black.usdz","code":"73845"}],"parts":[{"key":"fridge","label":"fridge","node":"FridgeDoor","axis":"y","angle":115,"hint":true,"zone":{"closed":[[-0.272,0.149,0.136],[0.27,1.362,0.309]],"open":[[0.185,0.149,0.231],[0.544,1.362,0.745]]}},{"key":"freezer","label":"freezer","node":"FreezerFlap","axis":"y","angle":-90,"needs":"fridge","zone":{"closed":[[-0.202,1.088,0.026],[0.17,1.274,0.033]],"open":[[-0.209,1.088,0.026],[-0.201,1.274,0.398]]}},{"key":"trays","label":"trays","text":["Take out trays","Put trays back"],"node":"FridgeTrays","slide":[0,0,0.19],"needs":"fridge","zone":{"closed":[[-0.233,0.201,-0.262],[0.233,1.054,0.132]],"open":[[-0.233,0.201,-0.072],[0.233,1.054,0.322]]}},{"key":"drawer","label":"base drawer","node":"BaseDrawer","slide":[0,0,0.25],"zone":{"closed":[[-0.212,0.019,-0.183],[0.212,0.142,0.298]],"open":[[-0.212,0.019,0.067],[0.212,0.142,0.548]]}}],"size":{"w":"54.3 cm","h":"136.2 cm","d":"61.8 cm"},"sizeNote":"Whirlpool gives 54.3 × 136.2 × 61.8 cm (W × H × D) and publishes no door swing or clearances","specs":[["Total capacity","192 L"],["Type","Direct cool, single door, base drawer"],["Defrost","Automatic (IntelliFrost, temperature sensor)"],["Energy rating","3 star, 151 units a year (BEE label 2026-28)"],["Compressor","Non-inverter, auto-connects to a home inverter"],["Cooling","Intellisensor with a microprocessor, 6th Sense VitaMagic with Zeolite, MicroBlock"],["Controls","External touch panel: Flexicool (Eco, Medium, High), Fast Forward Ice"],["Shelves","Toughened glass: 2 in the fridge, 1 in the freezer"],["Door storage","5 door pockets, egg tray"],["Storage","Magic Chill tray, Garden Fresh crisper, base drawer"],["Light","Bulb"],["Handle","External handle, lock and key"],["Voltage","95-300 V, no stabiliser needed"],["In the box","1 egg tray, 2 ice trays, manual, key"],["Model on the energy label","DAS19236FAGVMC"],["Weight","39.4 kg"],["Warranty","1 year on the product, 10 years on the compressor"]],"source":"https://india.whirlpool.in/vitamagic-pro-192l-3-star-single-door-refrigerator-with-base-drawer-alpha-steel-y/p","hotspots":[{"title":"4X precise cooling","text":"Powered by Intellisensor, advanced microprocessor and in-built temperature sensor, the all new Pro series gives a more precise and uniform cooling with only (+/-) 0.5 deg temperature variation.","pos":[0,1.312,0.3009],"normal":[0,0,1],"show":"!fridge"},{"title":"Auto defrost technology","text":"Powered by IntelliFrost Technology, it cools intuitively and defrosts intelligently with the help of a temperature sensor to give a better refrigeration experience.","pos":[0.204,1.217,0.0307],"normal":[0,0,1],"show":"fridge"},{"title":"12 hours of milk preservation even during power cut","text":"The magic chiller and laminar air flow ensure that your milk does not spoil even after 12 hours of power cut.","pos":[0.12,1.043,0.0417],"normal":[0,0,1],"show":"fridge"},{"title":"40% longer vitamin preservation","text":"Powered by 6TH SENSE VitaMagic Technology and patented Zeolite Technology, it prevents over ripening and ensures up to 40% longer vitamin preservation in vegetables.","pos":[-0.16,0.3,0.1304],"normal":[0,0,1],"show":"fridge"}]},"usdz":{"whirlpool-73698-alpha-steel.usdz":["be17a1c375",2065130],"whirlpool-73698-alpha-steel-free.usdz":["c6265f87a0",2064896],"whirlpool-73698-gravity-black.usdz":["be0dfa6746",2108677],"whirlpool-73698-gravity-black-free.usdz":["cd1971fb3c",2108682]}};</script>
 <script>(function () {
@@ -451,6 +459,8 @@ s3dModel.early("/models/web/whirlpool-73698.275b0cd101.glb", 1154976);</script>
   .ar-ui.aiming .ar-place { display: block; border: 0; border-radius: 999px; background: var(--copper); color: var(--navy); padding: 18px 40px; font-size: 19px; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: opacity .2s; }
   .ar-ui.aiming .ar-place:disabled { opacity: .5; }
   .ar-ui.aiming .ar-finishes, .ar-ui.aiming .ar-parts { display: none; }
+  .ar-x { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(253,252,249,.94); color: var(--navy); font-size: 26px; line-height: 1; pointer-events: auto; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  #clipRoot .ar-status { max-width: calc(100% - 144px); } /* clear of the close button */
   .ar-ui.placed .ar-move { display: block; border: 0; border-radius: 999px; background: rgba(253,252,249,.94); color: var(--navy); padding: 11px 18px; font-size: 15px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 
   /* side panel */
@@ -1042,7 +1052,10 @@ const iosInApp = /\b(FBAN|FBAV|FBIOS|FB_IAB|Instagram|LinkedInApp|Line|Snapchat|
 const hasQuickLook = !iosInApp && (inWebView ? arBrowser : relAR);
 // (asked for in the page's head; asked again here if that said no, for a browser that brings WebXR in later, as the App Clip does)
 const xrSupport = async (mode, i) => { try { return !!(await window.s3dXR?.[i]) || !!(await navigator.xr?.isSessionSupported(mode)); } catch { return false; } };
-const [xrAR, xrVR] = await Promise.all([xrSupport("immersive-ar", 0), xrSupport("immersive-vr", 1)]);
+let [xrAR, xrVR] = await Promise.all([xrSupport("immersive-ar", 0), xrSupport("immersive-vr", 1)]);
+const inClip = /NeedleAppClip\//i.test(ua); // it may bring its camera AR in a moment after the page starts
+for (let t = 0; inClip && !xrAR && t < 25; t++) { await sleep(100); xrAR = await xrSupport("immersive-ar", 0); }
+window.s3dListen?.();
 const isHeadset = /OculusBrowser|Quest|Pico|Wolvic/i.test(ua);
 // Vision Pro's Safari looks like a Mac, but has both Apple's AR view and WebXR
 const isVisionPro = hasQuickLook && xrVR && !/iPhone|iPod/.test(ua);
@@ -1076,10 +1089,24 @@ if (new URLSearchParams(location.search).has("embed")) {
 // and place it exactly there", both phones). On trial only, with ?ar=appclip, until its use for customers is agreed.
 const iosXR = isApple && xrAR && !isVisionPro;
 const appClipTest = new URLSearchParams(location.search).get("ar") === "appclip";
+// It opens by Apple's own App Clip link, as Needle's own pages do, so its card comes up over this page. Through Needle's
+// launch page (appclip.needle.tools/ar) the first try on a real iPhone ended in one of Needle's sample rooms (29 Dec 2026).
+// The first time ever, an iPhone can need a second tap: it fetches the card at the first.
 function openAppClip() {
-  const page = new URL(shareUrl);
-  page.hash = "ar"; // opens with AR one tap away
-  location.href = `https://appclip.needle.tools/ar?url=${encodeURIComponent(page.href)}`;
+  const clip = new URL("https://appclip.apple.com/id?p=tools.needle.launch-app.Clip");
+  // The page by its plain address. The one on show can carry an item code with a space in it (/p/RS76CG8113SLHL%20D), which
+  // travels inside this link escaped twice; an address the App Clip can't read may leave a person in its own sample room.
+  const page = (ar) => {
+    const u = new URL(`/p/${product.id}`, shareUrl);
+    if (finishIndex > 0) u.searchParams.set("finish", finishSlug(product.finishes[finishIndex].name));
+    if (PREVIEW) u.searchParams.set("preview", "1");
+    u.searchParams.set("ar", ar);
+    return u.href;
+  };
+  clip.searchParams.set("url", page("now")); // the camera opens by itself there; should it not, it is one tap away
+  clip.searchParams.set("returnTo", page("appclip"));
+  location.href = window.__appClip = clip.href; // (__appClip: what the browser tests read)
+  setTimeout(() => { if (!document.hidden) showARPrompt("Tap once more", "The first time, an iPhone can need a second tap.", "View in AR", openAppClip, ["Open Apple’s AR view", openQuickLook]); }, 4000);
 }
 const platform = hasQuickLook ? (isVisionPro ? "visionos" : "ios")
   : headsetAR ? "quest"
@@ -2169,6 +2196,55 @@ function launchAR() {
 // floor, and the outline appears the moment it is in (the "wait" step of the pin, below). A start that fails says why
 // and can be tried again; it never changes how the next tap works.
 let entering = false;
+// The App Clip's camera AR is a small WebXR in front of Apple's ARKit, and it treats the page differently from Chrome:
+//  - it hides the whole page but the one element AR asked to keep, and that has to lie straight in the body. The dot,
+//    Place here and the doors' buttons are inside the 3D view, so for that time they move out to one of their own;
+//  - it draws on the 3D view's canvas, laid over the camera, and doesn't put it back;
+//  - it's asked for what Needle's own scenes ask for and nothing else: no feature it must have, no tilted ray to look for the
+//    floor with, the canvas at twice the screen's points (at three times it was slow, they write);
+//  - its own menu is off, as in those scenes, so the way out is a button of ours.
+if (inClip && navigator.xr?.requestSession) {
+  window.XRRay ||= class { constructor(o = { x: 0, y: 0, z: 0 }, d = { x: 0, y: 0, z: -1 }) { this.origin = DOMPointReadOnly.fromPoint(o); this.direction = DOMPointReadOnly.fromPoint({ x: d.x, y: d.y, z: d.z, w: 0 }); } };
+  const xr = navigator.xr, ask = xr.requestSession, root = document.createElement("div");
+  let live = null;
+  root.id = "clipRoot";
+  root.innerHTML = '<button class="ar-x" id="clipClose" type="button" aria-label="Close AR">×</button>';
+  root.firstChild.addEventListener("click", () => live?.end());
+  const never = () => new Promise(() => {});
+  xr.requestSession = async (mode, init) => {
+    const R = hookAR(), ui = $("arUi"), canvas = R?.threeRenderer.domElement, three = R?.threeRenderer.xr;
+    const places = [ui, canvas].filter(Boolean).map((el) => ({ el, parent: el.parentNode, next: el.nextSibling, css: el.style.cssText }));
+    const sharp = () => {
+      const k = Math.min(2, devicePixelRatio || 1), w = Math.floor(innerWidth * k), h = Math.floor(innerHeight * k);
+      if (live && canvas && (Math.abs(canvas.width - w) > 2 || Math.abs(canvas.height - h) > 2)) { canvas.width = w; canvas.height = h; }
+    };
+    const drawing = () => requestAnimationFrame(sharp); // three.js has given the canvas a size of its own just before
+    const back = () => {
+      live = null;
+      removeEventListener("resize", sharp);
+      three?.removeEventListener("sessionstart", drawing);
+      for (const { el, parent, next, css } of places) { el.style.cssText = css; if (!parent) el.remove(); else if (el.parentNode !== parent) parent.insertBefore(el, next?.parentNode === parent ? next : null); }
+      root.remove();
+    };
+    root.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:10000;pointer-events:none";
+    root.append(ui);
+    document.body.append(root);
+    if (R) R.overlay = root; // model-viewer takes the size of the screen from it
+    window.NEEDLE_ENGINE_APPCLIP_DISABLE_MENU = true;
+    try {
+      const s = live = await ask.call(xr, mode, { requiredFeatures: [], optionalFeatures: ["local-floor", "dom-overlay", "hit-test"], domOverlay: { root } });
+      root.style.display = root.style.visibility = "";
+      s.addEventListener("end", () => setTimeout(back, 50), { once: true }); // after the App Clip has shown the page again
+      three?.addEventListener("sessionstart", drawing);
+      addEventListener("resize", sharp);
+      const look = s.requestHitTestSource;
+      s.requestHitTestSource = look ? ({ space }) => look.call(s, { space }) : never; // (without it the floor is estimated)
+      s.requestHitTestSourceForTransientInput ||= never; // (two-finger turns only)
+      if (s.interactionMode !== "screen-space") Object.defineProperty(s, "interactionMode", { value: "screen-space", configurable: true });
+      return s;
+    } catch (err) { back(); throw err; }
+  };
+}
 // While the camera is on, a phone may stop the page's own animation frames (the WebXR spec allows it), and model-viewer
 // says a file has loaded from inside one: a product still on its way would never have appeared. So for that time each
 // page frame asked for has a timer behind it.
@@ -2185,11 +2261,11 @@ function framesInCamera(on) {
   };
   window.cancelAnimationFrame = (id) => { clearTimeout(late.get(id)); late.delete(id); cancel.call(window, id); };
 }
-async function openCamera() {
+async function openCamera(granted = false) { // granted: the App Clip has the camera ready, no tap needed
   const R = hookAR(), scene = mv[symbolOf(mv, "scene")];
   if (!R || !scene) { hookFallback(iosXR && hasQuickLook ? openQuickLook : openSceneViewer); return mv.activateAR(); }
   if (entering || R.isPresenting) return;
-  if (navigator.userActivation && !navigator.userActivation.isActive) return askForTap();
+  if (!granted && navigator.userActivation && !navigator.userActivation.isActive) return askForTap();
   entering = true;
   opening("Opening AR…");
   R.placeOnWall = onWall;
@@ -2207,6 +2283,7 @@ async function openCamera() {
 const askForTap = () => showARPrompt(`${product.brand} ${product.shortName}`, "It’s ready. Tap once more and the camera opens.", "View in AR", onARButton);
 function cameraRefused(err) {
   if (err?.name === "SecurityError" || /user activation|user gesture/i.test(err?.message || "")) return askForTap();
+  if (inClip) return showARPrompt("AR didn’t start", `Please send a picture of this: ${err?.name || "error"}, ${String(err?.message || err).slice(0, 160)}`, "Try again", onARButton);
   if (iosXR) return hasQuickLook ? openQuickLook() : toast("AR couldn’t start here. Open this page in Safari.");
   const blocked = err?.name === "NotAllowedError" || /denied|permission/i.test(err?.message || "");
   showARPrompt("The camera view didn’t open", blocked
@@ -2799,14 +2876,19 @@ $("arPromptGo").addEventListener("click", () => { closePrompt(); promptGo?.(); }
 $("arPromptOther").addEventListener("click", () => { closePrompt(); promptOther?.(); });
 $("arPromptLater").addEventListener("click", closePrompt);
 if (location.hash === "#no-chrome") { history.replaceState(history.state, "", location.pathname + location.search); openGuide(); }
-if (location.hash === "#ar" || new URLSearchParams(location.search).get("ar") === "now") {
+if (location.hash === "#ar" || new URLSearchParams(location.search).get("ar") === "now" || inClip) {
   const u = new URL(location.href);
   u.hash = "";
   u.searchParams.delete("ar");
   history.replaceState(history.state, "", u.pathname + u.search);
   shareUrl = makeShareUrl();
   renderShare();
-  if (!framed && platform !== "desktop") showARPrompt(`${product.brand} ${product.shortName}`, "See it at real size where it will stand.", "View in AR", onARButton);
+  if (inClip && !iosXR) showARPrompt("The camera isn’t ready here", `Please send a picture of this: ${navigator.xr ? "AR not offered" : "no AR"}, ${ua.slice(-90)}`, "Try again", () => location.reload());
+  else if (!framed && platform !== "desktop") showARPrompt(`${product.brand} ${product.shortName}`, "See it at real size where it will stand.", "View in AR", onARButton);
+  if (iosXR && inClip) {
+    window.s3dOnGranted = () => { closePrompt(); openCamera(true); };
+    if (window.s3dGranted) window.s3dOnGranted();
+  }
 }
 $("btnVR").addEventListener("click", () => openHeadset("vr"));
 

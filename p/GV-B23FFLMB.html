@@ -36,6 +36,14 @@
 <script>
 // whether this phone has camera AR is asked for now: Android takes a moment to answer, and the AR button waits for it
 window.s3dXR = ["immersive-ar", "immersive-vr"].map(function (m) { try { return navigator.xr ? navigator.xr.isSessionSupported(m).catch(function () { return false; }) : false; } catch (e) { return false; } });
+// Needle's App Clip on an iPhone (on trial, see openAppClip) has the camera ready by itself and says so once, often before
+// the page's code is here. That is kept from the start, so AR opens there without one more tap.
+window.s3dListen = function () {
+  if (window.s3dListens || !/NeedleAppClip\//i.test(navigator.userAgent) || !navigator.xr || !navigator.xr.addEventListener) return;
+  window.s3dListens = true;
+  navigator.xr.addEventListener("sessiongranted", function () { window.s3dGranted = true; if (window.s3dOnGranted) window.s3dOnGranted(); }, { once: true });
+};
+window.s3dListen();
 </script>
 <script>window.s3dPage = {"product":{"id":"lg-gv-b23ffgmb","brand":"LG","brandLogo":"/logos/lg.png","category":"Refrigerator","model":"GV-B23FFGMB","name":"LG 574 L French door refrigerator with glass doors, Wi-Fi Convertible and Hygiene Fresh+","shortName":"574 L French door refrigerator, glass doors","summary":"Open either fridge door and slide out the vegetable box, open the freezer, then stand it in your kitchen at its real size.","arTip":"Tap a door to open it","glb":"/models/lg-gv-b23ffgmb.glb","thumb":"/photos/lg-gv-b23ffgmb/0.jpg","photos":["/photos/lg-gv-b23ffgmb/0.jpg","/photos/lg-gv-b23ffgmb/1.jpg","/photos/lg-gv-b23ffgmb/2.jpg","/photos/lg-gv-b23ffgmb/3.jpg"],"placement":"floor","arLabel":"View in your kitchen","orbit":"-20deg 78deg 125%","finishes":[{"name":"Black Mirror","swatchColor":"#161618","usdz":"/models/usdz/lg-gv-b23ffgmb-black-mirror.usdz","variant":"Black Mirror","code":"GV-B23FFGMB","itemCode":"GV-B23FFGMB.ABMQEBN"},{"name":"Prime Silver","swatchColor":"#b9babb","usdz":"/models/usdz/lg-gv-b23ffgmb-prime-silver.usdz","variant":"Prime Silver","code":"GV-B23FFLMB"}],"parts":[{"key":"fridgeL","label":"left fridge door","node":"FridgeDoorL","axis":"y","angle":-115,"zone":{"closed":[[-0.418,0.685,0.143],[0.001,1.777,0.369]],"open":[[-0.645,0.685,0.275],[-0.296,1.777,0.7]]}},{"key":"fridge","label":"right fridge door","node":"FridgeDoorR","axis":"y","angle":115,"hint":true,"zone":{"closed":[[0,0.685,0.143],[0.418,1.777,0.369]],"open":[[0.294,0.685,0.275],[0.645,1.777,0.707]]}},{"key":"trays","label":"vegetable box","text":["Take out trays","Put trays back"],"node":"FridgeTrays","slide":[0,0,0.25],"needs":"fridge","zone":{"closed":[[0.006,0.861,-0.282],[0.352,0.995,0.137]],"open":[[0.006,0.861,-0.032],[0.352,0.995,0.387]]}},{"key":"freezerL","label":"left freezer door","node":"FreezerDoorL","axis":"y","angle":-115,"zone":{"closed":[[-0.418,0.028,0.249],[0.001,0.664,0.368]],"open":[[-0.645,0.028,0.275],[-0.385,0.664,0.691]]}},{"key":"freezer","label":"right freezer door","node":"FreezerDoorR","axis":"y","angle":115,"zone":{"closed":[[0,0.028,0.249],[0.418,0.664,0.368]],"open":[[0.385,0.028,0.275],[0.645,0.664,0.691]]}}],"size":{"w":"83.5 cm","h":"177.7 cm","d":"73.6 cm"},"sizeNote":"With all four doors open, LG's manual gives 129 cm across and 105.7 cm deep","specs":[["Total capacity","574 L (fridge 401 L, freezer 173 L)"],["Type","French door (LG: Multi Door): two fridge doors over two freezer doors, no handles"],["Energy rating","3 star, 510 units a year"],["Compressor","Smart Inverter (BLDC); 1 year on the product, 9 more years on the compressor"],["Cooling","Door Cooling+, LINEAR Cooling, Hygiene Fresh+"],["Fresh Converter+","Select Meat, Fish or Vegetables on the control panel and it adjusts the temperature"],["Shelves","2 tempered glass in the fridge"],["Boxes","2 separate vegetable boxes in the fridge"],["Door baskets","6 in the fridge, transparent; none in the freezer"],["Ice","Normal ice tray; no dispenser, no automatic ice maker"],["Control","Internal LED display, Express Freeze, door alarm"],["Door","Glass in Black Mirror; steel in Prime Silver"],["Light","Top LED in the fridge and the freezer"],["Smart","ThinQ (Wi-Fi), Smart Learner, Smart Diagnosis"],["Weight","111 kg (Prime Silver 104 kg)"]],"source":"https://www.lg.com/in/refrigerators/french-door-refrigerators/gv-b23ffgmb/","hotspots":[{"title":"Door Cooling+","text":"Delivers faster and even cooling to areas where cold air is easily lost, helping keep food fresher for longer.","pos":[0.15,1.686,0.1995],"normal":[0,-1,0],"show":"fridge"},{"title":"Fresh Converter+","text":"Using the I-Micom control panel, simply select Meat, Fish, or Vegetables, and it intelligently adjusts the temperature to suit each ingredient, keeping them fresh, tasty, and ready to cook.","pos":[0.15,0.79,0.2337],"normal":[0,0,1],"show":"fridge"},{"title":"2 Separate Boxes","text":"Store ingredients into two different boxes for longer shelf life and easier access.","pos":[-0.18,0.93,0.1337],"normal":[0,0,1],"show":"fridgeL"},{"title":"Smart Inverter Compressor","text":"Smart Inverter Compressor technology for enhanced energy efficiency and bigger savings. Enjoy ultra-quiet performance backed by a 10-year warranty.","pos":[-0.2,0.35,0.368],"normal":[0,0,1],"show":"!freezerL"}],"fit":{"front":32.1,"back":5,"note":"From LG's owner's manual: allow over 5 cm between the back and the wall. The manual gives 105.7 cm of depth with the doors open, which is 32.1 cm in front of the fridge, and 129 cm across with the doors open."}},"usdz":{"lg-gv-b23ffgmb-black-mirror.usdz":["c69879efb7",2265509],"lg-gv-b23ffgmb-black-mirror-free.usdz":["e646a60554",2265381],"lg-gv-b23ffgmb-prime-silver.usdz":["3b12acddb3",2354639],"lg-gv-b23ffgmb-prime-silver-free.usdz":["cddc57228b",2354347]}};</script>
 <script>s3dPage.finish = 1;</script>
@@ -452,6 +460,8 @@ s3dModel.early("/models/web/lg-gv-b23ffgmb.8afd5686d8.glb", 1506624);</script>
   .ar-ui.aiming .ar-place { display: block; border: 0; border-radius: 999px; background: var(--copper); color: var(--navy); padding: 18px 40px; font-size: 19px; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,.3); transition: opacity .2s; }
   .ar-ui.aiming .ar-place:disabled { opacity: .5; }
   .ar-ui.aiming .ar-finishes, .ar-ui.aiming .ar-parts { display: none; }
+  .ar-x { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(253,252,249,.94); color: var(--navy); font-size: 26px; line-height: 1; pointer-events: auto; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  #clipRoot .ar-status { max-width: calc(100% - 144px); } /* clear of the close button */
   .ar-ui.placed .ar-move { display: block; border: 0; border-radius: 999px; background: rgba(253,252,249,.94); color: var(--navy); padding: 11px 18px; font-size: 15px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 
   /* side panel */
@@ -1043,7 +1053,10 @@ const iosInApp = /\b(FBAN|FBAV|FBIOS|FB_IAB|Instagram|LinkedInApp|Line|Snapchat|
 const hasQuickLook = !iosInApp && (inWebView ? arBrowser : relAR);
 // (asked for in the page's head; asked again here if that said no, for a browser that brings WebXR in later, as the App Clip does)
 const xrSupport = async (mode, i) => { try { return !!(await window.s3dXR?.[i]) || !!(await navigator.xr?.isSessionSupported(mode)); } catch { return false; } };
-const [xrAR, xrVR] = await Promise.all([xrSupport("immersive-ar", 0), xrSupport("immersive-vr", 1)]);
+let [xrAR, xrVR] = await Promise.all([xrSupport("immersive-ar", 0), xrSupport("immersive-vr", 1)]);
+const inClip = /NeedleAppClip\//i.test(ua); // it may bring its camera AR in a moment after the page starts
+for (let t = 0; inClip && !xrAR && t < 25; t++) { await sleep(100); xrAR = await xrSupport("immersive-ar", 0); }
+window.s3dListen?.();
 const isHeadset = /OculusBrowser|Quest|Pico|Wolvic/i.test(ua);
 // Vision Pro's Safari looks like a Mac, but has both Apple's AR view and WebXR
 const isVisionPro = hasQuickLook && xrVR && !/iPhone|iPod/.test(ua);
@@ -1077,10 +1090,24 @@ if (new URLSearchParams(location.search).has("embed")) {
 // and place it exactly there", both phones). On trial only, with ?ar=appclip, until its use for customers is agreed.
 const iosXR = isApple && xrAR && !isVisionPro;
 const appClipTest = new URLSearchParams(location.search).get("ar") === "appclip";
+// It opens by Apple's own App Clip link, as Needle's own pages do, so its card comes up over this page. Through Needle's
+// launch page (appclip.needle.tools/ar) the first try on a real iPhone ended in one of Needle's sample rooms (29 Dec 2026).
+// The first time ever, an iPhone can need a second tap: it fetches the card at the first.
 function openAppClip() {
-  const page = new URL(shareUrl);
-  page.hash = "ar"; // opens with AR one tap away
-  location.href = `https://appclip.needle.tools/ar?url=${encodeURIComponent(page.href)}`;
+  const clip = new URL("https://appclip.apple.com/id?p=tools.needle.launch-app.Clip");
+  // The page by its plain address. The one on show can carry an item code with a space in it (/p/RS76CG8113SLHL%20D), which
+  // travels inside this link escaped twice; an address the App Clip can't read may leave a person in its own sample room.
+  const page = (ar) => {
+    const u = new URL(`/p/${product.id}`, shareUrl);
+    if (finishIndex > 0) u.searchParams.set("finish", finishSlug(product.finishes[finishIndex].name));
+    if (PREVIEW) u.searchParams.set("preview", "1");
+    u.searchParams.set("ar", ar);
+    return u.href;
+  };
+  clip.searchParams.set("url", page("now")); // the camera opens by itself there; should it not, it is one tap away
+  clip.searchParams.set("returnTo", page("appclip"));
+  location.href = window.__appClip = clip.href; // (__appClip: what the browser tests read)
+  setTimeout(() => { if (!document.hidden) showARPrompt("Tap once more", "The first time, an iPhone can need a second tap.", "View in AR", openAppClip, ["Open Apple’s AR view", openQuickLook]); }, 4000);
 }
 const platform = hasQuickLook ? (isVisionPro ? "visionos" : "ios")
   : headsetAR ? "quest"
@@ -2170,6 +2197,55 @@ function launchAR() {
 // floor, and the outline appears the moment it is in (the "wait" step of the pin, below). A start that fails says why
 // and can be tried again; it never changes how the next tap works.
 let entering = false;
+// The App Clip's camera AR is a small WebXR in front of Apple's ARKit, and it treats the page differently from Chrome:
+//  - it hides the whole page but the one element AR asked to keep, and that has to lie straight in the body. The dot,
+//    Place here and the doors' buttons are inside the 3D view, so for that time they move out to one of their own;
+//  - it draws on the 3D view's canvas, laid over the camera, and doesn't put it back;
+//  - it's asked for what Needle's own scenes ask for and nothing else: no feature it must have, no tilted ray to look for the
+//    floor with, the canvas at twice the screen's points (at three times it was slow, they write);
+//  - its own menu is off, as in those scenes, so the way out is a button of ours.
+if (inClip && navigator.xr?.requestSession) {
+  window.XRRay ||= class { constructor(o = { x: 0, y: 0, z: 0 }, d = { x: 0, y: 0, z: -1 }) { this.origin = DOMPointReadOnly.fromPoint(o); this.direction = DOMPointReadOnly.fromPoint({ x: d.x, y: d.y, z: d.z, w: 0 }); } };
+  const xr = navigator.xr, ask = xr.requestSession, root = document.createElement("div");
+  let live = null;
+  root.id = "clipRoot";
+  root.innerHTML = '<button class="ar-x" id="clipClose" type="button" aria-label="Close AR">×</button>';
+  root.firstChild.addEventListener("click", () => live?.end());
+  const never = () => new Promise(() => {});
+  xr.requestSession = async (mode, init) => {
+    const R = hookAR(), ui = $("arUi"), canvas = R?.threeRenderer.domElement, three = R?.threeRenderer.xr;
+    const places = [ui, canvas].filter(Boolean).map((el) => ({ el, parent: el.parentNode, next: el.nextSibling, css: el.style.cssText }));
+    const sharp = () => {
+      const k = Math.min(2, devicePixelRatio || 1), w = Math.floor(innerWidth * k), h = Math.floor(innerHeight * k);
+      if (live && canvas && (Math.abs(canvas.width - w) > 2 || Math.abs(canvas.height - h) > 2)) { canvas.width = w; canvas.height = h; }
+    };
+    const drawing = () => requestAnimationFrame(sharp); // three.js has given the canvas a size of its own just before
+    const back = () => {
+      live = null;
+      removeEventListener("resize", sharp);
+      three?.removeEventListener("sessionstart", drawing);
+      for (const { el, parent, next, css } of places) { el.style.cssText = css; if (!parent) el.remove(); else if (el.parentNode !== parent) parent.insertBefore(el, next?.parentNode === parent ? next : null); }
+      root.remove();
+    };
+    root.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:10000;pointer-events:none";
+    root.append(ui);
+    document.body.append(root);
+    if (R) R.overlay = root; // model-viewer takes the size of the screen from it
+    window.NEEDLE_ENGINE_APPCLIP_DISABLE_MENU = true;
+    try {
+      const s = live = await ask.call(xr, mode, { requiredFeatures: [], optionalFeatures: ["local-floor", "dom-overlay", "hit-test"], domOverlay: { root } });
+      root.style.display = root.style.visibility = "";
+      s.addEventListener("end", () => setTimeout(back, 50), { once: true }); // after the App Clip has shown the page again
+      three?.addEventListener("sessionstart", drawing);
+      addEventListener("resize", sharp);
+      const look = s.requestHitTestSource;
+      s.requestHitTestSource = look ? ({ space }) => look.call(s, { space }) : never; // (without it the floor is estimated)
+      s.requestHitTestSourceForTransientInput ||= never; // (two-finger turns only)
+      if (s.interactionMode !== "screen-space") Object.defineProperty(s, "interactionMode", { value: "screen-space", configurable: true });
+      return s;
+    } catch (err) { back(); throw err; }
+  };
+}
 // While the camera is on, a phone may stop the page's own animation frames (the WebXR spec allows it), and model-viewer
 // says a file has loaded from inside one: a product still on its way would never have appeared. So for that time each
 // page frame asked for has a timer behind it.
@@ -2186,11 +2262,11 @@ function framesInCamera(on) {
   };
   window.cancelAnimationFrame = (id) => { clearTimeout(late.get(id)); late.delete(id); cancel.call(window, id); };
 }
-async function openCamera() {
+async function openCamera(granted = false) { // granted: the App Clip has the camera ready, no tap needed
   const R = hookAR(), scene = mv[symbolOf(mv, "scene")];
   if (!R || !scene) { hookFallback(iosXR && hasQuickLook ? openQuickLook : openSceneViewer); return mv.activateAR(); }
   if (entering || R.isPresenting) return;
-  if (navigator.userActivation && !navigator.userActivation.isActive) return askForTap();
+  if (!granted && navigator.userActivation && !navigator.userActivation.isActive) return askForTap();
   entering = true;
   opening("Opening AR…");
   R.placeOnWall = onWall;
@@ -2208,6 +2284,7 @@ async function openCamera() {
 const askForTap = () => showARPrompt(`${product.brand} ${product.shortName}`, "It’s ready. Tap once more and the camera opens.", "View in AR", onARButton);
 function cameraRefused(err) {
   if (err?.name === "SecurityError" || /user activation|user gesture/i.test(err?.message || "")) return askForTap();
+  if (inClip) return showARPrompt("AR didn’t start", `Please send a picture of this: ${err?.name || "error"}, ${String(err?.message || err).slice(0, 160)}`, "Try again", onARButton);
   if (iosXR) return hasQuickLook ? openQuickLook() : toast("AR couldn’t start here. Open this page in Safari.");
   const blocked = err?.name === "NotAllowedError" || /denied|permission/i.test(err?.message || "");
   showARPrompt("The camera view didn’t open", blocked
@@ -2800,14 +2877,19 @@ $("arPromptGo").addEventListener("click", () => { closePrompt(); promptGo?.(); }
 $("arPromptOther").addEventListener("click", () => { closePrompt(); promptOther?.(); });
 $("arPromptLater").addEventListener("click", closePrompt);
 if (location.hash === "#no-chrome") { history.replaceState(history.state, "", location.pathname + location.search); openGuide(); }
-if (location.hash === "#ar" || new URLSearchParams(location.search).get("ar") === "now") {
+if (location.hash === "#ar" || new URLSearchParams(location.search).get("ar") === "now" || inClip) {
   const u = new URL(location.href);
   u.hash = "";
   u.searchParams.delete("ar");
   history.replaceState(history.state, "", u.pathname + u.search);
   shareUrl = makeShareUrl();
   renderShare();
-  if (!framed && platform !== "desktop") showARPrompt(`${product.brand} ${product.shortName}`, "See it at real size where it will stand.", "View in AR", onARButton);
+  if (inClip && !iosXR) showARPrompt("The camera isn’t ready here", `Please send a picture of this: ${navigator.xr ? "AR not offered" : "no AR"}, ${ua.slice(-90)}`, "Try again", () => location.reload());
+  else if (!framed && platform !== "desktop") showARPrompt(`${product.brand} ${product.shortName}`, "See it at real size where it will stand.", "View in AR", onARButton);
+  if (iosXR && inClip) {
+    window.s3dOnGranted = () => { closePrompt(); openCamera(true); };
+    if (window.s3dGranted) window.s3dOnGranted();
+  }
 }
 $("btnVR").addEventListener("click", () => openHeadset("vr"));
 
