@@ -56,8 +56,11 @@ const SEE = `window.__see = () => {
     goal: R?.goalPosition ? [R.goalPosition.x, R.goalPosition.y, R.goalPosition.z] : null, at: S?.pivot ? [S.pivot.position.x, S.pivot.position.y, S.pivot.position.z] : null, yaw: R?.goalYaw ?? null,
     base: v ? [v.x, v.y, v.z] : null, size: B ? ["x", "y", "z"].map((a) => (B.max[a] - B.min[a]) * k[a] * 100) : null,
     btn: $("btnAR")?.innerText.trim() || "", prompt: up("arPrompt") ? $("arPromptTitle").textContent + " / " + $("arPromptGo").innerText.trim() : "", sheet: up("sheet") ? $("sheetTitle")?.textContent || "sheet" : "",
-    toast: $("toast")?.classList.contains("show") ? $("toast").textContent : "", sv: window.__sceneViewer || "", links: window.__arLinks || [], ready: !!window.__demo };
-};`;
+    toast: $("toast")?.classList.contains("show") ? $("toast").textContent : "", sv: window.__sceneViewer || "", links: window.__arLinks || [], said, ready: !!window.__demo };
+};
+// everything the AR button has said, noted inside the page as it changes: asked from outside, a busy Mac misses some of it
+const said = [];
+new MutationObserver(() => { const t = document.getElementById("btnAR")?.textContent.replace(/\\s+/g, " ").trim(); if (t && said.at(-1) !== t) said.push(t); }).observe(document, { subtree: true, childList: true, characterData: true });`;
 // Safari on an iPhone, and the link it would open Apple's AR view with
 const SAFARI = `(() => {
   const orig = DOMTokenList.prototype.supports;
@@ -254,12 +257,12 @@ async function iphone(b, p) {
   // 1. first visit on mobile data, a tap as soon as the button shows
   const shown = await b.firstVisit(`${base}/p/${p.id}`);
   await b.tap("btnAR");
-  const seen = new Set();
-  let s = await b.until((x) => { const m = x.btn.match(/Opening AR….*/); if (m) seen.add(m[0]); return x.links.length || x.sheet || x.prompt; }, 90000, 60);
+  let s = await b.until((x) => x.links.length || x.sheet || x.prompt, 90000, 60);
   if (!check(s?.links.length, `a tap as soon as the button shows (${s1(shown)} into the first visit) opens Apple's AR view${s ? `, ${s1(s.ms)} after the tap` : ""}`)) { log(`       ${JSON.stringify(await b.see()).slice(0, 300)}`); return; }
   const small = (Object.values(await b.peek("window.s3dPage?.usdz || {}"))[0]?.[1] || 0) < 500000; // in one piece, too quick for a percentage
   // (open within half a second, there was nothing to say)
-  check(s.ms < 500 || [...seen].some((x) => small || s.ms < 4000 || /\d+%/.test(x)), `meanwhile the button says ${s.ms < 4000 ? "it is opening" : "how far it has got"} (${[...seen].slice(0, 2).join(", ")} … ${[...seen].pop() || "nothing"})`);
+  const seen = s.said.filter((t) => /^Opening AR…/.test(t));
+  check(s.ms < 500 || seen.some((x) => small || s.ms < 4000 || /\d+%/.test(x)), `meanwhile the button says ${s.ms < 4000 ? "it is opening" : "how far it has got"} (${seen.slice(0, 2).join(", ")} … ${seen.at(-1) || "nothing"})`);
   await sleep(800);
   s = await b.see();
   check(s.links.length === 1 && s.links[0].href.startsWith("blob:") && s.links[0].download && right(s.links[0], 0), `one opening, with the finished file, real size and the banner (${s.links[0].href.slice(0, 5)}…)`);

@@ -6,7 +6,7 @@
 //    hoses, a door in front of the cabinet: gate.json and <id>.gate.json "sticksOut") are left out and listed;
 //  - each colour's iPhone file, -free copies too: the size Apple's RealityKit places it at (tools/bin/rk_materials), the
 //    same as the GLB's within 1.5 mm in all three directions, cord and hoses included;
-//  - the size written on the page (a spec row "Size (W x D x H)"), the same numbers.
+//  - the size the customer reads: a spec row "Size (W x D x H)" and the strip under Apple's AR view (banners/), the same numbers.
 // The Android files are held to the GLB and the published size by check_android.mjs, the light files by check_web.mjs.
 // usage: node pipeline/scripts/check_sizes.mjs <id> ... | --all   [--json <file>] [--no-apple]   (exit 1 on any failure)
 import fs from "node:fs";
@@ -100,6 +100,9 @@ for (const p of live) {
     const m = /^Size \(W x D x H\)$/.test(k) && /^([\d.]+) x ([\d.]+) x ([\d.]+) (mm|cm)$/.exec(v);
     if (m) { const s = m[4] === "cm" ? 10 : 1, said = [+m[1] * s, +m[3] * s, +m[2] * s]; if (said.some((x, i) => Math.abs(x - want[i]) > 0.05)) bad.push(`the page's specs say ${v}`); }
   }
+  const strip = /Real size, locked: ([\d.]+) × ([\d.]+) × ([\d.]+) cm/.exec(fs.existsSync(`${SITE}/banners/${p.id}.html`) ? fs.readFileSync(`${SITE}/banners/${p.id}.html`, "utf8") : "");
+  if (!strip) bad.push("no size on the strip under Apple's AR view (make_banners.mjs)");
+  else if (strip.slice(1).some((x, i) => Math.abs(x * 10 - want[i]) > 0.05)) bad.push(`the strip under Apple's AR view says ${strip.slice(1).join(" × ")} cm (make_banners.mjs)`);
   rows.push({ p, want, is, off, all: M(all), low: all[0][1] * 1000, out, bad, notes });
 }
 if (!args.includes("--no-apple")) {

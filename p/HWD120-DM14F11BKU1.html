@@ -862,28 +862,34 @@ s3dModel.early("/models/web/haier-hwd120-dm14f11bku1.d5add1f598.glb", 524112);</
 // The AR button answers from the moment it shows. The page's code arrives after the button (5 to 8 s after, on mobile
 // data, on 28 Dec 2026), and a tap in between did nothing at all. Now it is kept, the button says AR is opening, and
 // the page's code carries on with it as soon as it is here (the end of the page's script, below). An iPhone needs only its
-// own file for AR, not the rest of the page, so in Safari that file starts at the tap (modelload.js).
+// own file for AR, not the rest of the page, so in Safari that file starts at the tap (modelload.js), with its progress
+// on the button from the first piece in.
 (function () {
+  function say(text) {
+    btns.forEach(function (b) {
+      var t = b.querySelector("span");
+      if (!b.dataset.label) b.dataset.label = t.textContent;
+      t.textContent = text;
+      b.classList.add("opening");
+    });
+  }
   function fileFirst() {
     var d = window.s3dPage, f = d && window.s3dModel && (d.product.finishes || [])[d.finish || 0], k = f && f.usdz && d.usdz[f.usdz.replace(/^.*\//, "")];
     if (!k || !/iPhone|iPad|iPod/.test(navigator.userAgent) || (window.webkit && window.webkit.messageHandlers) || /[?&](ql|finish|preview|decisions)=/.test(location.search)) return;
     try { if (!document.createElement("a").relList.supports("ar")) return; } catch (e) { return; }
-    s3dModel.blobUrl(f.usdz + "?v=" + k[0], { bytes: k[1], priority: "high" }).catch(function () {});
+    s3dModel.blobUrl(f.usdz + "?v=" + k[0], { bytes: k[1], priority: "high", onProgress: function (n, total) {
+      if (!early.over && total) say("Opening AR… " + Math.min(99, Math.round(100 * n / total)) + "%");
+    } }).catch(function () {});
   }
   var early = window.s3dEarlyAR = { at: 0 }, btns = ["btnAR", "embedOpen"].map(function (id) { return document.getElementById(id); });
   function keep(e) {
     e.preventDefault();
-    if (!early.at) fileFirst();
+    var first = !early.at;
     early.at = performance.now();
-    btns.forEach(function (b) {
-      var t = b.querySelector("span");
-      if (!b.dataset.label) b.dataset.label = t.textContent;
-      t.textContent = "Opening AR…";
-      b.classList.add("opening");
-    });
+    if (first) { say("Opening AR…"); fileFirst(); }
   }
   btns.forEach(function (b) { b.addEventListener("click", keep); });
-  early.done = function () { btns.forEach(function (b) { b.removeEventListener("click", keep); }); };
+  early.done = function () { early.over = true; btns.forEach(function (b) { b.removeEventListener("click", keep); }); };
 })();
 </script>
 

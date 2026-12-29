@@ -77,6 +77,9 @@ From those, the page gives it the studio-lit 3D view, a button per moving part, 
 10. **Promote:**
     - Insert the entry into `products.json` with a `json.dumps(indent=2, ensure_ascii=False)` round trip.
     - Run `make_pages.mjs`, then the site suite (section 6).
+    - A product already on show whose size changes: `promote.py <id> --show` and `make_banners.mjs` (the strip under Apple's AR
+      view) come before the gate, which reads its size from `products.json`. Sizes marked ESTIMATED are looked up again at
+      Sangeetha and the maker now and then: one was published after its product was built (29 Dec 2026).
     - Update the tracker and the master sheet: `EXCEL FOR MODELS/TRACKER/make_tracker.py` (private) rewrites "3D Model Progress Tracker.xlsx" and "Item Master List by Category.xlsx" from `products.json`; the admin tracker imports the same Excel.
     - Commit. Push only when told.
 
@@ -136,7 +139,8 @@ Run the gate for every product that changed, then the site-wide tests:
 - after a change to a size, or to the models or Apple files of many products: `check_sizes.mjs --all` (each GLB, and each Apple
   file as RealityKit places it, against the published size; about 2.5 minutes, so split the ids into three parts), with
   `check_android.mjs` and `check_web.mjs` for the Android and light files;
-- after a change to the AR buttons, `modelload.js` or the Apple files: `test_real_phone.mjs` with `GPU=1 STEPS=first` across all products on show, `test_ar_entry.mjs` and `test_modelload.mjs`;
+- after a change to the AR buttons, `modelload.js` or the Apple files: `test_real_phone.mjs` with `GPU=1 STEPS=first NET=100,12` across all products on show (two parts at once, each with its own `PORT`: more only
+  overloads the Mac and fails on time), `test_ar_entry.mjs` and `test_modelload.mjs`;
 - after a change to the showroom, xr.js or the AR buttons: `test_showroom.mjs` and `test_xr.mjs ... all` (every product in
   passthrough and VR, its Apple files, and what each phone, tablet and headset is offered).
 
