@@ -36,63 +36,65 @@
           "hint": true,
           "zone": {
             "closed": [
-              [-0.269, 0.182, 0.193],
-              [0.267, 0.717, 0.31]
+              [-0.27, 0.181, 0.183],
+              [0.268, 0.719, 0.3]
             ],
             "open": [
-              [-0.565, 0.182, 0.281],
-              [-0.205, 0.717, 0.724]
+              [-0.567, 0.181, 0.271],
+              [-0.206, 0.719, 0.716]
             ]
           }
         }
       ],
       "size": {
-        "w": "59.5 cm",
+        "w": "60 cm",
         "h": "85 cm",
-        "d": "62 cm"
+        "d": "60 cm"
       },
-      "sizeNote": "62 cm deep with the door. ESTIMATED: Sangeetha gives no size for this model, so this follows Haier's published size for the F11, which has the same cabinet as the F9 design Sangeetha's pictures show (59.5 x 85 x 59.3 cm, 62 cm with the door)",
+      "sizeNote": "60 cm deep with the door (Sangeetha's listing gives 60 x 60 x 85 cm)",
       "specs": [
         ["Capacity", "12 kg"],
         ["Series", "Haier F5 Series"],
         ["Type", "Front-load washer, fully automatic"],
-        ["Max spin", "1400 rpm (from the model code)"],
+        ["Max spin", "1400 rpm"],
         ["Motor", "Direct Motion motor"],
-        ["Drum", "525 mm drum"],
+        ["Drum", "525 mm Super Drum, pillow drum surface"],
         ["Panel", "Colour full touch display, AI Wash"],
         ["Programmes on the panel", "Mix, Quick, Heavy, Cotton, Sport, Jeans, Delicate, Shirt, Babycare, Towel, Spin, Self Clean, Remote"],
         ["Options on the panel", "Night, Stain, Steam, Delay, Time, Temp., Speed, Rinse+, Eco, Add item"],
         ["Smart", "Wi-Fi"],
-        ["Energy", "5 star"],
-        ["Door", "Hinged on the left, half-transparent tinted glass, silver rim"]
+        ["Energy", "5 star, 0.0573 kWh/kg/cycle"],
+        ["Water", "5.43 L/kg/cycle"],
+        ["Door", "Hinged on the left, half-transparent tinted glass, silver rim"],
+        ["Warranty", "4 years comprehensive, 10 years on the motor"]
       ],
       "source": "https://www.haier.com/in/washing-machines/haier-f11-12kg-washer-colorful-touch-panel-front-load-washing-machine.shtml",
       "hotspots": [
         {
           "title": "Colour Full Touch Display",
           "text": "Experience effortless control with a premium full-colour touch display designed for intuitive navigation and a modern user experience.",
-          "pos": [-0.005, 0.8246, 0.2847],
+          "pos": [-0.005, 0.8246, 0.2747],
           "normal": [0, 0, 1],
           "show": "always"
         },
         {
           "title": "AI Wash",
           "text": "Advanced AI Wash technology intelligently optimizes every wash cycle to deliver superior cleaning performance while maximizing efficiency.",
-          "pos": [0.2615, 0.798, 0.2847],
+          "pos": [0.2637, 0.798, 0.2747],
           "normal": [0, 0, 1],
           "show": "always"
         },
         {
           "title": "525 Drum",
           "text": "The large 525mm drum provides enhanced fabric movement for deeper cleaning, better garment care, and reduced tangling.",
-          "pos": [0.1, 0.505, -0.15],
+          "pos": [0.1008, 0.505, -0.15],
           "normal": [0, 0, 1],
           "show": "door"
         },
         {
           "title": "Wi-Fi Connectivity",
           "text": "Stay connected and manage your laundry remotely through smart Wi-Fi control, offering convenience and flexibility at your fingertips.",
-          "pos": [0.0231, 0.8308, 0.2847],
+          "pos": [0.0233, 0.8308, 0.2747],
           "normal": [0, 0, 1],
           "show": "always"
         }

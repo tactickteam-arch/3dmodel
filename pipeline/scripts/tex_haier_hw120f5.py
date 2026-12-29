@@ -1,4 +1,4 @@
-"""Textures for the Haier HW100-DM14F9BKU1, F9 10 kg front-load washer, Black.
+"""Textures for the Haier HW120-DM14F5PBKU1, F5 series 12 kg front-load washer, Black: Haier's F9 design, which its listing shows.
 
 usage: python3 tex_haier_hw120f5.py <photos dir> <logos dir> <out dir> [--hi]
   photos: haier_hw120f5/front.jpg       Haier's straight-on gallery photo of this model (its online shop, product 1966, 1000 px)
@@ -8,7 +8,7 @@ usage: python3 tex_haier_hw120f5.py <photos dir> <logos dir> <out dir> [--hi]
   writes <out dir>/haier_hw120f5/*.jpg and layout.json (every position the builder needs, in metres)
   --hi:   only the print decals: the panel's and the strip's print drawn again at 12 px per mm, cut in pieces (decals.json)
 
-Scale. Haier publishes 600 W x 600 D x 850 H mm (its shop, this model; Sangeetha 60 x 60 x 85 cm). In the front photo the
+Scale. 600 W x 600 D x 850 H mm (Sangeetha's listing for this code, 60 x 60 x 85 cm; Haier's shop gives its F9 the same). In the front photo the
 cabinet spans columns 220-780 (561 px) and rows 105 (the panel's top edge) to 892 (under the feet): 0.935 px per mm across
 and 0.926 down. The door rim is round in the photo (Hough circle r 250.5 px), so the positions here use the two scales and
 the round parts their mean (ESTIMATED to +-3 mm). The panel photo spans columns 34.5-964.5 (1.55 px per mm) from row 595.5
@@ -43,13 +43,13 @@ NARROW = "/System/Library/Fonts/Supplemental/Arial Narrow.ttf"
 BOLD = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
 ARIAL = "/System/Library/Fonts/Supplemental/Arial.ttf"
 
-W_MM, H_MM, D_MM = 595.0, 850.0, 620.0           # the F11 cabinet the F9 shares (Haier India: 595 x 850 x 593 mm, 620 with the door)
-DOOR_PROUD = 27.0                                # Haier India: F11 593 mm deep, 620 mm with the door
-D_CAB = D_MM - DOOR_PROUD                        # the cabinet, 593 mm (Haier India, F11)
+W_MM, H_MM, D_MM = 600.0, 850.0, 600.0           # Sangeetha's listing for this code: 60 x 60 x 85 cm
+DOOR_PROUD = 27.0                                # ESTIMATED: Haier's F11, the same door: 593 mm deep, 620 mm with the door
+D_CAB = D_MM - DOOR_PROUD                        # the cabinet, so the door stays inside the 600 mm
 FEET = 12.0                                      # ESTIMATED: the feet show 11 px under the cabinet in the front photo
 
-FX0, FKX, FYB, FKY = 500.5, 561 / 595.0, 892.0, 787 / 850.0            # front.jpg: centre column, px/mm across; floor row, px/mm down
-PX0, PKX, PY0 = 499.5, 930 / 595.0, 595.5                              # panel.jpg: centre column, px/mm across; top row
+FX0, FKX, FYB, FKY = 500.5, 561 / 600.0, 892.0, 787 / 850.0            # front.jpg: centre column, px/mm across; floor row, px/mm down
+PX0, PKX, PY0 = 499.5, 930 / 600.0, 595.5                              # panel.jpg: centre column, px/mm across; top row
 PKY = 120.0 / 79.0                                                     # its panel face: rows 595.5-715.5 for 850-771 mm
 
 

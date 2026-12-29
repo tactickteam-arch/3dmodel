@@ -1,13 +1,14 @@
 // Haier HW120-DM14F5PBKU1, "F5 Series" 12 kg front-load washer, Black (Sangeetha listing 21206, item code HW120-DM14F5PBKU1).
-// ESTIMATED IDENTITY (owner's estimating rule, 20 Dec 2026): Haier publishes no page, manual, picture or size for this code, and
-// Sangeetha's listing for it has no spec table; its three pictures are Haier's F9 renders (front, door open, 3/4 door open),
+// ESTIMATED IDENTITY (owner's estimating rule, 20 Dec 2026): Haier publishes no page, manual, picture or size for this code;
+// the three pictures on Sangeetha's listing for it are Haier's F9 renders (front, door open, 3/4 door open),
 // which register onto Haier's F9 gallery at 0.23-0.27 px. So this builds what Sangeetha's listing shows for this code: the F9
 // design (dark panel across the top with the drawer's section at its left and the Haier mark, SUPER DD / STEAM / 525 DRUM badges,
 // Haismart; the display with the programme pictures, a raised dial, two outlined keys; a recessed strip with the drawer's grip and
 // the DIRECT MOTION plate; a two-layer half-transparent door with a silver rim hinged on the left, a dark grey gasket, the
 // 525 mm drum, the round pump-filter cover bottom right).
-// ESTIMATED SIZE: the F9 and F11 share one cabinet (the F9 renders register onto the F11's); Haier India publishes the F11 at
-// 595 W x 850 H x 593 D mm, 620 mm deep with the door. The model keeps that: a 593 mm cabinet and the door 27 mm proud.
+// SIZE: Sangeetha's listing for this code gives 60 x 60 x 85 cm (seen 29 Dec 2026; it was empty on 20 Dec, when this was built at
+// the F11's 595 x 850 x 620 mm), the same as Haier's shop gives its F9. Neither says whether the 600 mm takes in the door; the
+// model keeps the whole machine inside it, as the F9 10 kg does: a 573 mm cabinet and the door 27 mm proud (ESTIMATED).
 // Panel, strip and drawer print are Haier's F9 pictures set again sharp (tex_haier_hw120f5.py); no picture shows "12 kg" on the
 // panel, so none is printed. The back is left plain, the filter cover stays shut and the detergent drawer does not open: no
 // picture of this design shows its drawer out or its inside.
@@ -22,8 +23,8 @@ const T = `${TEX}/haier_hw120f5`;
 const L = JSON.parse(fs.readFileSync(`${T}/layout.json`, "utf8"));
 
 // ── size (metres) ──
-const W = 0.595, H = 0.85, D = 0.620;                        // Haier India, F11 cabinet the F9 shares: 595 x 593 x 850 mm, 620 mm deep with the door
-const Dc = L.d_cab;                                           // the cabinet, 593 mm: the door stands 27 mm in front of it (Haier India, F11: 593 mm, 620 mm with the door)
+const W = 0.600, H = 0.85, D = 0.600;                        // Sangeetha's listing for this code: 60 x 60 x 85 cm
+const Dc = L.d_cab;                                           // the cabinet, 573 mm: the door stands 27 mm in front of it (ESTIMATED)
 const zB = -D / 2, zF = zB + Dc, cz = (zF + zB) / 2;
 const feet = L.feet;                                          // 12 mm: ESTIMATED, the feet's height under the cabinet in the front photo
 const panelBot = L.panel_bot, stripBot = L.strip_bot;         // the panel 771-850 mm, the recessed strip 737-771 mm (front photo)
@@ -240,7 +241,7 @@ root.add(door);
 const parts = productParts(PRODUCTS, ID);
 const clips = stateClips(root, parts);
 saveZones(PRODUCTS, ID, root, parts);
-// The door stays inside the 620 mm (no sticksOut file); remove any stale one
+// The door stays inside the 600 mm (no sticksOut file); remove any stale one
 try { fs.unlinkSync(new URL(`../entries/${ID}.gate.json`, import.meta.url)); } catch {}
 // Grain (BENCHMARK.md section 10). Haier names the colour "Black"; its photos show a smooth painted cabinet, so the painted faces get the gentle peel. No grain on the glass panel and the strip, which carry the print,
 // nor on the silver rim, the glass, the drum or the tray.
