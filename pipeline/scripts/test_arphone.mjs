@@ -15,7 +15,8 @@
 //    to the same end pose as every viewer (parts_motion.mjs: the entry's angle or slide on the node's own pivot); a
 //    part that sits behind another opens that one first; nothing else moves, and the product doesn't shift, turn or
 //    change size on its spot while a part moves;
-//  - a part left open in the 3D view (even mid-swing) is open in AR, as it was, and finishes its move;
+//  - a part left open in the 3D view (even mid-swing) is open in AR, as it was, and finishes its move; so does one told to
+//    open in the very moment AR starts, with a first camera frame that carries an earlier time;
 //  - every colour: picked on the page or opened straight from its own link (/p/<item code>[/<colour>]), AR shows
 //    that colour's materials; a colour picked inside AR changes the model and the address, and leaving AR keeps it;
 //  - every AR button is on the screen and nothing covers it; no console errors, and nothing is left stuck after AR.
@@ -331,6 +332,7 @@ async function settledTo(parts, open, how, clip) {
   if (!(await b.evalJS("window.__t.peek()"))) {
     await b.evalJS("window.__phone.state.pos[0] += 0.002"); await sleep(300);
     await b.evalJS("window.__phone.state.pos[0] -= 0.002"); await sleep(300);
+    await b.waitFor("window.__t.peek() > 0", 8000); // (a busy computer draws its next frame later than that)
   }
   const poses = await js("JSON.stringify(window.__t.poses())");
   const w = await js("JSON.stringify(window.__t.unwatch())");
@@ -722,6 +724,22 @@ for (const id of ids) {
     await pressButton(`part-${p.key}`);
     await idle();
     check(await b.evalJS(`window.__demo.state['${p.key}'] === true`), `back in the 3D view its "${labelOf(p, false)}" button still works`);
+    // Told to open in the very moment AR starts, when a phone's first camera frame can carry a time from just before it:
+    // now and then the door was drawn shut while its button said Close (29 Dec 2026). Here that frame always comes 8 ms early.
+    await pressButton(`part-${p.key}`);
+    await idle();
+    await sleep(1000);
+    await b.evalJS(`(() => { const mv = document.querySelector('model-viewer'); const sym = (o, n) => { for (; o; o = Object.getPrototypeOf(o)) { const s = Object.getOwnPropertySymbols(o).find((x) => x.description === n); if (s) return s; } };
+      const R = mv[sym(mv, 'renderer')].arRenderer; let at = R.lastTick, first = true;
+      Object.defineProperty(R, 'lastTick', { configurable: true, get: () => at, set(v) { at = v; if (v != null && first) { first = false; at = v + 8; } } });
+      mv.addEventListener('ar-status', () => document.getElementById('part-${p.key}').click(), { once: true }); return true; })()`);
+    if (check(await enterAR(), "AR once more")) {
+      if (info.wall) await placeOnWall(); else await placeOnFloor([0.3, F, -1.6]);
+      await js("window.__t.snap(); window.__t.watch(); true");
+      await settledTo(parts, new Set([p.key]), "told to open in the moment AR starts, it opens all the way", null);
+      await leaveAR();
+      await sleep(500);
+    }
   }
   let errors = b.logs.filter((l) => /EXC|error/i.test(l));
   check(errors.length === 0, `no console errors${errors.length ? ": " + errors.join(" | ") : ""}`);

@@ -2408,7 +2408,11 @@ function hookAR() {
   if (pin.R) return pin.R;
   const R = mv[symbolOf(mv, "renderer")]?.arRenderer;
   if (!R || !R.goalPosition || ![R.moveToFloor, R.processInput, R.getHitPoint].every((f) => typeof f === "function")) return null;
-  const stockMove = R.moveToFloor, stockInput = R.processInput;
+  const stockMove = R.moveToFloor, stockInput = R.processInput, stockFrame = R.onWebXRFrame;
+  // The first camera frame can carry a time from a few ms before AR was ready. model-viewer then ran a door's movement
+  // backwards from its start, which counts as finished: a door told to open in that moment stayed shut while its button
+  // said Close. Time doesn't run backwards here.
+  if (stockFrame) R.onWebXRFrame = function (time, frame) { if (this.lastTick > time) this.lastTick = time; return stockFrame.call(this, time, frame); };
   R.moveToFloor = function (frame) { return pin.mode === "off" ? stockMove.call(this, frame) : aimFrame(frame); };
   R.processInput = function (frame) { if (pin.mode !== "off") this.isTranslating = this.isRotating = false; return stockInput.call(this, frame); };
   return (pin.R = R);
